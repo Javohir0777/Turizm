@@ -1,0 +1,864 @@
+
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Jizzax Travel 🇺🇿</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef5f2;
+    color: #172033;
+}
+
+/* HEADER */
+
+header {
+    height: 500px;
+
+    background:
+        linear-gradient(
+            rgba(0,0,0,.45),
+            rgba(0,0,0,.45)
+        ),
+        url("https://avatars.mds.yandex.net/i?id=199f155d48dc1c2721eaeb9888a7363f76f2c1a5-3464614-images-thumbs&n=13")
+        center/cover;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    color: white;
+}
+
+header h1 {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+header p {
+    font-size: 22px;
+}
+
+.hero-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 25px;
+
+    background: #00a878;
+    color: white;
+
+    text-decoration: none;
+    border-radius: 12px;
+
+    font-weight: bold;
+}
+
+/* NAV */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    background: white;
+
+    padding: 18px;
+
+    text-align: center;
+
+    box-shadow: 0 3px 15px rgba(0,0,0,.1);
+}
+
+nav a {
+    color: #1769aa;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 12px;
+}
+
+/* CONTAINER */
+
+.container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+section {
+    margin-bottom: 65px;
+}
+
+section h2 {
+    color: #1261a0;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+/* ABOUT */
+
+.about {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,.07);
+
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+/* CARDS */
+
+.cards {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(260px,1fr));
+
+    gap: 25px;
+}
+
+.card {
+    background: white;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,.09);
+
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card img {
+    width: 100%;
+    height: 210px;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+.card-body {
+    padding: 22px;
+}
+
+.card-body h3 {
+    color: #1261a0;
+    margin-bottom: 10px;
+}
+
+.card-body p {
+    color: #667085;
+    line-height: 1.6;
+}
+
+.btn {
+    display: inline-block;
+
+    margin-top: 15px;
+
+    padding: 11px 18px;
+
+    border-radius: 10px;
+
+    background: #087f5b;
+    color: white;
+
+    text-decoration: none;
+
+    border: none;
+
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #056044;
+}
+
+.blue {
+    background: #1261a0;
+}
+
+.orange {
+    background: #f59e0b;
+}
+
+/* FOOD */
+
+.food {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(240px,1fr));
+
+    gap: 25px;
+}
+
+.food-card {
+    background: white;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,.08);
+}
+
+.food-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.food-content {
+    padding: 20px;
+}
+
+.food-content h3 {
+    color: #087f5b;
+    margin-bottom: 10px;
+}
+
+/* ROUTE */
+
+.route {
+    background: white;
+    padding: 30px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,.07);
+}
+
+.day {
+    border-left: 5px solid #00a878;
+
+    background: #f6faf8;
+
+    padding: 20px;
+
+    margin-bottom: 20px;
+
+    border-radius: 10px;
+}
+
+.day h3 {
+    color: #1261a0;
+    margin-bottom: 12px;
+}
+
+.day p {
+    line-height: 1.8;
+}
+
+/* BUDGET */
+
+.budget {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(240px,1fr));
+
+    gap: 20px;
+}
+
+.budget-card {
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,.07);
+}
+
+.budget-card h3 {
+    color: #087f5b;
+}
+
+.price {
+    font-size: 23px;
+
+    font-weight: bold;
+
+    margin: 15px 0;
+}
+
+/* FOOTER */
+
+footer {
+    background: #172033;
+    color: white;
+
+    text-align: center;
+
+    padding: 35px;
+}
+
+footer p {
+    margin-top: 10px;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+
+    header {
+        height: 400px;
+    }
+
+    header h1 {
+        font-size: 42px;
+    }
+
+    header p {
+        font-size: 17px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+
+    section h2 {
+        font-size: 27px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+
+<!-- HERO -->
+
+<header>
+
+    <div>
+
+        <h1>🏔️ JIZZAX</h1>
+
+        <p>
+            Tabiat, tarix va mazali taomlar yurti
+        </p>
+
+        <a href="#joylar" class="hero-btn">
+            🗺️ Sayohatni boshlash
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <a href="#haqida">📍 Haqida</a>
+
+    <a href="#joylar">🏔️ Joylar</a>
+
+    <a href="#taomlar">🍽️ Taomlar</a>
+
+    <a href="#marshrut">📅 Marshrut</a>
+
+    <a href="#budjet">💰 Budjet</a>
+
+    <a href="ozbekiston.html">Bosh Sahifa</a>
+</nav>
+
+
+<div class="container">
+
+
+<!-- ABOUT -->
+
+<section id="haqida">
+
+    <h2>📍 Jizzax haqida</h2>
+
+    <div class="about">
+
+        <p>
+            <b>Jizzax viloyati</b> O‘zbekistonning
+            markaziy qismida joylashgan.
+        </p>
+
+        <p>
+            Jizzax o‘zining go‘zal tog‘lari,
+            Zomin tabiati, Forish hududlari,
+            tarixiy maskanlari va mashhur
+            Jizzax somsasi bilan tanilgan.
+        </p>
+
+        <p>
+            Bu yer tabiat qo‘ynida dam olish,
+            tog‘ sayohati va oilaviy turizm
+            uchun juda qiziqarli yo‘nalishlardan biridir.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- JOYLAR -->
+
+<section id="joylar">
+
+    <h2>🏔️ Jizzaxdagi mashhur joylar</h2>
+
+    <div class="cards">
+
+
+        <!-- ZOMIN -->
+
+        <div class="card">
+
+            <img
+                src="https://avatars.mds.yandex.net/i?id=de95a3656709df3679aefe41ea848dc41d0c5832-6951086-images-thumbs&n=13"
+                alt="Zomin tog‘lari"
+            >
+
+            <div class="card-body">
+
+                <h3>🏔️ Zomin</h3>
+
+                <p>
+                    Zomin tog‘lari, archazorlar va
+                    toza havosi bilan mashhur.
+                    Tabiat qo‘ynida dam olish
+                    uchun ajoyib joy.
+                </p>
+
+                <a
+                    class="btn blue"
+                    target="_blank"
+                    href="https://www.google.com/maps/search/Zomin+Jizzax"
+                >
+                    🗺️ Xaritada
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- FORISH -->
+
+        <div class="card">
+
+            <img
+                src="https://avatars.mds.yandex.net/i?id=a78e4b922b17c570786cf696529a88e9adf3080c-5159711-images-thumbs&n=13"
+                alt="Forish tog‘lari"
+            >
+
+            <div class="card-body">
+
+                <h3>🏕️ Forish</h3>
+
+                <p>
+                    Forish — tog‘li hududlari,
+                    tabiiy manzaralari va
+                    sokin muhiti bilan mashhur.
+                </p>
+
+                <a
+                    class="btn blue"
+                    target="_blank"
+                    href="https://www.google.com/maps/search/Forish+Jizzax"
+                >
+                    🗺️ Xaritada
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- JIZZAX -->
+
+        <div class="card">
+
+            <img
+                src="https://avatars.mds.yandex.net/i?id=2a44fac2ed3f58cae55b400b5aebd042c12b1e96-5275032-images-thumbs&n=13"
+                alt="Jizzax tabiati"
+            >
+
+            <div class="card-body">
+
+                <h3>🏙️ Jizzax shahri</h3>
+
+                <p>
+                    Viloyat markazi. Shahar
+                    bo‘ylab sayr qilish va
+                    mahalliy taomlardan bahramand
+                    bo‘lish mumkin.
+                </p>
+
+                <a
+                    class="btn blue"
+                    target="_blank"
+                    href="https://www.google.com/maps/search/Jizzax+Uzbekistan"
+                >
+                    🗺️ Xaritada
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- AYDARKO'L -->
+
+        <div class="card">
+
+            <img
+                src="https://avatars.mds.yandex.net/i?id=86e46990f531933edeee83666120265f4e6fc0ad-7761368-images-thumbs&n=13"
+                alt="Aydarko‘l"
+            >
+
+            <div class="card-body">
+
+                <h3>🌊 Aydarko‘l</h3>
+
+                <p>
+                    Tabiat qo‘ynida dam olish,
+                    baliq ovlash va sokin hordiq
+                    chiqarish uchun yaxshi maskan.
+                </p>
+
+                <a
+                    class="btn blue"
+                    target="_blank"
+                    href="https://www.google.com/maps/search/Aydarkul+Uzbekistan"
+                >
+                    🗺️ Xaritada
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TAOMLAR -->
+
+<section id="taomlar">
+
+    <h2>🍽️ Jizzaxning mashhur taomlari</h2>
+
+    <div class="food">
+
+
+        <div class="food-card">
+
+            <img
+                src="https://avatars.mds.yandex.net/i?id=899589847bd97cd19916bc71a49ff8058cff9179-5238112-images-thumbs&n=13"
+                alt="Somsa"
+            >
+
+            <div class="food-content">
+
+                <h3>🥟 Jizzax somsasi</h3>
+
+                <p>
+                    Jizzaxning eng mashhur
+                    taomlaridan biri.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="food-card">
+
+            <img
+                src="https://avatars.mds.yandex.net/i?id=aa14995cea613464234bebe6b668275e40366342-8437205-images-thumbs&n=13"
+                alt="Restoran"
+            >
+
+            <div class="food-content">
+
+                <h3>🍚 Palov</h3>
+
+                <p>
+                    An’anaviy o‘zbek palovi.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="food-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1544025162-d76694265947"
+                alt="Kabob"
+            >
+
+            <div class="food-content">
+
+                <h3>🍢 Kabob</h3>
+
+                <p>
+                    Sayohat davomida
+                    tatib ko‘rish mumkin.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="food-card">
+
+            <img
+                src="https://avatars.mds.yandex.net/i?id=4bd2ac17ddb78e3e26b48018ac444644661ca684-5336554-images-thumbs&n=13"
+                alt="Mastava"
+            >
+
+            <div class="food-content">
+
+                <h3>🍲 Mastava</h3>
+
+                <p>
+                    To‘yimli va mazali
+                    milliy taom.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MARSHRUT -->
+
+<section id="marshrut">
+
+    <h2>📅 3 kunlik Jizzax sayohati</h2>
+
+    <div class="route">
+
+
+        <div class="day">
+
+            <h3>🗓️ 1-kun — Jizzax shahri</h3>
+
+            <p>
+                🏙️ Jizzax shahrini aylaning.
+                <br>
+                🍽️ Jizzax somsasini tatib ko‘ring.
+                <br>
+                📸 Shahar bo‘ylab suratga tushing.
+                <br>
+                🌙 Mehmonxonada dam oling.
+            </p>
+
+        </div>
+
+
+        <div class="day">
+
+            <h3>🗓️ 2-kun — Zomin</h3>
+
+            <p>
+                🏔️ Zomin tog‘lariga boring.
+                <br>
+                🌲 Tabiat qo‘ynida sayr qiling.
+                <br>
+                📸 Tog‘ manzaralarini suratga oling.
+                <br>
+                🏕️ Dam olish maskanida hordiq chiqaring.
+            </p>
+
+        </div>
+
+
+        <div class="day">
+
+            <h3>🗓️ 3-kun — Forish</h3>
+
+            <p>
+                🏕️ Forish tomon yo‘l oling.
+                <br>
+                🌄 Tog‘ manzaralaridan bahramand bo‘ling.
+                <br>
+                🍽️ Milliy taomlardan tatib ko‘ring.
+                <br>
+                🚗 Jizzax shahriga qayting.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BUDJET -->
+
+<section id="budjet">
+
+    <h2>💰 Taxminiy sayohat budjeti</h2>
+
+    <div class="budget">
+
+
+        <div class="budget-card">
+
+            <h3>💰 Tejamkor</h3>
+
+            <div class="price">
+                250–450 ming so‘m
+            </div>
+
+            <p>
+                Kunlik taxminiy xarajat:
+            </p>
+
+            <br>
+
+            <p>
+                🚌 Transport
+                <br>
+                🍽️ Oddiy ovqat
+                <br>
+                🏨 Arzon turar joy
+            </p>
+
+        </div>
+
+
+        <div class="budget-card">
+
+            <h3>💰💰 O‘rtacha</h3>
+
+            <div class="price">
+                500–900 ming so‘m
+            </div>
+
+            <p>
+                Kunlik taxminiy xarajat:
+            </p>
+
+            <br>
+
+            <p>
+                🚕 Taksi
+                <br>
+                🍽️ Restoran
+                <br>
+                🏨 O‘rtacha mehmonxona
+            </p>
+
+        </div>
+
+
+        <div class="budget-card">
+
+            <h3>💰💰💰 Qulay</h3>
+
+            <div class="price">
+                1 mln+ so‘m
+            </div>
+
+            <p>
+                Kunlik taxminiy xarajat:
+            </p>
+
+            <br>
+
+            <p>
+                🚕 Taksi
+                <br>
+                🍽️ Restoran
+                <br>
+                🏨 Qulay mehmonxona
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MAP -->
+
+<section>
+
+    <h2>🗺️ Jizzax xaritasi</h2>
+
+    <div class="about">
+
+        <p>
+            Jizzaxdagi sayohat joylarini
+            xaritada ko‘rishingiz mumkin.
+        </p>
+
+        <a
+            class="btn blue"
+            target="_blank"
+            href="https://www.google.com/maps/search/Jizzax+Uzbekistan"
+        >
+            🗺️ Google Maps
+        </a>
+
+    </div>
+
+</section>
+
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>🇺🇿 Jizzax Travel</h2>
+
+    <p>
+        Jizzaxga sayohat qiling va
+        unutilmas taassurotlar oling!
+    </p>
+
+    <p>
+        © 2026 Jizzax Travel
+    </p>
+
+</footer>
+
+
+</body>
+</html>
+

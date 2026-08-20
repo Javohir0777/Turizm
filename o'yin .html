@@ -1,0 +1,2210 @@
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>🇺🇿 O‘zbekiston Aqlli Gidi</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#041522,#07516b,#06263b);
+    color:white;
+}
+
+header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    padding:18px 30px;
+    background:#02111bf5;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 5px 25px #0008;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    color:#ffd43b;
+}
+
+.languageBox{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+.languageBox select{
+    padding:12px 15px;
+    border:0;
+    border-radius:12px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button{
+    border:0;
+    padding:12px 18px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.yellow{
+    background:#ffd43b;
+    color:#222;
+}
+
+.green{
+    background:#00c878;
+    color:white;
+}
+
+.container{
+    max-width:1500px;
+    margin:auto;
+    padding:25px;
+    display:grid;
+    grid-template-columns:330px 1fr;
+    gap:22px;
+}
+
+.sidebar,
+.main{
+    background:#0b3049ee;
+    border-radius:25px;
+    border:1px solid #ffffff18;
+    box-shadow:0 15px 40px #0006;
+}
+
+.sidebar{
+    padding:20px;
+    text-align:center;
+}
+
+.main{
+    overflow:hidden;
+}
+
+h1,h2{
+    color:#ffd43b;
+}
+
+
+/* ================= BOT ================= */
+
+.bot{
+    width:250px;
+    height:400px;
+    position:relative;
+    margin:10px auto 20px;
+    animation:float 3s infinite ease-in-out;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-8px);
+    }
+}
+
+.head{
+    position:absolute;
+    top:15px;
+    left:63px;
+    width:125px;
+    height:140px;
+    background:linear-gradient(145deg,#f5bd91,#b96849);
+    border-radius:48%;
+    z-index:5;
+    box-shadow:inset -8px -5px 15px #8d4c38;
+}
+
+.hair{
+    position:absolute;
+    top:-12px;
+    left:-5px;
+    width:135px;
+    height:65px;
+    background:#151515;
+    border-radius:70px 70px 20px 20px;
+}
+
+.ear{
+    position:absolute;
+    top:58px;
+    width:25px;
+    height:45px;
+    background:#d88965;
+    border-radius:50%;
+}
+
+.ear.left{
+    left:-18px;
+}
+
+.ear.right{
+    right:-18px;
+}
+
+.eye{
+    position:absolute;
+    top:65px;
+    width:18px;
+    height:18px;
+    background:#111;
+    border-radius:50%;
+}
+
+.eye:after{
+    content:"";
+    position:absolute;
+    width:5px;
+    height:5px;
+    background:white;
+    border-radius:50%;
+    left:4px;
+    top:3px;
+}
+
+.eye.left{
+    left:25px;
+}
+
+.eye.right{
+    right:25px;
+}
+
+.brow{
+    position:absolute;
+    top:52px;
+    width:32px;
+    height:5px;
+    background:#351b12;
+    border-radius:10px;
+}
+
+.brow.left{
+    left:20px;
+    transform:rotate(-8deg);
+}
+
+.brow.right{
+    right:20px;
+    transform:rotate(8deg);
+}
+
+.nose{
+    position:absolute;
+    top:77px;
+    left:55px;
+    width:18px;
+    height:30px;
+    border-right:3px solid #9e5941;
+    border-bottom:2px solid #9e5941;
+    border-radius:0 0 10px 0;
+}
+
+.mouth{
+    position:absolute;
+    top:111px;
+    left:40px;
+    width:45px;
+    height:10px;
+    background:#7d2032;
+    border-radius:0 0 25px 25px;
+}
+
+.bot.talking .mouth{
+    height:25px;
+    border-radius:50%;
+}
+
+.neck{
+    position:absolute;
+    top:145px;
+    left:105px;
+    width:40px;
+    height:35px;
+    background:#d88b65;
+}
+
+.body{
+    position:absolute;
+    top:170px;
+    left:42px;
+    width:165px;
+    height:125px;
+    background:linear-gradient(135deg,#2196f3,#073c96);
+    border-radius:40px 40px 15px 15px;
+}
+
+.shirt{
+    position:absolute;
+    left:58px;
+    width:50px;
+    height:115px;
+    background:white;
+    clip-path:polygon(0 0,100% 0,75% 100%,25% 100%);
+}
+
+.tie{
+    position:absolute;
+    top:20px;
+    left:72px;
+    width:22px;
+    height:90px;
+    background:linear-gradient(90deg,#8b0000,#f44336,#8b0000);
+    clip-path:polygon(20% 0,80% 0,100% 78%,50% 100%,0 78%);
+}
+
+.arm{
+    position:absolute;
+    top:180px;
+    width:45px;
+    height:120px;
+    background:#176dcc;
+    border-radius:30px;
+    z-index:2;
+}
+
+.arm.left{
+    left:8px;
+    transform:rotate(15deg);
+}
+
+.arm.right{
+    right:8px;
+    transform:rotate(-15deg);
+}
+
+.hand{
+    position:absolute;
+    bottom:-18px;
+    left:-3px;
+    width:50px;
+    height:50px;
+    background:#d88b65;
+    border-radius:50%;
+}
+
+.bot.wave .arm.right{
+    animation:wave .3s infinite alternate;
+}
+
+@keyframes wave{
+    from{
+        transform:rotate(-65deg);
+    }
+
+    to{
+        transform:rotate(-25deg);
+    }
+}
+
+.leg{
+    position:absolute;
+    top:285px;
+    width:55px;
+    height:80px;
+    background:#17253c;
+    border-radius:8px 8px 20px 20px;
+}
+
+.leg.left{
+    left:62px;
+}
+
+.leg.right{
+    right:62px;
+}
+
+.shoe{
+    position:absolute;
+    top:355px;
+    width:75px;
+    height:30px;
+    background:#111;
+    border-radius:15px 25px 10px 10px;
+}
+
+.shoe.left{
+    left:45px;
+}
+
+.shoe.right{
+    right:45px;
+}
+
+
+/* ================= SPEECH ================= */
+
+.speech{
+    background:white;
+    color:#18202a;
+    border-radius:18px;
+    padding:16px;
+    line-height:1.5;
+    margin-bottom:15px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.stat{
+    background:#153e5b;
+    padding:12px;
+    border-radius:14px;
+}
+
+.stat b{
+    display:block;
+    color:#ffd43b;
+    font-size:22px;
+    margin-top:5px;
+}
+
+
+/* ================= HERO ================= */
+
+.hero{
+    height:400px;
+    position:relative;
+}
+
+.hero img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.heroText{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    padding:30px;
+    background:linear-gradient(transparent,#000e);
+}
+
+.heroText h1{
+    font-size:45px;
+    margin:0;
+}
+
+
+/* ================= REGIONS ================= */
+
+.content{
+    padding:25px;
+}
+
+.regions{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+}
+
+.region{
+    padding:15px;
+    background:#16435e;
+    border-radius:15px;
+    cursor:pointer;
+    border:2px solid transparent;
+    transition:.3s;
+}
+
+.region:hover,
+.region.active{
+    border-color:#ffd43b;
+    background:#205d7c;
+    transform:translateY(-3px);
+}
+
+
+/* ================= CARDS ================= */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+    margin-top:20px;
+}
+
+.card{
+    background:linear-gradient(145deg,#15425f,#0c2c43);
+    padding:20px;
+    border-radius:18px;
+    line-height:1.7;
+}
+
+.card h2{
+    margin-top:0;
+}
+
+
+/* ================= ASK ================= */
+
+.ask{
+    margin-top:20px;
+    background:#173d60;
+    padding:20px;
+    border-radius:20px;
+}
+
+.ask input{
+    width:75%;
+    padding:14px;
+    border:0;
+    border-radius:12px;
+    outline:none;
+    font-size:16px;
+}
+
+.answer{
+    margin-top:15px;
+    padding:20px;
+    background:white;
+    color:#222;
+    border-radius:15px;
+    display:none;
+    white-space:pre-line;
+    line-height:1.7;
+    max-height:600px;
+    overflow-y:auto;
+}
+
+
+/* ================= QUICK QUESTIONS ================= */
+
+.quickQuestions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:15px 0;
+}
+
+.quickQuestions button{
+    background:#2196f3;
+    color:white;
+    padding:9px 12px;
+    font-size:13px;
+}
+
+
+/* ================= MOBILE ================= */
+
+@media(max-width:1000px){
+
+    .container{
+        grid-template-columns:1fr;
+    }
+
+    .regions{
+        grid-template-columns:repeat(3,1fr);
+    }
+}
+
+@media(max-width:650px){
+
+    header{
+        flex-direction:column;
+        gap:10px;
+    }
+
+    .languageBox{
+        width:100%;
+        flex-direction:column;
+    }
+
+    .languageBox select{
+        width:100%;
+    }
+
+    .container{
+        padding:10px;
+    }
+
+    .regions{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .ask input{
+        width:100%;
+        margin-bottom:10px;
+    }
+
+    .heroText h1{
+        font-size:30px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+<div class="logo">
+🇺🇿 O‘ZBEKISTON AQILLI GIDI
+</div>
+
+<div class="languageBox">
+
+<select id="language" onchange="changeLanguage()">
+
+<option value="uz-UZ">
+🇺🇿 O‘zbekcha
+</option>
+
+<option value="en-US">
+🇬🇧 English
+</option>
+
+<option value="ru-RU">
+🇷🇺 Русский
+</option>
+
+<option value="ko-KR">
+🇰🇷 한국어
+</option>
+
+<option value="zh-CN">
+🇨🇳 中文
+</option>
+
+</select>
+
+
+<button class="yellow" onclick="speak()">
+🔊 Gid gapirsin
+</button>
+
+</div>
+
+</header>
+
+
+<div class="container">
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+<h2>
+🧭 Sayohat Gidi
+</h2>
+
+
+<div class="bot" id="bot">
+
+<div class="head">
+
+<div class="hair"></div>
+
+<div class="ear left"></div>
+<div class="ear right"></div>
+
+<div class="brow left"></div>
+<div class="brow right"></div>
+
+<div class="eye left"></div>
+<div class="eye right"></div>
+
+<div class="nose"></div>
+
+<div class="mouth"></div>
+
+</div>
+
+
+<div class="neck"></div>
+
+
+<div class="body">
+
+<div class="shirt"></div>
+
+<div class="tie"></div>
+
+</div>
+
+
+<div class="arm left">
+<div class="hand"></div>
+</div>
+
+<div class="arm right">
+<div class="hand"></div>
+</div>
+
+
+<div class="leg left"></div>
+<div class="leg right"></div>
+
+<div class="shoe left"></div>
+<div class="shoe right"></div>
+
+</div>
+
+
+<div class="speech" id="speech">
+
+👋 Salom! Men O‘zbekiston bo‘ylab
+sayohat qilishingizga yordam beradigan
+aqlli gidman.
+
+Istalgan viloyatni tanlang va
+men sizga batafsil ma'lumot beraman!
+
+</div>
+
+
+<div class="stats">
+
+<div class="stat">
+
+🏆 Ball
+
+<b id="score">
+0
+</b>
+
+</div>
+
+
+<div class="stat">
+
+⭐ Daraja
+
+<b id="level">
+1
+</b>
+
+</div>
+
+</div>
+
+
+<br>
+
+
+<button class="green" onclick="wave()">
+
+👋 Salomlashish
+
+</button>
+
+</aside>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="main">
+
+
+<div class="hero">
+
+<img
+id="heroImage"
+src="https://avatars.mds.yandex.net/i?id=39a0ead33bb978b423794b2f31da29a4057341b4-10766938-images-thumbs&n=13"
+>
+
+
+<div class="heroText">
+
+<h1 id="heroTitle">
+🇺🇿 O‘zbekiston
+</h1>
+
+<p id="heroDescription">
+
+Viloyatni tanlang va aqlli gid bilan
+batafsil suhbatlashing.
+
+</p>
+
+</div>
+
+</div>
+
+
+<div class="content">
+
+
+<h2>
+🗺️ O‘ZBEKISTON VILOYATLARI
+</h2>
+
+
+<div
+class="regions"
+id="regions">
+</div>
+
+
+<div id="regionInfo">
+
+
+<div class="card">
+
+<h2>
+🤖 Aqlli gid
+</h2>
+
+<p>
+
+Viloyat tanlang. Men sizga:
+
+<br><br>
+
+📜 batafsil tarix
+
+<br>
+🏛️ tarixiy obidalar
+
+<br>
+📍 sayyohlik joylari
+
+<br>
+🍲 milliy taomlar
+
+<br>
+🏙️ shaharlar
+
+<br>
+🌄 tabiat
+
+<br>
+🎭 madaniyat
+
+<br>
+👤 mashhur shaxslar
+
+<br>
+💡 qiziqarli faktlar
+
+<br>
+🧳 sayohat tavsiyalari
+
+haqida ma'lumot beraman.
+
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</main>
+
+</div>
+
+
+
+<script>
+
+
+/* =================================================
+   VILOYATLAR
+================================================= */
+
+const regions={
+
+
+"Andijon":{
+
+image:"https://avatars.mds.yandex.net/i?id=77a76fcacbf5bf270221006496980d84545e9449-8218044-images-thumbs&n=13",
+
+tarix:
+"Andijon Farg‘ona vodiysining qadimiy shaharlaridan biridir. " +
+"U Buyuk Ipak yo‘li bilan bog‘liq savdo va madaniyat markazlaridan bo‘lgan. " +
+"Shahar tarixi qadimiy davrlarga borib taqaladi.",
+
+joylar:
+"Bobur bog‘i, Xonobod, Andijon shahri, tarixiy masjidlar va mahalliy madaniyat maskanlarini ko‘rish mumkin.",
+
+taom:
+"Andijon palovi, somsa, manti, lag‘mon, kabob va turli milliy nonlar mashhur.",
+
+shaharlar:
+"Andijon, Asaka, Shahrixon, Xonobod, Qo‘rg‘ontepa va Marhamat.",
+
+tabiat:
+"Farg‘ona vodiysining yashil bog‘lari, qishloq hududlari va Xonobodning tog‘oldi manzaralari.",
+
+madaniyat:
+"Do‘ppido‘zlik, atlas-adras, yog‘och o‘ymakorligi va boshqa hunarmandchilik an'analari.",
+
+mashhur:
+"Zahiriddin Muhammad Bobur Andijon bilan bog‘liq eng mashhur tarixiy shaxslardan biridir.",
+
+fakt:
+"Andijon Boburning tug‘ilgan shahri sifatida tarixda alohida o‘rin tutadi.",
+
+maslahat:
+"Andijonga borganingizda mahalliy bozorlar, milliy taomlar va hunarmandchilik mahsulotlari bilan tanishish foydali."
+},
+
+
+"Buxoro":{
+
+image:"https://avatars.mds.yandex.net/i?id=e4f020af88efd626c8a86a704ee0d612f8ac5940-12422990-images-thumbs&n=13",
+
+tarix:
+"Buxoro Markaziy Osiyoning eng qadimiy madaniy markazlaridan biridir. " +
+"Shahar asrlar davomida ilm, savdo va diniy ta'lim markazi bo‘lib kelgan.",
+
+joylar:
+"Ark qal’asi, Poi Kalon majmuasi, Labi Hovuz, Chor Minor, qadimiy madrasalar va tarixiy ko‘chalar.",
+
+taom:
+"Buxoro palovi, somsa, kabob, shashlik, sho‘rva va mashhur Buxoro nonlari.",
+
+shaharlar:
+"Buxoro, Kogon, G‘ijduvon, Vobkent, Romitan va Shofirkon.",
+
+tabiat:
+"Buxoro vohasi, cho‘lga yaqin hududlar va sug‘oriladigan yashil yerlar.",
+
+madaniyat:
+"Zardo‘zlik, misgarlik, kulolchilik, yog‘och o‘ymakorligi va gilamchilik.",
+
+mashhur:
+"Imom al-Buxoriy, Bahouddin Naqshband va Abu Ali ibn Sino.",
+
+fakt:
+"Buxoro tarixiy markazi Buyuk Ipak yo‘lining muhim markazlaridan biri bo‘lgan.",
+
+maslahat:
+"Buxoroda tarixiy markazni piyoda aylanib chiqish juda qulay. Ertalab yoki kechqurun sayr qilish ayniqsa yoqimli."
+},
+
+
+"Jizzax":{
+
+image:"https://avatars.mds.yandex.net/i?id=a78e4b922b17c570786cf696529a88e9adf3080c-5159711-images-thumbs&n=13",
+
+tarix:
+"Jizzax qadimiy karvon yo‘llari chorrahasida joylashgan tarixiy hududlardan biridir.",
+
+joylar:
+"Zomin milliy tabiat bog‘i, Aydarko‘l, Forish, Baxmal va tog‘li maskanlar.",
+
+taom:
+"Jizzax somsasi, palov, kabob, sho‘rva va tandir taomlari.",
+
+shaharlar:
+"Jizzax, G‘allaorol, Zomin, Forish va Baxmal.",
+
+tabiat:
+"Zomin tog‘lari, Aydarko‘l, Nurota tog‘lari va keng dashtlar.",
+
+madaniyat:
+"Milliy kashtachilik, hunarmandchilik va xalq og‘zaki ijodi.",
+
+mashhur:
+"Jizzax Zomin va Baxmal kabi tabiiy hududlari bilan mashhur.",
+
+fakt:
+"Zomin hududi tog‘ turizmi va toza havosi bilan sayyohlarni jalb qiladi.",
+
+maslahat:
+"Tabiat qo‘ynida dam olishni istasangiz, Zomin va Baxmal yo‘nalishlarini rejalashtirish mumkin."
+},
+
+
+"Qashqadaryo":{
+
+image:"https://avatars.mds.yandex.net/i?id=102d1e1aade4a1868f7fc78851de7e70e302edc4-10496841-images-thumbs&n=13",
+
+tarix:
+"Qashqadaryo qadimgi So‘g‘d va Movarounnahr tarixida muhim o‘rin tutadi. " +
+"Shahrisabz hududi Amir Temur davri bilan chambarchas bog‘liq.",
+
+joylar:
+"Oqsaroy, Shahrisabz, Kitob, tog‘li hududlar va tarixiy majmualar.",
+
+taom:
+"Qashqadaryo palovi, tandir go‘sht, somsa, kabob va milliy non.",
+
+shaharlar:
+"Qarshi, Shahrisabz, Kitob, Koson va Chiroqchi.",
+
+tabiat:
+"Hisor tog‘lari, Kitob hududlari, vodiylar va tog‘oldi manzaralari.",
+
+madaniyat:
+"Kashtachilik, gilamchilik, kulolchilik va xalq san’ati.",
+
+mashhur:
+"Amir Temur Shahrisabz bilan chambarchas bog‘liq.",
+
+fakt:
+"Shahrisabz Amir Temur davrining muhim siyosiy va madaniy markazlaridan biri bo‘lgan.",
+
+maslahat:
+"Shahrisabzga tashrif buyurganda Oqsaroy va tarixiy markazni ko‘rishni rejalashtiring."
+},
+
+
+"Navoiy":{
+
+image:"https://avatars.mds.yandex.net/i?id=e273ae8dee2b276ff8986df0689a7fdf104cffdb-9154408-images-thumbs&n=13",
+
+tarix:
+"Navoiy hududi qadimiy karvon yo‘llari va cho‘l sivilizatsiyasi tarixiga ega.",
+
+joylar:
+"Sarmishsoy, Nurota, Raboti Malik, Qizilqum va tarixiy karvon yo‘llari.",
+
+taom:
+"Palov, somsa, kabob, sho‘rva va milliy nonlar .",
+
+shaharlar:
+"Navoiy, Zarafshon, Karmana va Nurota.",
+
+tabiat:
+"Qizilqum cho‘li, Nurota tog‘lari va cho‘l landshaftlari.",
+
+madaniyat:
+"Kulolchilik, zargarlik va hunarmandchilik.",
+
+mashhur:
+"Viloyat buyuk shoir Alisher Navoiy nomi bilan atalgan.",
+
+fakt:
+"Sarmishsoy qoyatosh suratlari qadimgi odamlarning hayoti haqida ma'lumot beradi.",
+
+maslahat:
+"Cho‘l hududlariga sayohat qilishda suv, quyoshdan himoyalanish vositalari va qulay kiyim olish muhim."
+},
+
+
+"Namangan":{
+
+image:"https://wikiway.com/upload/uf/3fb/namangan_7.jpg",
+
+tarix:
+"Namangan Farg‘ona vodiysining qadimiy madaniyat va hunarmandchilik markazlaridan biridir.",
+
+joylar:
+"Chortoq, Chust, Axsikent, Namangan shahri va tarixiy maskanlar.",
+
+taom:
+"Namangan palovi, somsa, manti, lag‘mon va norin.",
+
+shaharlar:
+"Namangan, Chust, Chortoq, Kosonsoy va Pop.",
+
+tabiat:
+"Chortoq, Kosonsoy, tog‘oldi hududlari va serhosil vodiy.",
+
+madaniyat:
+"Chust do‘ppisi, pichoqchilik, kashtachilik va hunarmandchilik.",
+
+mashhur:
+"Boborahim Mashrab Namangan bilan bog‘liq mashhur adabiyot vakili.",
+
+fakt:
+"Chust pichoqlari va do‘ppilari o‘zining hunarmandchilik an'analari bilan tanilgan.",
+
+maslahat:
+"Namanganda mahalliy hunarmandchilik mahsulotlarini tomosha qilish va Chustga tashrif buyurish qiziqarli."
+},
+
+
+"Samarqand":{
+
+image:"https://avatars.mds.yandex.net/i?id=251cffef536c15be30100346d43d75e8ed9d52d0-11370034-images-thumbs&n=13",
+
+tarix:
+"Samarqand dunyoning eng qadimiy shaharlaridan biri. " +
+"U Buyuk Ipak yo‘lining muhim markazi bo‘lib, Amir Temur va Temuriylar davrida yirik siyosiy va madaniy markazga aylangan.",
+
+joylar:
+"Registon maydoni, Shohi Zinda, Go‘ri Amir, Bibixonim masjidi, Ulug‘bek rasadxonasi va Afrosiyob.",
+
+taom:
+"Samarqand palovi, mashhur Samarqand noni, somsa, kabob va shashlik.",
+
+shaharlar:
+"Samarqand, Kattaqo‘rg‘on, Urgut, Jomboy va Bulung‘ur.",
+
+tabiat:
+"Zarafshon vodiysi, Urgut tog‘oldi hududlari, bog‘lar va yashil maydonlar.",
+
+madaniyat:
+"Me’morchilik, kulolchilik, kashtachilik, yog‘och o‘ymakorligi va milliy san’at.",
+
+mashhur:
+"Amir Temur, Mirzo Ulug‘bek, Imom Moturidiy va boshqa buyuk allomalar.",
+
+fakt:
+"Registon maydoni Samarqandning eng mashhur ramzlaridan biridir.",
+
+maslahat:
+"Samarqandga sayohatda Registon, Shohi Zinda, Go‘ri Amir va Ulug‘bek rasadxonasini bir kunlik reja asosida ko‘rish mumkin."
+},
+
+
+"Sirdaryo":{
+
+image:"https://avatars.mds.yandex.net/i?id=dfb524c8d6db835251e7249115f3b18a5828d24a-7716203-images-thumbs&n=13",
+
+tarix:
+"Sirdaryo viloyati Sirdaryo daryosi va Mirzacho‘lni o‘zlashtirish tarixi bilan bog‘liq.",
+
+joylar:
+"Guliston, Sirdaryo bo‘ylari, Sardoba va Mirzacho‘l hududlari.",
+
+taom:
+"Palov, somsa, sho‘rva, kabob va milliy non.",
+
+shaharlar:
+"Guliston, Yangiyer va Shirin.",
+
+tabiat:
+"Sirdaryo daryosi, keng dashtlar va sug‘oriladigan yerlar.",
+
+madaniyat:
+"Dehqonchilik an’analari, hunarmandchilik va xalq madaniyati.",
+
+mashhur:
+"Guliston shahri viloyatning ma’muriy markazidir.",
+
+fakt:
+"Mirzacho‘lni o‘zlashtirish viloyat tarixidagi muhim jarayonlardan biri bo‘lgan.",
+
+maslahat:
+"Viloyat bo‘ylab sayohatda tabiat va mahalliy qishloq hayotini kuzatish qiziqarli."
+},
+
+
+"Surxondaryo":{
+
+image:"https://avatars.mds.yandex.net/i?id=f069b0e774a3c36f1b9291e8def02225f0441335-3607511-images-thumbs&n=13",
+
+tarix:
+"Surxondaryo qadimgi Baqtriya hududlari bilan bog‘liq. " +
+"Termiz atrofida ko‘plab arxeologik yodgorliklar mavjud.",
+
+joylar:
+"Termiz, Fayoztepa, Kampirtepa, Dalvarzintepa va Boysun.",
+
+taom:
+"Surxon palovi, tandir go‘sht, somsa, kabob va sho‘rvalar.",
+
+shaharlar:
+"Termiz, Denov, Boysun, Sherobod va Jarqo‘rg‘on.",
+
+tabiat:
+"Boysun tog‘lari, Surxon vohasi va Hisor tizmalari.",
+
+madaniyat:
+"Boysun folklori, baxshichilik, kashtachilik va milliy hunarmandchilik.",
+
+mashhur:
+"Abu Iso at-Termiziy va Hakim at-Termiziy.",
+
+fakt:
+"Termiz qadimiy savdo va madaniyat markazlaridan biri bo‘lgan.",
+
+maslahat:
+"Tarixga qiziqsangiz, Termizdagi arxeologik yodgorliklarni alohida rejalashtirish tavsiya etiladi."
+},
+
+
+"Toshkent":{
+
+image:"https://avatars.mds.yandex.net/i?id=276c548688cf17e5f18539d9acca96be85946b96-4611905-images-thumbs&n=13",
+
+tarix:
+"Toshkent O‘zbekistonning poytaxti va Markaziy Osiyoning yirik shaharlaridan biri. " +
+"Shahar tarixi ikki ming yildan ortiq davrni qamrab oladi.",
+
+joylar:
+"Hazrati Imom, Chorsu bozori, Amir Temur maydoni, Toshkent teleminorasi, Chorvoq, Chimyon va muzeylar.",
+
+taom:
+"Toshkent palovi, norin, manti, somsa, kabob va shashlik.",
+
+shaharlar:
+"Toshkent shahri, Angren, Olmaliq, Chirchiq va Bekobod.",
+
+tabiat:
+"Chorvoq, Chimyon, Ugam-Chatqol tog‘lari va Chirchiq vodiysi.",
+
+madaniyat:
+"Teatr, muzey, zamonaviy san’at, hunarmandchilik va milliy me’morchilik.",
+
+mashhur:
+"Alisher Navoiy, Amir Temur va ko‘plab olimlar Toshkent tarixi bilan bog‘liq.",
+
+fakt:
+"Toshkent O‘zbekistonning eng yirik siyosiy, iqtisodiy va madaniy markazidir.",
+
+maslahat:
+"Toshkentda tarixiy joylar bilan birga zamonaviy savdo markazlari, muzeylar va restoranlarni ham ko‘rish mumkin."
+},
+
+
+"Farg‘ona":{
+
+image:"https://avatars.mds.yandex.net/i?id=77df6e2939efcef1a0f836e38553de69e12dedea-4864596-images-thumbs&n=13",
+
+tarix:
+"Farg‘ona vodiysi qadimdan savdo, dehqonchilik va hunarmandchilik markazi bo‘lib kelgan.",
+
+joylar:
+"Qo‘qon, Xudoyorxon o‘rdasi, Marg‘ilon, Rishton va Quva.",
+
+taom:
+"Farg‘ona palovi, manti, somsa, norin va lag‘mon.",
+
+shaharlar:
+"Farg‘ona, Qo‘qon, Marg‘ilon, Rishton va Quva.",
+
+tabiat:
+"Vodiy, bog‘lar, tog‘oldi hududlari va daryo vodiylari.",
+
+madaniyat:
+"Marg‘ilon atlasi, Rishton kulolchilik maktabi va Qo‘qon hunarmandchiligi.",
+
+mashhur:
+"Qo‘qon xonligi tarixi va Marg‘ilon hunarmandchiligi bilan mashhur.",
+
+fakt:
+"Rishton kulolchilik an'analari bilan mashhur.",
+
+maslahat:
+"Farg‘onaga sayohatda Marg‘ilon va Rishtondagi hunarmandchilik markazlarini ko‘rish foydali."
+},
+
+
+"Xorazm":{
+
+image:"https://avatars.mds.yandex.net/i?id=a47a1aef02c476b9bb70302603801111eb576644-5231722-images-thumbs&n=13",
+
+tarix:
+"Xorazm Markaziy Osiyoning qadimiy sivilizatsiya o‘choqlaridan biri. " +
+"Hudud ilm-fan tarixida katta ahamiyatga ega.",
+
+joylar:
+"Ichan Qal’a, Kalta Minor, Toshhovli, Juma masjidi va Xiva.",
+
+taom:
+"Shivit oshi, tuxum barak, palov, somsa va boshqa milliy taomlar.",
+
+shaharlar:
+"Urganch, Xiva, Hazorasp va Shovot.",
+
+tabiat:
+"Amudaryo, voha, sug‘oriladigan yerlar va cho‘l hududlari.",
+
+madaniyat:
+"Xorazm lazgisi, yog‘och o‘ymakorligi, kulolchilik va zardo‘zlik.",
+
+mashhur:
+"Muhammad al-Xorazmiy, Abu Rayhon Beruniy va boshqa buyuk olimlar.",
+
+fakt:
+"Ichan Qal’a Xivaning eng mashhur tarixiy majmualaridan biridir.",
+
+maslahat:
+"Xivada Ichan Qal’a ichidagi tarixiy obidalarni piyoda aylanib ko‘rish juda qulay."
+}
+
+};
+
+
+/* =================================================
+   VILOYATLARNI EKRANGA CHIQARISH
+================================================= */
+
+const regionBox =
+document.getElementById("regions");
+
+
+Object.keys(regions).forEach(
+(name,index)=>{
+
+    const div =
+    document.createElement("div");
+
+    div.className="region";
+
+    div.innerHTML =
+    `<b>${index+1}. ${name}</b>`;
+
+    div.onclick=function(){
+
+        openRegion(name,this);
+
+    };
+
+    regionBox.appendChild(div);
+
+});
+
+
+let currentRegion=null;
+
+let score=0;
+
+
+/* =================================================
+   VILOYATNI OCHISH
+================================================= */
+
+function openRegion(name,element){
+
+    currentRegion=name;
+
+    const data=regions[name];
+
+
+    document
+    .querySelectorAll(".region")
+    .forEach(x =>
+        x.classList.remove("active")
+    );
+
+
+    element.classList.add("active");
+
+
+    document.getElementById("heroImage").src =
+    data.image;
+
+
+    document.getElementById("heroTitle").innerText =
+    "📍 "+name;
+
+
+    document.getElementById("heroDescription").innerText =
+    data.tarix;
+
+
+    document.getElementById("regionInfo").innerHTML=`
+
+    <div class="cards">
+
+
+        <div class="card">
+
+            <h2>📜 Batafsil tarixi</h2>
+
+            <p>${data.tarix}</p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>📍 Sayyohlik joylari</h2>
+
+            <p>${data.joylar}</p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>🍲 Milliy taomlari</h2>
+
+            <p>${data.taom}</p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>🏙️ Shaharlari</h2>
+
+            <p>${data.shaharlar}</p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>🌄 Tabiati</h2>
+
+            <p>${data.tabiat}</p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>🎭 Madaniyati</h2>
+
+            <p>${data.madaniyat}</p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>👤 Mashhur shaxslar</h2>
+
+            <p>${data.mashhur}</p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>💡 Qiziqarli fakt</h2>
+
+            <p>${data.fakt}</p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>🧳 Sayohat maslahati</h2>
+
+            <p>${data.maslahat}</p>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="ask">
+
+        <h2>
+        🤖 Aqlli Giddan Savol So‘rang
+        </h2>
+
+
+        <p>
+        ${name} haqida istalgan savolingizni bering.
+        Men sizga batafsil javob beraman.
+        </p>
+
+
+        <div class="quickQuestions">
+
+            <button onclick="quickAsk('Batafsil ma\\'lumot ber')">
+            📚 Batafsil
+            </button>
+
+            <button onclick="quickAsk('Tarixi qanday?')">
+            📜 Tarixi
+            </button>
+
+            <button onclick="quickAsk('Qayerlarga borish mumkin?')">
+            📍 Joylar
+            </button>
+
+            <button onclick="quickAsk('Qanday taomlari bor?')">
+            🍲 Taomlar
+            </button>
+
+            <button onclick="quickAsk('Tabiati qanday?')">
+            🌄 Tabiat
+            </button>
+
+            <button onclick="quickAsk('Mashhur shaxslari kim?')">
+            👤 Mashhurlar
+            </button>
+
+            <button onclick="quickAsk('Qiziqarli fakt ayt')">
+            💡 Fakt
+            </button>
+
+            <button onclick="quickAsk('Sayohat uchun maslahat ber')">
+            🧳 Maslahat
+            </button>
+
+        </div>
+
+
+        <input
+        id="question"
+        placeholder="${name} haqida savol yozing..."
+        onkeydown="if(event.key==='Enter')askBot()"
+        >
+
+
+        <button
+        class="yellow"
+        onclick="askBot()">
+
+        💬 So‘rash
+
+        </button>
+
+
+        <div
+        class="answer"
+        id="answer">
+        </div>
+
+    </div>
+
+    `;
+
+
+    score+=10;
+
+    updateScore();
+
+
+    speakText(
+        `${name} viloyatiga xush kelibsiz. `+
+        `${data.tarix}`
+    );
+
+}
+
+
+/* =================================================
+   TEZKOR SAVOL
+================================================= */
+
+function quickAsk(text){
+
+    const input =
+    document.getElementById("question");
+
+    if(!input)return;
+
+    input.value=text;
+
+    askBot();
+
+}
+
+
+/* =================================================
+   SAVOL-JAVOB
+================================================= */
+
+function askBot(){
+
+    const input =
+    document.getElementById("question");
+
+
+    if(!input)return;
+
+
+    const q =
+    input.value
+    .toLowerCase()
+    .trim();
+
+
+    if(!q){
+
+        answerBot(
+            "❗ Iltimos, savolingizni yozing."
+        );
+
+        return;
+
+    }
+
+
+    if(!currentRegion){
+
+        answerBot(
+            "🗺️ Avval viloyatlardan birini tanlang."
+        );
+
+        return;
+
+    }
+
+
+    const data =
+    regions[currentRegion];
+
+
+    let answer="";
+
+
+    /* BATAFSIL */
+
+    if(
+
+        q.includes("batafsil") ||
+        q.includes("to‘liq") ||
+        q.includes("to'liq") ||
+        q.includes("hammasi") ||
+        q.includes("ma'lumot") ||
+        q.includes("malumot")
+
+    ){
+
+        answer =
+
+        `🇺🇿 ${currentRegion} HAQIDA BATAFSIL MA'LUMOT
+
+📜 TARIXI
+
+${data.tarix}
+
+
+🏛️ TARIXIY VA SAYYOHLIK JOYLARI
+
+${data.joylar}
+
+
+🍲 MILLIY TAOMLARI
+
+${data.taom}
+
+
+🏙️ SHAHARLARI
+
+${data.shaharlar}
+
+
+🌄 TABIATI
+
+${data.tabiat}
+
+
+🎭 MADANIYATI
+
+${data.madaniyat}
+
+
+👤 MASHHUR SHAXSLARI
+
+${data.mashhur}
+
+
+💡 QIZIQARLI FAKT
+
+${data.fakt}
+
+
+🧳 SAYOHAT MASLAHATI
+
+${data.maslahat}`;
+
+    }
+
+
+    /* TARIX */
+
+    else if(
+
+        q.includes("tarix") ||
+        q.includes("tarixi") ||
+        q.includes("qadim")
+
+    ){
+
+        answer =
+        `📜 ${currentRegion} TARIXI
+
+${data.tarix}`;
+
+    }
+
+
+    /* JOYLAR */
+
+    else if(
+
+        q.includes("joy") ||
+        q.includes("sayyoh") ||
+        q.includes("turizm") ||
+        q.includes("qayer") ||
+        q.includes("ko‘rish") ||
+        q.includes("ko'rish") ||
+        q.includes("ziyorat")
+
+    ){
+
+        answer =
+        `📍 ${currentRegion} SAYYOHLIK JOYLARI
+
+${data.joylar}`;
+
+    }
+
+
+    /* TAOM */
+
+    else if(
+
+        q.includes("taom") ||
+        q.includes("ovqat") ||
+        q.includes("yeyish") ||
+        q.includes("palov") ||
+        q.includes("somsa") ||
+        q.includes("osh")
+
+    ){
+
+        answer =
+        `🍲 ${currentRegion} MILLIY TAOMLARI
+
+${data.taom}`;
+
+    }
+
+
+    /* SHAHAR */
+
+    else if(
+
+        q.includes("shahar") ||
+        q.includes("tuman")
+
+    ){
+
+        answer =
+        `🏙️ ${currentRegion} SHAHARLARI
+
+${data.shaharlar}`;
+
+    }
+
+
+    /* TABIAT */
+
+    else if(
+
+        q.includes("tabiat") ||
+        q.includes("tog") ||
+        q.includes("tog‘") ||
+        q.includes("daryo") ||
+        q.includes("ko‘l") ||
+        q.includes("ko'l")
+
+    ){
+
+        answer =
+        `🌄 ${currentRegion} TABIATI
+
+${data.tabiat}`;
+
+    }
+
+
+    /* MADANIYAT */
+
+    else if(
+
+        q.includes("madaniyat") ||
+        q.includes("san'at") ||
+        q.includes("sanat") ||
+        q.includes("hunarmand") ||
+        q.includes("an'ana")
+
+    ){
+
+        answer =
+        `🎭 ${currentRegion} MADANIYATI
+
+${data.madaniyat}`;
+
+    }
+
+
+    /* MASHHUR */
+
+    else if(
+
+        q.includes("mashhur") ||
+        q.includes("olim") ||
+        q.includes("shaxs") ||
+        q.includes("kim") ||
+        q.includes("bobur") ||
+        q.includes("amir temur")
+
+    ){
+
+        answer =
+        `👤 ${currentRegion} MASHHUR SHAXSLARI
+
+${data.mashhur}`;
+
+    }
+
+
+    /* FAKT */
+
+    else if(
+
+        q.includes("fakt") ||
+        q.includes("qiziq") ||
+        q.includes("qiziqarli")
+
+    ){
+
+        answer =
+        `💡 ${currentRegion} HAQIDA QIZIQARLI FAKT
+
+${data.fakt}`;
+
+    }
+
+
+    /* MASLAHAT */
+
+    else if(
+
+        q.includes("maslahat") ||
+        q.includes("tavsiya") ||
+        q.includes("sayohat reja") ||
+        q.includes("qanday bor")
+
+    ){
+
+        answer =
+        `🧳 ${currentRegion} UCHUN SAYOHAT MASLAHATI
+
+${data.maslahat}`;
+
+    }
+
+
+    /* SALOM */
+
+    else if(
+
+        q.includes("salom") ||
+        q.includes("assalom")
+
+    ){
+
+        answer =
+        `👋 Assalomu alaykum!
+
+${currentRegion} haqida istalgan savolingizni bering.
+
+Masalan:
+"Tarixi qanday?"
+"Qayerlarga borish mumkin?"
+"Qiziqarli fakt ayt"
+"Batafsil ma'lumot ber"`;
+
+    }
+
+
+    /* RAHMAT */
+
+    else if(
+        q.includes("rahmat")
+    ){
+
+        answer =
+        `😊 Arzimaydi!
+
+${currentRegion} haqida yana savolingiz bo‘lsa, bemalol so‘rang.`;
+
+    }
+
+
+    /* UMUMIY */
+
+    else{
+
+        answer =
+
+        `🤖 Men ${currentRegion} haqida quyidagi mavzularda ma'lumot bera olaman:
+
+📜 Tarixi
+🏛️ Tarixiy joylari
+📍 Sayyohlik maskanlari
+🍲 Milliy taomlari
+🏙️ Shaharlari
+🌄 Tabiati
+🎭 Madaniyati
+👤 Mashhur shaxslari
+💡 Qiziqarli faktlari
+🧳 Sayohat maslahati
+
+Masalan:
+
+"Qiziqarli fakt ayt"
+
+yoki
+
+"Batafsil ma'lumot ber"`;
+
+    }
+
+
+    answerBot(answer);
+
+
+    score+=5;
+
+    updateScore();
+
+}
+
+
+/* =================================================
+   JAVOB
+================================================= */
+
+function answerBot(text){
+
+    const box =
+    document.getElementById("answer");
+
+
+    if(!box)return;
+
+
+    box.style.display="block";
+
+    box.innerText=text;
+
+
+    speakText(text);
+
+}
+
+
+/* =================================================
+   BALL
+================================================= */
+
+function updateScore(){
+
+    document.getElementById("score").innerText =
+    score;
+
+
+    document.getElementById("level").innerText =
+    Math.floor(score/50)+1;
+
+}
+
+
+/* =================================================
+   TIL
+================================================= */
+
+let currentLanguage="uz-UZ";
+
+
+function changeLanguage(){
+
+    currentLanguage =
+    document.getElementById("language").value;
+
+
+    const messages={
+
+        "uz-UZ":
+        "Til o‘zbek tiliga o‘zgartirildi. Men sizga O‘zbekiston bo‘ylab sayohat qilishda yordam beraman.",
+
+        "en-US":
+        "The language has been changed to English. I can help you travel around Uzbekistan.",
+
+        "ru-RU":
+        "Язык изменён на русский. Я помогу вам путешествовать по Узбекистану.",
+
+        "ko-KR":
+        "언어가 한국어로 변경되었습니다. 제가 우즈베키스탄 여행을 도와드리겠습니다.",
+
+        "zh-CN":
+        "语言已切换为中文。我可以帮助您游览乌兹别克斯坦。"
+
+    };
+
+
+    speakText(
+        messages[currentLanguage]
+    );
+
+}
+
+
+/* =================================================
+   OVOZ
+================================================= */
+
+function speakText(text){
+
+    const bot =
+    document.getElementById("bot");
+
+
+    bot.classList.add("talking");
+
+
+    if(!("speechSynthesis" in window)){
+
+        alert(
+            "Brauzeringiz ovozli funksiyani qo‘llab-quvvatlamaydi."
+        );
+
+        bot.classList.remove("talking");
+
+        return;
+
+    }
+
+
+    speechSynthesis.cancel();
+
+
+    const speech =
+    new SpeechSynthesisUtterance(text);
+
+
+    speech.lang =
+    currentLanguage;
+
+
+    speech.rate=0.9;
+
+    speech.pitch=1;
+
+
+    const voices =
+    speechSynthesis.getVoices();
+
+
+    let voice =
+    voices.find(function(v){
+
+        return v.lang.toLowerCase() ===
+        currentLanguage.toLowerCase();
+
+    });
+
+
+    if(!voice){
+
+        const languageCode =
+        currentLanguage
+        .split("-")[0]
+        .toLowerCase();
+
+
+        voice =
+        voices.find(function(v){
+
+            return v.lang
+            .toLowerCase()
+            .startsWith(languageCode);
+
+        });
+
+    }
+
+
+    if(voice){
+
+        speech.voice=voice;
+
+    }
+
+
+    speech.onstart=function(){
+
+        bot.classList.add("talking");
+
+    };
+
+
+    speech.onend=function(){
+
+        bot.classList.remove("talking");
+
+    };
+
+
+    speech.onerror=function(){
+
+        bot.classList.remove("talking");
+
+    };
+
+
+    speechSynthesis.speak(speech);
+
+}
+
+
+if("speechSynthesis" in window){
+
+    speechSynthesis.onvoiceschanged=function(){
+
+        speechSynthesis.getVoices();
+
+    };
+
+}
+
+
+/* =================================================
+   GID GAPIRSIN
+================================================= */
+
+function speak(){
+
+    let text="";
+
+
+    if(currentLanguage==="uz-UZ"){
+
+        text =
+        "Salom! Men O‘zbekiston bo‘ylab sayohat qilishingizga yordam beradigan aqlli gidman. Istalgan viloyatni tanlang va men sizga batafsil ma'lumot beraman.";
+
+    }
+
+
+    else if(currentLanguage==="en-US"){
+
+        text =
+        "Hello! I am your smart travel guide for Uzbekistan. Choose any region and I will give you detailed information about its history, attractions, food, culture and nature.";
+
+    }
+
+
+    else if(currentLanguage==="ru-RU"){
+
+        text =
+        "Здравствуйте! Я ваш умный туристический гид по Узбекистану. Выберите любой регион, и я расскажу вам подробно о его истории, достопримечательностях, кухне, культуре и природе.";
+
+    }
+
+
+    else if(currentLanguage==="ko-KR"){
+
+        text =
+        "안녕하세요! 저는 우즈베키스탄 스마트 여행 가이드입니다. 지역을 선택하시면 역사, 관광지, 음식, 문화와 자연에 대해 자세히 알려드리겠습니다.";
+
+    }
+
+
+    else if(currentLanguage==="zh-CN"){
+
+        text =
+        "您好！我是您的乌兹别克斯坦智能旅游向导。请选择一个地区，我会详细介绍当地的历史、景点、美食、文化和自然。";
+
+    }
+
+
+    speakText(text);
+
+}
+
+
+/* =================================================
+   SALOMLASHISH
+================================================= */
+
+function wave(){
+
+    const bot =
+    document.getElementById("bot");
+
+
+    bot.classList.add("wave");
+
+
+    let text="";
+
+
+    if(currentLanguage==="uz-UZ"){
+
+        text =
+        "Assalomu alaykum! Men O‘zbekistonning aqlli sayohat gidiman. Istalgan viloyatni tanlang va menga savol bering!";
+
+    }
+
+
+    else if(currentLanguage==="en-US"){
+
+        text =
+        "Hello! I am your smart travel guide to Uzbekistan. Choose a region and ask me anything!";
+
+    }
+
+
+    else if(currentLanguage==="ru-RU"){
+
+        text =
+        "Здравствуйте! Я ваш умный туристический гид по Узбекистану. Выберите регион и задайте мне вопрос!";
+
+    }
+
+
+    else if(currentLanguage==="ko-KR"){
+
+        text =
+        "안녕하세요! 저는 우즈베키스탄 스마트 여행 가이드입니다. 지역을 선택하고 저에게 질문해 주세요!";
+
+    }
+
+
+    else if(currentLanguage==="zh-CN"){
+
+        text =
+        "您好！我是乌兹别克斯坦智能旅游向导。请选择一个地区并向我提问！";
+
+    }
+
+
+    speakText(text);
+
+
+    setTimeout(function(){
+
+        bot.classList.remove("wave");
+
+    },2500);
+
+}
+
+</script>
+
+</body>
+</html>
+

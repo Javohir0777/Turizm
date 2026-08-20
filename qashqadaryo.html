@@ -1,0 +1,727 @@
+
+
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Qashqadaryo — Go'zal voha</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f8f5;
+            color: #222;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 18px 7%;
+
+            background: rgba(0, 50, 35, 0.85);
+            backdrop-filter: blur(12px);
+
+            box-shadow: 0 3px 20px rgba(0,0,0,.2);
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #ffd43b;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #ffd43b;
+        }
+
+        /* HERO */
+
+        .hero {
+            height: 100vh;
+            min-height: 650px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+            color: white;
+
+            background:
+                linear-gradient(
+                    rgba(0,40,30,.55),
+                    rgba(0,20,10,.65)
+                ),
+                url("https://avatars.mds.yandex.net/i?id=ccf483cfc09f30bee96b93c7229a1b1487ad556b-7665183-images-thumbs&n=13");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 30px;
+
+            animation: appear 1.5s ease;
+        }
+
+        .hero h1 {
+            font-size: clamp(50px, 8vw, 100px);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+
+            text-shadow: 0 5px 20px rgba(0,0,0,.5);
+        }
+
+        .hero h1 span {
+            color: #ffd43b;
+        }
+
+        .hero p {
+            font-size: 22px;
+            margin: 20px 0 35px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+
+            padding: 15px 35px;
+            border-radius: 50px;
+
+            background: #ffd43b;
+            color: #173d2e;
+
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+
+            transition: .3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.03);
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,.3);
+        }
+
+        /* COMMON */
+
+        section {
+            padding: 90px 7%;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .title h2 {
+            color: #087f5b;
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .title p {
+            color: #666;
+            font-size: 18px;
+        }
+
+        /* ABOUT */
+
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img {
+            width: 100%;
+            height: 430px;
+            object-fit: cover;
+
+            border-radius: 25px;
+
+            box-shadow: 0 15px 40px rgba(0,0,0,.18);
+
+            transition: .5s;
+        }
+
+        .about-img:hover {
+            transform: scale(1.03);
+        }
+
+        .about-text h3 {
+            color: #075e43;
+            font-size: 34px;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            font-size: 18px;
+            line-height: 1.9;
+            color: #555;
+        }
+
+        /* STATISTICS */
+
+        .stats {
+            background: linear-gradient(135deg, #075e43, #0ca678);
+            color: white;
+
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+
+            text-align: center;
+        }
+
+        .stat {
+            padding: 25px;
+        }
+
+        .stat h3 {
+            font-size: 45px;
+            color: #ffd43b;
+        }
+
+        .stat p {
+            margin-top: 8px;
+            font-size: 17px;
+        }
+
+        /* CARDS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+
+            box-shadow: 0 8px 30px rgba(0,0,0,.1);
+
+            transition: .4s;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,.18);
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-content h3 {
+            color: #087f5b;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .card-content p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* HISTORY */
+
+        .history {
+            background:
+                linear-gradient(
+                    rgba(0,50,35,.88),
+                    rgba(0,50,35,.88)
+                ),
+                url("https://avatars.mds.yandex.net/i?id=ccf483cfc09f30bee96b93c7229a1b1487ad556b-7665183-images-thumbs&n=13");
+
+            background-size: cover;
+            background-position: center;
+
+            color: white;
+            text-align: center;
+        }
+
+        .history .title h2 {
+            color: #ffd43b;
+        }
+
+        .history-text {
+            max-width: 900px;
+            margin: auto;
+
+            font-size: 20px;
+            line-height: 2;
+        }
+
+        /* GALLERY */
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+
+            transition: .4s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #023b2b;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        footer h2 {
+            color: #ffd43b;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: #cde8dd;
+        }
+
+        /* ANIMATION */
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 900px) {
+
+            nav {
+                padding: 15px 5%;
+            }
+
+            nav ul {
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 13px;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            .cards {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            nav ul {
+                gap: 10px;
+            }
+
+            .hero {
+                min-height: 600px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+
+            .title h2 {
+                font-size: 32px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+        <div class="logo">
+            Qashqa<span>daryo</span>
+        </div>
+
+        <ul>
+            <li><a href="ozbekiston.html">Bosh sahifa</a></li>
+            <li><a href="#haqida">Haqida</a></li>
+            <li><a href="#joylar">Joylar</a></li>
+            <li><a href="#galereya">Galereya</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- HERO -->
+
+    <header class="hero" id="bosh">
+
+        <div class="hero-content">
+
+            <h1>
+                Qashqa<span>daryo</span>
+            </h1>
+
+            <p>
+                Tarix, tabiat va go'zallik uyg'unlashgan
+                O'zbekistonning betakror vohasi.
+            </p>
+
+            <a href="#haqida" class="btn">
+                Batafsil ko'rish ↓
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ABOUT -->
+
+    <section id="haqida">
+
+        <div class="title">
+            <h2>Qashqadaryo haqida</h2>
+            <p>Janubiy O'zbekistonning go'zal maskani</p>
+        </div>
+
+        <div class="about">
+
+            <img
+                class="about-img"
+                src="https://avatars.mds.yandex.net/i?id=ccf483cfc09f30bee96b93c7229a1b1487ad556b-7665183-images-thumbs&n=13"
+                alt="Qashqadaryo Hisor tog'lari"
+            >
+
+            <div class="about-text">
+
+                <h3>Go'zal Qashqadaryo</h3>
+
+                <p>
+                    Qashqadaryo viloyati O'zbekistonning janubiy qismida
+                    joylashgan. Viloyat markazi — Qarshi shahri.
+                </p>
+
+                <br>
+
+                <p>
+                    Hudud o'zining qadimiy shaharlari, tarixiy
+                    yodgorliklari, tog'lari, keng vohalari va boy
+                    madaniy merosi bilan mashhur.
+                </p>
+
+                <br>
+
+                <p>
+                    Ayniqsa, Shahrisabz shahri va undagi Oqsaroy
+                    yodgorligi Qashqadaryoning eng mashhur tarixiy
+                    maskanlaridan hisoblanadi.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- STATISTICS -->
+
+    <section class="stats">
+
+        <div class="stat">
+            <h3>13</h3>
+            <p>Tuman</p>
+        </div>
+
+        <div class="stat">
+            <h3>Qarshi</h3>
+            <p>Viloyat markazi</p>
+        </div>
+
+        <div class="stat">
+            <h3>🏛</h3>
+            <p>Boy tarix</p>
+        </div>
+
+        <div class="stat">
+            <h3>⛰</h3>
+            <p>Go'zal tabiat</p>
+        </div>
+
+    </section>
+
+
+    <!-- FAMOUS PLACES -->
+
+    <section id="joylar">
+
+        <div class="title">
+
+            <h2>Mashhur maskanlar</h2>
+
+            <p>
+                Qashqadaryoda ko'rishga arziydigan joylar
+            </p>
+
+        </div>
+
+
+        <div class="cards">
+
+
+            <!-- CARD 1 -->
+
+            <div class="card">
+
+                <img
+                    src="https://avatars.mds.yandex.net/i?id=4571aef9121224295bc039f00d0fab3d69bb3d28-7820818-images-thumbs&n=13"
+                    alt="Shahrisabz Oqsaroy"
+                >
+
+                <div class="card-content">
+
+                    <h3>🏛 Oqsaroy</h3>
+
+                    <p>
+                        Shahrisabzdagi Amir Temur davriga oid
+                        mashhur tarixiy me'moriy yodgorlik.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CARD 2 -->
+
+            <div class="card">
+
+                <img
+                    src="https://avatars.mds.yandex.net/i?id=f92ebc1105c2a31c8b769b55c3fbf016fe767609-5468635-images-thumbs&n=13"
+                    alt="Qarshi shahri"
+                >
+
+                <div class="card-content">
+
+                    <h3>🏙 Qarshi</h3>
+
+                    <p>
+                        Qashqadaryo viloyatining markazi.
+                        Shaharda zamonaviy binolar va tarixiy
+                        obidalarni uchratish mumkin.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CARD 3 -->
+
+            <div class="card">
+
+                <img
+                    src="https://avatars.mds.yandex.net/i?id=f327ee78588afba4307b4ea4afe70a1f06f21d4a-12475925-images-thumbs&n=13"
+                    alt="Hisor tog'lari"
+                >
+
+                <div class="card-content">
+
+                    <h3>⛰ Hisor tog'lari</h3>
+
+                    <p>
+                        Qashqadaryoning tog'li hududlari ajoyib
+                        manzaralari va toza havosi bilan ajralib turadi.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HISTORY -->
+
+    <section class="history">
+
+        <div class="title">
+
+            <h2>Tarix va madaniyat</h2>
+
+        </div>
+
+        <p class="history-text">
+
+            Qashqadaryo qadimiy tarixga ega hududlardan biridir.
+            Shahrisabzning tarixiy merosi, Amir Temur davriga oid
+            obidalar va qadimiy shaharlar viloyatning madaniy
+            boyligini namoyon qiladi.
+
+            Bu hudud tarix, me'morchilik va tabiatni bir joyda
+            ko'rishni istaganlar uchun juda qiziqarli maskandir.
+
+        </p>
+
+    </section>
+
+
+    <!-- GALLERY -->
+
+    <section id="galereya">
+
+        <div class="title">
+
+            <h2>📸 Qashqadaryo galereyasi</h2>
+
+            <p>Viloyatning go'zal manzaralari</p>
+
+        </div>
+
+
+        <div class="gallery">
+
+            <img
+                src="https://cdn.coral.ru/content/img/uzbekistan/shahrisabz_2_3.jpg"
+                alt="Shahrisabz"
+            >
+
+            <img
+                src="https://cms.w2m.com/dam/Sites/Imagenes-TTOO/ASIA-Y-ASIA-CENTRAL/Uzbekistan/Shahrisabz/uzbequistan-shahrisabz-palacio-ak-saray-1.jpg"
+                alt="Oqsaroy"
+            >
+
+            <img
+                src="https://avatars.mds.yandex.net/i?id=f327ee78588afba4307b4ea4afe70a1f06f21d4a-12475925-images-thumbs&n=13"
+                alt="Hisor tog'lari"
+            >
+
+            <img
+                src="https://xabar.uz/static/crop/1/6/920__95_1690665842.jpg"
+                alt="Qarshi shahri"
+            >
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>Qashqadaryo ❤️</h2>
+
+        <p>
+            Tariximiz — faxrimiz, tabiatimiz — boyligimiz.
+        </p>
+
+        <br>
+
+        <p>
+            © 2026 Qashqadaryo haqida
+        </p>
+
+    </footer>
+
+</body>
+</html>

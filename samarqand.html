@@ -1,0 +1,820 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Samarqand — Qadimiy shahar</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f1e8;
+            color: #222;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            background: #082238;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #f4c44e;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #f4c44e;
+        }
+
+        /* BOSH QISM */
+        .hero {
+            height: 100vh;
+            background:
+                linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.65)),
+                url("https://avatars.mds.yandex.net/i?id=650aeb3966646a593ccb3d98a1eef5624b117bbd-5878737-images-thumbs&n=13");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 30px;
+        }
+
+        .hero h1 {
+            font-size: 70px;
+            color: #f4c44e;
+            margin-bottom: 15px;
+        }
+
+        .hero h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 14px 30px;
+            background: #f4c44e;
+            color: #082238;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+
+        /* UMUMIY */
+        section {
+            padding: 80px 8%;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .title h2 {
+            font-size: 38px;
+            color: #082238;
+        }
+
+        .line {
+            width: 70px;
+            height: 4px;
+            background: #f4c44e;
+            margin: 15px auto;
+        }
+
+        /* HAQIDA */
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            font-size: 18px;
+            line-height: 2;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        /* STATISTIKA */
+        .stats {
+            background: #082238;
+            color: white;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            text-align: center;
+            padding: 50px 8%;
+        }
+
+        .stat h3 {
+            color: #f4c44e;
+            font-size: 38px;
+        }
+
+        .stat p {
+            margin-top: 8px;
+        }
+
+        /* TARIX */
+        .history {
+            background: #f5f1e8;
+        }
+
+        .timeline {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .history-box {
+            background: white;
+            margin-bottom: 20px;
+            padding: 25px;
+            border-left: 5px solid #f4c44e;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,.08);
+        }
+
+        .history-box h3 {
+            color: #082238;
+            margin-bottom: 10px;
+        }
+
+        .history-box p {
+            color: #555;
+            line-height: 1.7;
+        }
+
+        /* MASHHUR JOYLAR */
+        .places {
+            background: white;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: #f8f6f0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 7px 20px rgba(0,0,0,.12);
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 22px;
+        }
+
+        .card h3 {
+            color: #a16b12;
+            margin-bottom: 10px;
+            font-size: 23px;
+        }
+
+        .card p {
+            color: #555;
+            line-height: 1.7;
+        }
+
+        /* MADANIYAT */
+        .culture {
+            background: #082238;
+            color: white;
+            text-align: center;
+        }
+
+        .culture .title h2 {
+            color: white;
+        }
+
+        .culture-text {
+            max-width: 850px;
+            margin: auto;
+            font-size: 18px;
+            line-height: 2;
+        }
+
+        /* QIZIQARLI MA'LUMOT */
+        .facts {
+            background: white;
+        }
+
+        .fact-grid {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .fact {
+            padding: 25px;
+            background: #f5f1e8;
+            border-radius: 12px;
+            border-bottom: 4px solid #f4c44e;
+        }
+
+        .fact h3 {
+            color: #082238;
+            margin-bottom: 8px;
+        }
+
+        .fact p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* TAOMLAR */
+        .food {
+            background: #f5f1e8;
+        }
+
+        .food-grid {
+            max-width: 900px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .food-card {
+            background: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,.08);
+        }
+
+        .food-card .icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .food-card h3 {
+            color: #a16b12;
+            margin-bottom: 10px;
+        }
+
+        .food-card p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #061a2a;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        footer h2 {
+            color: #f4c44e;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: #bbb;
+        }
+
+        /* TELEFON */
+        @media(max-width: 800px) {
+
+            nav ul {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .hero h2 {
+                font-size: 22px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .fact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .food-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+
+    <div class="logo">
+        SAMARQAND
+    </div>
+
+    <ul>
+        
+        <li><a href="ozbekiston.html">Bosh Sahifa</a></li>
+        <li><a href="#history">Tarix</a></li>
+        <li><a href="#places">Joylar</a></li>
+        <li><a href="#culture">Madaniyat</a></li>
+        <li><a href="#facts">Faktlar</a></li>
+    </ul>
+
+</nav>
+
+
+<!-- BOSH SAHIFA -->
+<header class="hero">
+
+    <div class="hero-content">
+
+        <h1>SAMARQAND</h1>
+
+        <h2>Sharqning qadimiy gavhari</h2>
+
+        <p>
+            Samarqand — ming yillik tarixga ega bo‘lgan,
+            Buyuk Ipak yo‘lining muhim markazlaridan biri
+            va O‘zbekistonning eng mashhur tarixiy shaharlaridan biridir.
+        </p>
+
+        <a href="#about" class="btn">
+            Batafsil ma'lumot
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- SAMARQAND HAQIDA -->
+<section id="about" class="about">
+
+    <div class="title">
+
+        <h2>Samarqand haqida</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+    <div class="about-content">
+
+        <p>
+            Samarqand O‘zbekistonning markaziy qismida,
+            Zarafshon vodiysida joylashgan qadimiy shahardir.
+        </p>
+
+        <p>
+            Samarqandning tarixi bir necha ming yillarga borib
+            taqaladi. Qadimda shahar Maroqanda nomi bilan
+            tanilgan va So‘g‘diyona davlatining muhim markazi bo‘lgan.
+        </p>
+
+        <p>
+            Shahar Buyuk Ipak yo‘li orqali Xitoy, Hindiston,
+            Eron, Arab mamlakatlari va Yevropa bilan savdo
+            va madaniy aloqalar olib borgan.
+        </p>
+
+        <p>
+            Amir Temur davrida Samarqand yanada rivojlanib,
+            ulkan davlatning poytaxtiga aylangan.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- STATISTIKA -->
+<section class="stats">
+
+    <div class="stat">
+        <h3>2700+</h3>
+        <p>yillik tarix</p>
+    </div>
+
+    <div class="stat">
+        <h3>UNESCO</h3>
+        <p>Jahon merosi</p>
+    </div>
+
+    <div class="stat">
+        <h3>3</h3>
+        <p>mashhur Registon madrasasi</p>
+    </div>
+
+    <div class="stat">
+        <h3>★</h3>
+        <p>Buyuk Ipak yo‘li shahri</p>
+    </div>
+
+</section>
+
+
+<!-- TARIX -->
+<section id="history" class="history">
+
+    <div class="title">
+
+        <h2>Samarqand tarixi</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+    <div class="timeline">
+
+        <div class="history-box">
+
+            <h3>🏛 Qadimgi Samarqand</h3>
+
+            <p>
+                Samarqand juda qadimiy shahar bo‘lib,
+                uning tarixi miloddan avvalgi davrlarga borib taqaladi.
+                Qadimgi shahar Afrosiyob hududida joylashgan.
+            </p>
+
+        </div>
+
+
+        <div class="history-box">
+
+            <h3>🐫 Buyuk Ipak yo‘li</h3>
+
+            <p>
+                Samarqand Sharq va G‘arbni bog‘lagan Buyuk Ipak
+                yo‘lining eng muhim shaharlaridan biri bo‘lgan.
+                Bu yerda turli xalqlar savdo va madaniy aloqalar qilgan.
+            </p>
+
+        </div>
+
+
+        <div class="history-box">
+
+            <h3>👑 Amir Temur davri</h3>
+
+            <p>
+                Amir Temur Samarqandni o‘z saltanatining poytaxti
+                qilib, shaharda ko‘plab ulkan me'moriy obidalar
+                qurdirgan.
+            </p>
+
+        </div>
+
+
+        <div class="history-box">
+
+            <h3>🔭 Mirzo Ulug‘bek davri</h3>
+
+            <p>
+                Mirzo Ulug‘bek davrida Samarqand ilm-fan markaziga
+                aylangan. Ayniqsa astronomiya va matematika
+                sohalarida katta yutuqlarga erishilgan.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MASHHUR JOYLAR -->
+<section id="places" class="places">
+
+    <div class="title">
+
+        <h2>Mashhur tarixiy joylar</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+
+    <div class="cards">
+
+        <!-- 1-RASM -->
+        <div class="card">
+
+            <img
+                src="https://avatars.mds.yandex.net/i?id=fe9797812837ba9207df12fee6508cde686e5f26-12733951-images-thumbs&n=13"
+                alt="Registon maydoni">
+
+            <div class="card-content">
+
+                <h3>Registon maydoni</h3>
+
+                <p>
+                    Samarqandning eng mashhur ramzi.
+                    Registon Ulug‘bek, Sherdor va Tillakori
+                    madrasalaridan tashkil topgan.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- 2-RASM -->
+        <div class="card">
+
+            <img
+                src="https://avatars.mds.yandex.net/i?id=af35aef7ba19d24c2dab1544b7ed78085862d244-4446967-images-thumbs&n=13"
+                alt="Shohi Zinda">
+
+            <div class="card-content">
+
+                <h3>Shohi Zinda</h3>
+
+                <p>
+                    Samarqanddagi eng chiroyli me'moriy
+                    majmualardan biri. Uning koshinkor bezaklari
+                    juda mashhur.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- 3-RASM -->
+        <div class="card">
+
+            <img
+                src="https://avatars.mds.yandex.net/i?id=16c7c4bd439493659360118ae82014e42e92c738-5427399-images-thumbs&n=13"
+                alt="Go‘ri Amir">
+
+            <div class="card-content">
+
+                <h3>Go‘ri Amir</h3>
+
+                <p>
+                    Amir Temur maqbarasi. Uning moviy gumbazi
+                    va nafis me'moriy bezaklari bilan mashhur.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MADANIYAT -->
+<section id="culture" class="culture">
+
+    <div class="title">
+
+        <h2>Madaniyat va an'analar</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+    <div class="culture-text">
+
+        <p>
+            Samarqand o‘zining qadimiy madaniyati,
+            hunarmandchiligi va milliy an'analari bilan mashhur.
+            Shaharda kulolchilik, kashtachilik, yog‘och o‘ymakorligi
+            kabi hunarmandchilik turlari rivojlangan.
+        </p>
+
+        <br>
+
+        <p>
+            Samarqandning milliy taomlari ham o‘ziga xos.
+            Samarqand noni, palov, somsa va boshqa taomlar
+            sayyohlar orasida juda mashhur.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- QIZIQARLI FAKTLAR -->
+<section id="facts" class="facts">
+
+    <div class="title">
+
+        <h2>Qiziqarli ma'lumotlar</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+
+    <div class="fact-grid">
+
+        <div class="fact">
+
+            <h3>🌍 Buyuk Ipak yo‘li</h3>
+
+            <p>
+                Samarqand qadimda Sharq va G‘arb o‘rtasidagi
+                savdo yo‘llarining muhim markazi bo‘lgan.
+            </p>
+
+        </div>
+
+
+        <div class="fact">
+
+            <h3>🔭 Ulug‘bek rasadxonasi</h3>
+
+            <p>
+                Mirzo Ulug‘bek Samarqandda o‘z davri uchun
+                juda rivojlangan astronomik rasadxona qurdirdi.
+            </p>
+
+        </div>
+
+
+        <div class="fact">
+
+            <h3>🏛 Registon</h3>
+
+            <p>
+                Registon maydoni Samarqandning eng mashhur
+                tarixiy va me'moriy maskanlaridan biridir.
+            </p>
+
+        </div>
+
+
+        <div class="fact">
+
+            <h3>🥖 Samarqand noni</h3>
+
+            <p>
+                Samarqand noni o‘zining qalinligi, mazasi
+                va o‘ziga xos tayyorlanish usuli bilan mashhur.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TAOMLAR -->
+<section class="food">
+
+    <div class="title">
+
+        <h2>Samarqand taomlari</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+
+    <div class="food-grid">
+
+        <div class="food-card">
+
+            <div class="icon">🍚</div>
+
+            <h3>Palov</h3>
+
+            <p>
+                Guruch, go‘sht, sabzi va ziravorlardan
+                tayyorlanadigan mashhur milliy taom.
+            </p>
+
+        </div>
+
+
+        <div class="food-card">
+
+            <div class="icon">🥖</div>
+
+            <h3>Samarqand noni</h3>
+
+            <p>
+                Qalin, xushbo‘y va mazali milliy non.
+            </p>
+
+        </div>
+
+
+        <div class="food-card">
+
+            <div class="icon">🥟</div>
+
+            <h3>Somsa</h3>
+
+            <p>
+                Go‘sht va piyoz solib tayyorlanadigan
+                mashhur milliy pishiriq.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <h2>SAMARQAND</h2>
+
+    <p>
+        Qadimiy tarix • Buyuk Ipak yo‘li • Temuriylar merosi
+    </p>
+
+    <br>
+
+    <p>
+        © 2026 Samarqand haqida
+    </p>
+
+</footer>
+
+</body>
+</html>

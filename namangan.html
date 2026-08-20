@@ -1,0 +1,1040 @@
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Namangan — Gullar Shahri</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #080d1b;
+            color: white;
+            line-height: 1.7;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 18px 7%;
+
+            background: rgba(8, 13, 27, 0.92);
+            backdrop-filter: blur(15px);
+
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+
+            background: linear-gradient(
+                90deg,
+                #00e5ff,
+                #00ff9d
+            );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+
+            white-space: nowrap;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: #ddd;
+            text-decoration: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #00e5ff;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            padding: 120px 20px;
+
+            background:
+                linear-gradient(
+                    rgba(3, 8, 22, 0.68),
+                    rgba(3, 8, 22, 0.9)
+                ),
+                url("https://avatars.mds.yandex.net/i?id=4f3645a28fcaca1a357e7407aa70d1512be376cf-4592763-images-thumbs&n=13");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            animation: appear 1.5s ease;
+        }
+
+        .hero h1 {
+            font-size: 80px;
+            margin-bottom: 15px;
+
+            background: linear-gradient(
+                90deg,
+                #00e5ff,
+                #00ff9d,
+                #ffe600
+            );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #ddd;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+
+            padding: 14px 35px;
+
+            border-radius: 50px;
+
+            color: #03101b;
+            text-decoration: none;
+            font-weight: bold;
+
+            background: linear-gradient(
+                90deg,
+                #00c6ff,
+                #00ff9d
+            );
+
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 30px #00e5ff;
+        }
+
+        /* ================= SECTION ================= */
+
+        section {
+            padding: 90px 8%;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .title h2 {
+            font-size: 42px;
+
+            background: linear-gradient(
+                90deg,
+                #00e5ff,
+                #00ff9d
+            );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .title p {
+            color: #999;
+            margin-top: 8px;
+        }
+
+        /* ================= ABOUT ================= */
+
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+
+            border-radius: 25px;
+
+            box-shadow:
+                0 0 50px rgba(0, 229, 255, 0.2);
+
+            transition: 0.5s;
+        }
+
+        .about img:hover {
+            transform: scale(1.03);
+        }
+
+        .about-text h2 {
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: #bbb;
+            margin-bottom: 15px;
+        }
+
+        /* ================= INFORMATION ================= */
+
+        .info-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .info-card {
+            background: linear-gradient(
+                145deg,
+                #151d35,
+                #0e1528
+            );
+
+            border: 1px solid #24314d;
+            border-radius: 18px;
+
+            padding: 25px;
+
+            transition: 0.4s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-8px);
+            border-color: #00e5ff;
+
+            box-shadow:
+                0 15px 40px rgba(0,229,255,0.12);
+        }
+
+        .info-card h3 {
+            color: #00e5ff;
+            margin-bottom: 12px;
+            font-size: 22px;
+        }
+
+        .info-card p {
+            color: #aaa;
+        }
+
+        .icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        /* ================= HISTORY ================= */
+
+        .history {
+            background:
+                linear-gradient(
+                    135deg,
+                    #091a2b,
+                    #10172c
+                );
+        }
+
+        .timeline {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .timeline-item {
+            padding: 25px 30px;
+            margin-bottom: 20px;
+
+            background: rgba(255,255,255,0.04);
+
+            border-left: 4px solid #00e5ff;
+
+            border-radius: 0 15px 15px 0;
+        }
+
+        .timeline-item h3 {
+            color: #00ff9d;
+            margin-bottom: 8px;
+        }
+
+        .timeline-item p {
+            color: #aaa;
+        }
+
+        /* ================= PLACES ================= */
+
+        .places {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .place {
+            overflow: hidden;
+
+            background: #11192d;
+
+            border-radius: 20px;
+
+            border: 1px solid #263451;
+
+            transition: 0.4s;
+        }
+
+        .place:hover {
+            transform: translateY(-10px);
+            border-color: #00ff9d;
+        }
+
+        .place img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .place-content {
+            padding: 22px;
+        }
+
+        .place-content h3 {
+            color: #00e5ff;
+            margin-bottom: 8px;
+        }
+
+        .place-content p {
+            color: #aaa;
+        }
+
+        /* ================= STATS ================= */
+
+        .stats {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(180px, 1fr));
+
+            gap: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #071c2c,
+                    #102a3b
+                );
+
+            text-align: center;
+        }
+
+        .stat {
+            padding: 25px;
+        }
+
+        .stat .number {
+            font-size: 42px;
+            font-weight: bold;
+            color: #00ff9d;
+        }
+
+        .stat p {
+            color: #aaa;
+        }
+
+        /* ================= CULTURE ================= */
+
+        .culture {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .culture-box {
+            background: linear-gradient(
+                145deg,
+                #151d35,
+                #0c1325
+            );
+
+            padding: 30px;
+
+            border-radius: 20px;
+
+            border: 1px solid #263451;
+        }
+
+        .culture-box h3 {
+            color: #00e5ff;
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .culture-box p {
+            color: #aaa;
+        }
+
+        /* ================= FOOD ================= */
+
+        .food-list {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .food {
+            text-align: center;
+
+            padding: 30px 20px;
+
+            background: #11192d;
+
+            border-radius: 18px;
+
+            transition: 0.3s;
+        }
+
+        .food:hover {
+            background: #17243e;
+            transform: scale(1.03);
+        }
+
+        .food span {
+            font-size: 50px;
+        }
+
+        .food h3 {
+            margin-top: 10px;
+            color: #00ff9d;
+        }
+
+        .food p {
+            color: #999;
+            margin-top: 5px;
+        }
+
+        /* ================= CONCLUSION ================= */
+
+        .conclusion {
+            text-align: center;
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .conclusion h2 {
+            font-size: 40px;
+            color: #00e5ff;
+            margin-bottom: 20px;
+        }
+
+        .conclusion p {
+            color: #aaa;
+            font-size: 18px;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            padding: 35px;
+            text-align: center;
+            background: #040711;
+            color: #777;
+        }
+
+        footer span {
+            color: #00e5ff;
+        }
+
+        /* ================= ANIMATION ================= */
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 800px) {
+
+            nav {
+                padding: 15px 5%;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .hero {
+                padding-top: 180px;
+            }
+
+            .hero h1 {
+                font-size: 50px;
+            }
+
+            .hero h2 {
+                font-size: 22px;
+            }
+
+            .about,
+            .culture {
+                grid-template-columns: 1fr;
+            }
+
+            .about img {
+                height: 300px;
+            }
+
+            section {
+                padding: 65px 5%;
+            }
+
+            .title h2 {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 450px) {
+
+            nav ul {
+                gap: 8px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+    <div class="logo">
+        🌷 NAMANGAN
+    </div>
+
+    <ul>
+        <li><a href="ozbekiston.html">Bosh sahifa</a></li>
+        <li><a href="#about">Shahar haqida</a></li>
+        <li><a href="#history">Tarixi</a></li>
+        <li><a href="#places">Joylar</a></li>
+        <li><a href="#culture">Madaniyat</a></li>
+    </ul>
+
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>NAMANGAN</h1>
+
+        <h2>🌷 Gullar shahri</h2>
+
+        <p>
+            Farg‘ona vodiysining qadimiy, go‘zal va
+            mehmondo‘st shahriga xush kelibsiz!
+        </p>
+
+        <a href="#about" class="btn">
+            Namangan haqida →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about">
+
+    <div class="about">
+
+        <img
+            src="https://avatars.mds.yandex.net/i?id=b21033822cc993f324a22e12ebb8b2e0e05071fd-2411671-images-thumbs&n=13"
+            alt="Namangan shahri"
+        >
+
+        <div class="about-text">
+
+            <h2>Namangan haqida</h2>
+
+            <p>
+                Namangan — O‘zbekiston Respublikasining sharqiy
+                qismida, Farg‘ona vodiysida joylashgan yirik
+                shaharlardan biridir.
+            </p>
+
+            <p>
+                Shahar o‘zining qadimiy tarixi, go‘zal tabiati,
+                hunarmandchiligi, bog‘lari va gullari bilan
+                mashhur.
+            </p>
+
+            <p>
+                Namangan viloyatining ma’muriy markazi bo‘lib,
+                hududning iqtisodiy, madaniy va ta’lim hayotida
+                muhim o‘rin egallaydi.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= INFORMATION ================= -->
+
+<section>
+
+    <div class="title">
+
+        <h2>📚 Umumiy ma’lumot</h2>
+
+        <p>Namangan haqida asosiy ma’lumotlar</p>
+
+    </div>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+            <div class="icon">📍</div>
+            <h3>Joylashuvi</h3>
+            <p>
+                Namangan Farg‘ona vodiysining shimoliy
+                qismida joylashgan.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <div class="icon">🏙️</div>
+            <h3>Ma’muriy markaz</h3>
+            <p>
+                Namangan shahri Namangan viloyatining
+                ma’muriy markazi hisoblanadi.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <div class="icon">🌷</div>
+            <h3>Gullar shahri</h3>
+            <p>
+                Shahar gullari, bog‘lari va ko‘kalamzor
+                hududlari bilan mashhur.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <div class="icon">☀️</div>
+            <h3>Iqlimi</h3>
+            <p>
+                Yoz fasli odatda issiq va quruq,
+                qish esa nisbatan salqin.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= HISTORY ================= -->
+
+<section class="history" id="history">
+
+    <div class="title">
+
+        <h2>🏺 Namangan tarixi</h2>
+
+        <p>Shaharning tarixiy rivojlanish bosqichlari</p>
+
+    </div>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <h3>Qadimgi davr</h3>
+            <p>
+                Namangan hududi Farg‘ona vodiysining
+                qadimiy madaniy va savdo hududlaridan biri
+                bo‘lgan.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>O‘rta asrlar</h3>
+            <p>
+                Hududda hunarmandchilik, dehqonchilik va
+                savdo rivojlangan.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>XVIII–XIX asrlar</h3>
+            <p>
+                Namangan Farg‘ona vodiysidagi muhim savdo
+                va hunarmandchilik markazlaridan biriga aylangan.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>XX asr</h3>
+            <p>
+                Shaharda sanoat, ta’lim, transport va
+                infratuzilma rivojlandi.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Mustaqillik davri</h3>
+            <p>
+                Mustaqillik yillarida Namanganda yangi
+                binolar, yo‘llar, bog‘lar va madaniy maskanlar
+                rivojlantirildi.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PLACES ================= -->
+
+<section id="places">
+
+    <div class="title">
+
+        <h2>📍 Diqqatga sazovor joylar</h2>
+
+        <p>Namanganda ko‘rishga arziydigan maskanlar</p>
+
+    </div>
+
+    <div class="places">
+
+        <!-- 1-RASM -->
+        <div class="place">
+
+            <img
+                src="https://avatars.mds.yandex.net/i?id=c41afe9f952ffb14e5b30cd39a7df8cb7418cc0a-5245002-images-thumbs&n=13"
+                alt="Mulla Qirg‘iz madrasasi"
+            >
+
+            <div class="place-content">
+
+                <h3>🕌 Mulla-Qirg‘iz madrasasi</h3>
+
+                <p>
+                    Namangan shahrining mashhur tarixiy
+                    me’moriy yodgorliklaridan biri.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- 2-RASM -->
+        <div class="place">
+
+            <img
+                src="https://avatars.mds.yandex.net/i?id=14c206bad8647f0c5996e9cfe70ec410619237a7-5252128-images-thumbs&n=13"
+                alt="Xo‘ja Amin maqbarasi"
+            >
+
+            <div class="place-content">
+
+                <h3>🏛️ Xo‘ja Amin maqbarasi</h3>
+
+                <p>
+                    O‘zining tarixiy me’morchiligi bilan
+                    e’tiborga molik obidalardan biri.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- 3-RASM -->
+        <div class="place">
+
+            <img
+                src="https://avatars.mds.yandex.net/i?id=78cd48f587dc1ff82e7d876aaacdd29699e5dc09-11931769-images-thumbs&n=13"
+                alt="Bobur bog‘i"
+            >
+
+            <div class="place-content">
+
+                <h3>🌳 Bobur bog‘i</h3>
+
+                <p>
+                    Sayr qilish va dam olish uchun
+                    mashhur maskan.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= STATS ================= -->
+
+<section class="stats">
+
+    <div class="stat">
+        <div class="number">🌷</div>
+        <p>Gullar shahri</p>
+    </div>
+
+    <div class="stat">
+        <div class="number">🏺</div>
+        <p>Qadimiy tarix</p>
+    </div>
+
+    <div class="stat">
+        <div class="number">🌄</div>
+        <p>Farg‘ona vodiysi</p>
+    </div>
+
+    <div class="stat">
+        <div class="number">🏭</div>
+        <p>Rivojlanayotgan sanoat</p>
+    </div>
+
+</section>
+
+
+<!-- ================= CULTURE ================= -->
+
+<section id="culture">
+
+    <div class="title">
+
+        <h2>🎭 Madaniyat va an’analar</h2>
+
+        <p>Namangan xalqining madaniy merosi</p>
+
+    </div>
+
+    <div class="culture">
+
+        <div class="culture-box">
+
+            <h3>🎨 Milliy san’at</h3>
+
+            <p>
+                Namangan hududida xalq amaliy san’ati,
+                kashtachilik va hunarmandchilik an’analari
+                rivojlangan.
+            </p>
+
+        </div>
+
+        <div class="culture-box">
+
+            <h3>🎵 Musiqa</h3>
+
+            <p>
+                Farg‘ona vodiysiga xos maqom, folklor va
+                milliy musiqa an’analari mavjud.
+            </p>
+
+        </div>
+
+        <div class="culture-box">
+
+            <h3>🌷 Gullar bayrami</h3>
+
+            <p>
+                Namangan gullari va gulchilik an’analari
+                bilan mashhur.
+            </p>
+
+        </div>
+
+        <div class="culture-box">
+
+            <h3>👨‍👩‍👧‍👦 Mehmondo‘stlik</h3>
+
+            <p>
+                Mehmondo‘stlik Namangan aholisi hayotida
+                muhim o‘rin egallaydi.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOD ================= -->
+
+<section>
+
+    <div class="title">
+
+        <h2>🍽️ Milliy taomlar</h2>
+
+        <p>Farg‘ona vodiysi oshxonasining mashhur taomlari</p>
+
+    </div>
+
+    <div class="food-list">
+
+        <div class="food">
+            <span>🍚</span>
+            <h3>Palov</h3>
+            <p>Guruch, go‘sht, sabzi va ziravorlardan tayyorlanadi.</p>
+        </div>
+
+        <div class="food">
+            <span>🥟</span>
+            <h3>Manti</h3>
+            <p>Xamir va go‘shtdan tayyorlanadigan an’anaviy taom.</p>
+        </div>
+
+        <div class="food">
+            <span>🍜</span>
+            <h3>Lag‘mon</h3>
+            <p>Cho‘zma xamir, sabzavot va go‘sht bilan tayyorlanadi.</p>
+        </div>
+
+        <div class="food">
+            <span>🥘</span>
+            <h3>Norin</h3>
+            <p>Xamir va go‘sht asosida tayyorlanadigan milliy taom.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CONCLUSION ================= -->
+
+<section>
+
+    <div class="conclusion">
+
+        <h2>🌷 Xulosa</h2>
+
+        <p>
+            Namangan — o‘zining qadimiy tarixi, go‘zal tabiati,
+            boy madaniyati va mehmondo‘st aholisi bilan ajralib
+            turadigan shahar.
+        </p>
+
+        <br>
+
+        <p>
+            Farg‘ona vodiysining muhim shaharlaridan biri bo‘lgan
+            Namangan o‘zining gullari va ko‘kalamzorligi bilan
+            sayyohlar uchun qiziqarli maskan hisoblanadi.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <p>
+        © 2026 |
+        <span>Namangan haqida web-sahifa</span>
+    </p>
+
+    <p>
+        🌷 Gullar shahri — Namangan
+    </p>
+
+</footer>
+
+</body>
+</html>

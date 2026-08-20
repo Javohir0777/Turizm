@@ -1,0 +1,729 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Buxoro — Qadimiy Shahar</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5efe3;
+            color: #3b2414;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 18px 8%;
+            background: rgba(38, 22, 12, 0.95);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #f5c45e;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav ul a:hover {
+            color: #f5c45e;
+        }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+
+            background:
+                linear-gradient(
+                    rgba(0,0,0,0.45),
+                    rgba(0,0,0,0.65)
+                ),
+                url("https://avatars.mds.yandex.net/i?id=8683fdf5a367f1de797e97033e8d99b4cdaa3271-12471765-images-thumbs&n=13");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 80px;
+            color: #f5c45e;
+            text-shadow: 3px 3px 10px #000;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 23px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            background: #c37b21;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #f5c45e;
+            color: #3b2414;
+            transform: scale(1.05);
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 90px 8%;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .title h2 {
+            font-size: 42px;
+            color: #7b461b;
+            margin-bottom: 10px;
+        }
+
+        .title p {
+            color: #755f4b;
+            font-size: 18px;
+        }
+
+        /* ABOUT */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .about h3 {
+            font-size: 32px;
+            color: #7b461b;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            font-size: 18px;
+            margin-bottom: 18px;
+            line-height: 1.8;
+        }
+
+        /* CARDS */
+        .places {
+            background: #ead9bd;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 18px 35px rgba(0,0,0,0.25);
+        }
+
+        .card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card h3 {
+            color: #7b461b;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #5e4b3a;
+            line-height: 1.7;
+        }
+
+        /* GALLERY */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: 0.4s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+            filter: brightness(1.15);
+        }
+
+        /* INFO */
+        .info {
+            background: #3a2415;
+            color: white;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            text-align: center;
+            gap: 30px;
+        }
+
+        .info-box {
+            padding: 20px;
+        }
+
+        .info-box span {
+            font-size: 45px;
+        }
+
+        .info-box h3 {
+            color: #f5c45e;
+            font-size: 32px;
+            margin: 10px;
+        }
+
+        /* HISTORY */
+        .history {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .history-box {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 6px solid #c37b21;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .history-box h3 {
+            color: #7b461b;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #24150c;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        footer h2 {
+            color: #f5c45e;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 900px) {
+
+            nav {
+                padding: 15px 4%;
+            }
+
+            nav ul {
+                gap: 10px;
+            }
+
+            .hero h1 {
+                font-size: 55px;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            nav {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            section {
+                padding: 70px 5%;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery img {
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">🏛 BUXORO</div>
+
+    <ul>
+        <li><a href="ozbekiston.html">Bosh sahifa</a></li>
+        <li><a href="#about">Buxoro</a></li>
+        <li><a href="#places">Obidalar</a></li>
+        <li><a href="#history">Tarix</a></li>
+        <li><a href="#gallery">Galereya</a></li>
+    </ul>
+
+</nav>
+
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>BUXORO</h1>
+
+        <p>
+            Qadimiy Sharq durdonasi,
+            Buyuk Ipak yo‘lining tarixiy shahri
+        </p>
+
+        <a href="#about" class="btn">
+            Batafsil ma'lumot
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <div class="title">
+
+        <h2>Buxoro haqida</h2>
+
+        <p>
+            Ming yillik tarixga ega qadimiy shahar
+        </p>
+
+    </div>
+
+
+    <div class="about">
+
+        <img
+            src="https://avatars.mds.yandex.net/i?id=4651eaa650d298d22450dfed5ed27a6cf075374f-5661150-images-thumbs&n=13"
+            alt="Buxoro shahri"
+        >
+
+
+        <div>
+
+            <h3>Qadimiy Buxoro</h3>
+
+            <p>
+                Buxoro O‘zbekistonning eng qadimiy shaharlaridan
+                biridir. Shahar tarixi 2500 yildan ortiq davrni
+                o‘z ichiga oladi.
+            </p>
+
+            <p>
+                Qadimda Buxoro Buyuk Ipak yo‘lining muhim savdo
+                va madaniyat markazlaridan biri bo‘lgan.
+            </p>
+
+            <p>
+                Shaharning tarixiy markazi 1993-yilda UNESCO
+                Jahon merosi ro‘yxatiga kiritilgan.
+            </p>
+
+            <a href="#places" class="btn">
+                Mashhur joylar
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PLACES -->
+
+<section class="places" id="places">
+
+    <div class="title">
+
+        <h2>Mashhur obidalar</h2>
+
+        <p>
+            Buxoroning eng go‘zal tarixiy maskanlari
+        </p>
+
+    </div>
+
+
+    <div class="cards">
+
+
+        <!-- POI KALON -->
+
+        <div class="card">
+
+            <img
+                src="https://avatars.mds.yandex.net/i?id=656fa7c801adc2c61d33e0eb95552dc3fffa3ec7-4823702-images-thumbs&n=13"
+                alt="Poi Kalon"
+            >
+
+            <div class="card-content">
+
+                <h3>🕌 Poi-Kalon</h3>
+
+                <p>
+                    Buxoroning eng mashhur me'moriy majmualaridan
+                    biri. Majmuada Kalon minorasi, Kalon masjidi
+                    va Mir Arab madrasasi joylashgan.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ARK -->
+
+        <div class="card">
+
+            <img
+                src="https://avatars.mds.yandex.net/i?id=edb31d7fd208460358c7e4c6eeb15671f2367bf8-10143227-images-thumbs&n=13"
+                alt="Ark qal'asi"
+            >
+
+            <div class="card-content">
+
+                <h3>🏰 Ark qal'asi</h3>
+
+                <p>
+                    Ark qal'asi Buxoroning qadimiy qal'asi bo‘lib,
+                    uzoq vaqt davomida hukmdorlarning qarorgohi
+                    sifatida xizmat qilgan.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- LABI HOVUZ -->
+
+        <div class="card">
+
+            <img
+                src="https://avatars.mds.yandex.net/i?id=1336efc3c6e7e5473282d9e4d82d5f9667d4e952-4531970-images-thumbs&n=13"
+                alt="Labi Hovuz"
+            >
+
+            <div class="card-content">
+
+                <h3>🌳 Labi Hovuz</h3>
+
+                <p>
+                    Buxoroning tarixiy markazida joylashgan mashhur
+                    ansambl. Hovuz va uning atrofidagi qadimiy
+                    binolar o‘ziga xos muhit yaratadi.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STATISTICS -->
+
+<section class="info">
+
+    <div class="info-box">
+
+        <span>🏺</span>
+
+        <h3>2500+</h3>
+
+        <p>
+            Yillik tarix
+        </p>
+
+    </div>
+
+
+    <div class="info-box">
+
+        <span>🏛</span>
+
+        <h3>140+</h3>
+
+        <p>
+            Tarixiy yodgorlik
+        </p>
+
+    </div>
+
+
+    <div class="info-box">
+
+        <span>🌍</span>
+
+        <h3>1993</h3>
+
+        <p>
+            UNESCO Jahon merosi
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- HISTORY -->
+
+<section id="history">
+
+    <div class="title">
+
+        <h2>Buxoro tarixi</h2>
+
+        <p>
+            Asrlar davomida shakllangan buyuk tarix
+        </p>
+
+    </div>
+
+
+    <div class="history">
+
+        <div class="history-box">
+
+            <h3>🏺 Qadimgi davr</h3>
+
+            <p>
+                Buxoro hududida qadim zamonlardan boshlab
+                shahar madaniyati va savdo rivojlangan.
+            </p>
+
+        </div>
+
+
+        <div class="history-box">
+
+            <h3>🐫 Buyuk Ipak yo‘li</h3>
+
+            <p>
+                Buxoro Sharq va G‘arbni bog‘lovchi Buyuk
+                Ipak yo‘lidagi muhim shaharlardan biri bo‘lgan.
+            </p>
+
+        </div>
+
+
+        <div class="history-box">
+
+            <h3>📚 Ilm-fan markazi</h3>
+
+            <p>
+                O‘rta asrlarda Buxoro ilm-fan, madaniyat,
+                adabiyot va diniy ta'limning yirik markaziga
+                aylangan.
+            </p>
+
+        </div>
+
+
+        <div class="history-box">
+
+            <h3>👑 Buxoro xonligi</h3>
+
+            <p>
+                Buxoro xonligi davrida shahar Markaziy Osiyoning
+                muhim siyosiy va madaniy markazlaridan biri
+                bo‘lib qolgan.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+    <div class="title">
+
+        <h2>📸 Buxoro galereyasi</h2>
+
+        <p>
+            Buxoroning go‘zal manzaralari
+        </p>
+
+    </div>
+
+
+    <div class="gallery">
+
+        <img
+            src="https://avatars.mds.yandex.net/i?id=89269e17073d955bf4126ccfdc885f899761cddb-5236000-images-thumbs&n=13"
+            alt="Buxoro"
+        >
+
+        <img
+            src="https://avatars.mds.yandex.net/i?id=4ac0cbbfb36794409d0e3ad153b6253864b14852-7553437-images-thumbs&n=13"
+            alt="Buxoro me'morchiligi"
+        >
+
+
+
+  <img
+            src="https://avatars.mds.yandex.net/i?id=2e0c82dc093652f48a2f674f4934f2d82be05c50-3569718-images-thumbs&n=13"
+            alt="Buxoro tarixiy obidasi"
+        >
+
+        <img
+            src="https://avatars.mds.yandex.net/i?id=c5b11c17aa13ea020d3bbbc622df1bbfaba8499f-7947652-images-thumbs&n=13"
+            alt="Buxoro shahri"
+        >
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>🏛 BUXORO</h2>
+
+    <p>
+        Qadimiy Sharq durdonasi
+    </p>
+
+    <p style="margin-top:15px;">
+        © 2026 Buxoro haqida ma'lumot
+    </p>
+
+</footer>
+
+</body>
+</html>

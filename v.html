@@ -1,0 +1,972 @@
+
+
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🌍 O‘zbekiston — Dunyo xaritasi va Kompas</title>
+
+<link
+rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+html,body{
+    margin:0;
+    width:100%;
+    height:100%;
+    font-family:Arial,sans-serif;
+    overflow:hidden;
+}
+
+#map{
+    width:100%;
+    height:100vh;
+}
+
+
+/* =====================================
+   YUQORI PANEL
+===================================== */
+
+.topPanel{
+
+    position:absolute;
+    top:18px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    z-index:1000;
+
+    background:rgba(2,18,30,.95);
+
+    color:white;
+
+    padding:14px 25px;
+
+    border-radius:18px;
+
+    text-align:center;
+
+    box-shadow:0 8px 30px #0009;
+
+}
+
+.topPanel h1{
+
+    margin:0;
+
+    color:#ffd43b;
+
+    font-size:23px;
+
+}
+
+.topPanel p{
+
+    margin:5px 0 0;
+
+    font-size:14px;
+
+}
+
+
+/* =====================================
+   KOMPAS
+===================================== */
+
+.compass{
+
+    position:absolute;
+
+    right:25px;
+    bottom:25px;
+
+    width:170px;
+    height:170px;
+
+    z-index:1000;
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            #ffffff 0%,
+            #eeeeee 48%,
+            #cfcfcf 49%,
+            #888 53%,
+            #222 55%,
+            #111 100%
+        );
+
+    border:5px solid #222;
+
+    box-shadow:
+        0 8px 30px #000b,
+        inset 0 0 20px #555;
+
+}
+
+
+/* =====================================
+   KOMPAS HALQASI
+===================================== */
+
+.compass::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:12px;
+
+    border:2px solid #555;
+
+    border-radius:50%;
+
+}
+
+
+/* =====================================
+   SHIMOL
+===================================== */
+
+.north{
+
+    position:absolute;
+
+    top:8px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    color:#d71920;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+}
+
+
+/* =====================================
+   JANUB
+===================================== */
+
+.south{
+
+    position:absolute;
+
+    bottom:7px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    color:#222;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+}
+
+
+/* =====================================
+   SHARQ
+===================================== */
+
+.east{
+
+    position:absolute;
+
+    right:10px;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:#222;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+}
+
+
+/* =====================================
+   G'ARB
+===================================== */
+
+.west{
+
+    position:absolute;
+
+    left:10px;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:#222;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+}
+
+
+/* =====================================
+   KOMPAS STRELKASI
+===================================== */
+
+.needle{
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    width:8px;
+    height:115px;
+
+    transform:
+        translate(-50%,-50%)
+        rotate(0deg);
+
+    transform-origin:center;
+
+    transition:.4s;
+
+}
+
+
+/* Qizil shimol tomoni */
+
+.needle .red{
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:0;
+    height:0;
+
+    border-left:9px solid transparent;
+    border-right:9px solid transparent;
+
+    border-bottom:57px solid #e3262e;
+
+    transform:translateX(-5px);
+
+}
+
+
+/* Qora janub tomoni */
+
+.needle .black{
+
+    position:absolute;
+
+    bottom:0;
+    left:0;
+
+    width:0;
+    height:0;
+
+    border-left:9px solid transparent;
+    border-right:9px solid transparent;
+
+    border-top:57px solid #222;
+
+    transform:translateX(-5px);
+
+}
+
+
+/* Markaz */
+
+.centerDot{
+
+    position:absolute;
+
+    width:20px;
+    height:20px;
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    background:#ffd43b;
+
+    border:4px solid #222;
+
+    border-radius:50%;
+
+    z-index:5;
+
+}
+
+
+/* =====================================
+   TUGMALAR
+===================================== */
+
+.buttons{
+
+    position:absolute;
+
+    z-index:1000;
+
+    left:20px;
+    bottom:25px;
+
+    display:flex;
+
+    gap:10px;
+
+    flex-wrap:wrap;
+
+}
+
+.buttons button{
+
+    border:0;
+
+    padding:12px 17px;
+
+    border-radius:12px;
+
+    background:#ffd43b;
+
+    color:#111;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    box-shadow:0 4px 15px #0008;
+
+}
+
+.buttons button:hover{
+
+    background:white;
+
+}
+
+
+/* =====================================
+   O'ZBEKISTON YOZUVI
+===================================== */
+
+.uzLabel{
+
+    background:#009c62;
+
+    color:white;
+
+    border:2px solid white;
+
+    border-radius:10px;
+
+    padding:6px 10px;
+
+    font-weight:bold;
+
+    box-shadow:0 3px 12px #0008;
+
+}
+
+
+/* =====================================
+   MOBIL
+===================================== */
+
+@media(max-width:600px){
+
+    .topPanel{
+
+        top:10px;
+
+        width:90%;
+
+        padding:10px;
+
+    }
+
+    .topPanel h1{
+
+        font-size:18px;
+
+    }
+
+    .compass{
+
+        width:125px;
+        height:125px;
+
+        right:12px;
+        bottom:15px;
+
+    }
+
+    .north{
+
+        font-size:17px;
+
+    }
+
+    .south,
+    .east,
+    .west{
+
+        font-size:15px;
+
+    }
+
+    .needle{
+
+        height:80px;
+
+    }
+
+    .needle .red{
+
+        border-left-width:7px;
+        border-right-width:7px;
+        border-bottom-width:40px;
+
+    }
+
+    .needle .black{
+
+        border-left-width:7px;
+        border-right-width:7px;
+        border-top-width:40px;
+
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- =====================================
+     YUQORI PANEL
+===================================== -->
+
+<div class="topPanel">
+
+    <h1>🌍 O‘zbekiston — Dunyo xaritasi</h1>
+
+    <p>
+        🇺🇿 O‘zbekiston yashil rangda
+        🧭 Kompas 4 tomonni ko‘rsatadi
+    </p>
+
+</div>
+
+
+<!-- =====================================
+     XARITA
+===================================== -->
+
+<div id="map"></div>
+
+
+<!-- =====================================
+     KOMPAS
+===================================== -->
+
+<div class="compass">
+
+    <div class="north">N</div>
+
+    <div class="south">S</div>
+
+    <div class="east">E</div>
+
+    <div class="west">W</div>
+
+
+    <div class="needle" id="needle">
+
+        <div class="red"></div>
+
+        <div class="black"></div>
+
+    </div>
+
+
+    <div class="centerDot"></div>
+
+</div>
+
+
+<!-- =====================================
+     TUGMALAR
+===================================== -->
+
+<div class="buttons">
+
+    <button onclick="showWorld()">
+        🌍 Dunyo
+    </button>
+
+    <button onclick="showUzbekistan()">
+        🇺🇿 O‘zbekiston
+    </button>
+
+</div>
+
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+
+
+<script>
+
+/* =====================================
+   XARITA
+===================================== */
+
+const map = L.map("map",{
+
+    worldCopyJump:true
+
+}).setView(
+
+    [41.3775,64.5853],
+
+    5
+
+);
+
+
+/* =====================================
+   OPENSTREETMAP
+===================================== */
+
+L.tileLayer(
+
+    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+
+    {
+
+        maxZoom:19,
+
+        attribution:
+        '&copy; OpenStreetMap contributors'
+
+    }
+
+).addTo(map);
+
+
+/* =====================================
+   DAVLATLAR
+===================================== */
+
+let countriesLayer = null;
+
+let uzbekistanLayer = null;
+
+
+/* =====================================
+   DUNYO DAVLATLARINI YUKLASH
+===================================== */
+
+async function loadCountries(){
+
+    try{
+
+        const response = await fetch(
+
+            "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json"
+
+        );
+
+
+        const world =
+        await response.json();
+
+
+        const countries =
+        topojson.feature(
+
+            world,
+
+            world.objects.countries
+
+        );
+
+
+        countriesLayer =
+        L.geoJSON(
+
+            countries,
+
+            {
+
+                style:function(feature){
+
+                    const id =
+                    String(feature.id);
+
+
+                    /* O'ZBEKISTON */
+
+                    if(id==="860"){
+
+                        return{
+
+                            color:"#006b45",
+
+                            weight:4,
+
+                            fillColor:"#00c878",
+
+                            fillOpacity:.75
+
+                        };
+
+                    }
+
+
+                    /* BOSHQA DAVLATLAR */
+
+                    return{
+
+                        color:"#555",
+
+                        weight:1,
+
+                        fillColor:"#dce6ea",
+
+                        fillOpacity:.32
+
+                    };
+
+                },
+
+
+                onEachFeature:function(
+
+                    feature,
+                    layer
+
+                ){
+
+                    const id =
+                    String(feature.id);
+
+
+                    const name =
+                    feature.properties?.name ||
+                    "Davlat";
+
+
+                    /* =================================
+                       O'ZBEKISTON
+                    ================================= */
+
+                    if(id==="860"){
+
+                        uzbekistanLayer =
+                        layer;
+
+
+                        layer.bindPopup(`
+
+                            <div style="
+                                min-width:230px;
+                                line-height:1.6;
+                            ">
+
+                                <h2 style="
+                                    color:#009c62;
+                                    margin:0 0 8px;
+                                ">
+                                    🇺🇿 O‘zbekiston
+                                </h2>
+
+                                <b>Poytaxt:</b>
+                                Toshkent
+
+                                <br>
+
+                                <b>Mintaqa:</b>
+                                Markaziy Osiyo
+
+                                <br><br>
+
+                                <b>Chegaradosh davlatlar:</b>
+
+                                <br>
+                                🇰🇿 Qozog‘iston
+
+                                <br>
+                                🇰🇬 Qirg‘iziston
+
+                                <br>
+                                🇹🇯 Tojikiston
+
+                                <br>
+                                🇦🇫 Afg‘oniston
+
+                                <br>
+                                🇹🇲 Turkmaniston
+
+                            </div>
+
+                        `);
+
+
+                        layer.on(
+
+                            "click",
+
+                            function(){
+
+                                showUzbekistan();
+
+                            }
+
+                        );
+
+                    }
+
+
+                    /* =================================
+                       BOSHQA DAVLATLAR
+                    ================================= */
+
+                    else{
+
+                        layer.bindTooltip(
+
+                            name,
+
+                            {
+
+                                sticky:true
+
+                            }
+
+                        );
+
+                    }
+
+                }
+
+            }
+
+        ).addTo(map);
+
+
+        /* =================================
+           O'ZBEKISTON YOZUVI
+        ================================= */
+
+        if(uzbekistanLayer){
+
+            const center =
+            uzbekistanLayer
+            .getBounds()
+            .getCenter();
+
+
+            L.marker(
+
+                center,
+
+                {
+
+                    icon:L.divIcon({
+
+                        className:"uzLabel",
+
+                        html:
+                        "🇺🇿 O‘ZBEKISTON",
+
+                        iconSize:[150,35],
+
+                        iconAnchor:[75,17]
+
+                    })
+
+                }
+
+            ).addTo(map);
+
+        }
+
+    }
+
+    catch(error){
+
+        console.error(error);
+
+        alert(
+            "Xarita yuklanmadi. Internetni tekshiring."
+        );
+
+    }
+
+}
+
+
+/* =====================================
+   DUNYO
+===================================== */
+
+function showWorld(){
+
+    map.flyTo(
+
+        [20,0],
+
+        2,
+
+        {
+
+            duration:2
+
+        }
+
+    );
+
+}
+
+
+/* =====================================
+   O'ZBEKISTON
+===================================== */
+
+function showUzbekistan(){
+
+    if(!uzbekistanLayer){
+
+        return;
+
+    }
+
+
+    const bounds =
+    uzbekistanLayer.getBounds();
+
+
+    map.flyToBounds(
+
+        bounds,
+
+        {
+
+            padding:[60,60],
+
+            duration:2
+
+        }
+
+    );
+
+
+    setTimeout(
+
+        function(){
+
+            uzbekistanLayer.openPopup();
+
+        },
+
+        1700
+
+    );
+
+}
+
+
+/* =====================================
+   KOMPAS
+===================================== */
+
+/*
+  Leaflet xaritasi odatda shimolni
+  yuqorida saqlaydi.
+
+  Shuning uchun kompas doim:
+
+       N
+       ↑
+   W ← + → E
+       ↓
+       S
+
+  ko‘rinishida bo‘ladi.
+*/
+
+
+function updateCompass(){
+
+    const needle =
+    document.getElementById("needle");
+
+
+    /*
+      Shimol yuqorida.
+    */
+
+    needle.style.transform =
+    "translate(-50%,-50%) rotate(0deg)";
+
+}
+
+
+/* =====================================
+   XARITA HARAKATLANGANDA
+===================================== */
+
+map.on(
+
+    "move",
+
+    function(){
+
+        updateCompass();
+
+    }
+
+);
+
+
+/* =====================================
+   BOSHLASH
+===================================== */
+
+updateCompass();
+
+loadCountries();
+
+</script>
+
+</body>
+</html>
+

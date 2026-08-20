@@ -1,0 +1,838 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andijon</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+            color: #222;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #0d6efd;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffd43b;
+        }
+
+        /* SECTION */
+        .about {
+            padding: 70px 8%;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            background: linear-gradient(135deg, #e3f2fd, #fff);
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h1 {
+            color: #0d6efd;
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .about-text h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: #555;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        /* RASM */
+        .about-image {
+            flex: 1;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #111827;
+            color: white;
+            padding: 40px 8% 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .footer-box {
+            max-width: 300px;
+        }
+
+        .footer-box h3 {
+            color: #ffd43b;
+            margin-bottom: 15px;
+        }
+
+        .footer-box p {
+            color: #d1d5db;
+            line-height: 1.7;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #d1d5db;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: #ffd43b;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #374151;
+            margin-top: 30px;
+            padding-top: 20px;
+            color: #9ca3af;
+        }
+
+        /* TELEFON UCHUN */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .about {
+                flex-direction: column;
+                padding: 50px 6%;
+            }
+
+            .about-text h1 {
+                font-size: 40px;
+            }
+
+            .about-image img {
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+ 
+
+
+<!-- NAVBAR -->
+<header>
+  <nav class="navbar">
+
+    <a href="#home" class="logo">
+      Andi<span>jon</span>
+    </a>
+
+    <ul class="nav-menu">
+      <li>
+        <a href="ozbekiston.html">Bosh sahifa</a>
+      </li>
+
+      <li>
+        <a href="andijon_tarixi.html">Tarixi Andijon</a>
+      </li>
+
+      <li>
+        <a href="andijon_tarixi_joylari.html">Tarixi Joylar</a>
+      </li>
+
+      <li>
+        <a href="#info">Ma'lumot</a>
+      </li>
+    </ul>
+
+  </nav>
+</header>
+
+<style>
+  /* NAVBAR */
+  .navbar {
+    width: 100%;
+    height: 70px;
+    background: #0b5d3b;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 8%;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    z-index: 9999;
+
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  /* LOGO */
+  .logo {
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .logo span {
+    color: #ffd166;
+  }
+
+  /* MENU */
+  .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+
+    transition: 0.3s;
+  }
+
+  .nav-menu a:hover {
+    color: #ffd166;
+  }
+
+  /* SECTION NAVBAR OSTIDA QOLIB KETMASLIGI UCHUN */
+  section {
+    scroll-margin-top: 80px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* TELEFON */
+  @media (max-width: 700px) {
+
+    .navbar {
+      padding: 0 20px;
+    }
+
+    .logo {
+      font-size: 23px;
+    }
+
+    .nav-menu {
+      gap: 12px;
+    }
+
+    .nav-menu a {
+      font-size: 12px;
+    }
+  }
+</style>
+
+
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andijon | O'zbekiston</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      color: #222;
+    }
+
+    /* NAVBAR */
+    nav {
+      width: 100%;
+      height: 70px;
+      background: #0b5d3b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8%;
+      position: fixed;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .logo {
+      color: white;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: #ffd166;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #ffd166;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.55)),
+        url("https://avatars.mds.yandex.net/i?id=093d6a61a55171eaaf1034dd6a1bb00a1ad89019-8498375-images-thumbs&n=13")
+        center/cover no-repeat;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 100px 20px 50px;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .hero h1 {
+      font-size: 65px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: #ffd166;
+    }
+
+    .hero p {
+      font-size: 21px;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #ffd166;
+      color: #222;
+      padding: 14px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: white;
+      transform: translateY(-3px);
+    }
+
+    /* ABOUT */
+    .about {
+      padding: 90px 8%;
+      background: white;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 40px;
+      color: #0b5d3b;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #666;
+    }
+
+    .about-content {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .about-image {
+      width: 50%;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .about-text {
+      width: 50%;
+    }
+
+    .about-text h3 {
+      font-size: 30px;
+      margin-bottom: 20px;
+      color: #0b5d3b;
+    }
+
+    .about-text p {
+      font-size: 17px;
+      line-height: 1.8;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    /* CARDS */
+    .places {
+      padding: 90px 8%;
+      background: #f5f7fa;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 25px;
+    }
+
+    .card-content h3 {
+      color: #0b5d3b;
+      margin-bottom: 12px;
+      font-size: 22px;
+    }
+
+    .card-content p {
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* INFO */
+    .info {
+      padding: 80px 8%;
+      background: #0b5d3b;
+      color: white;
+    }
+
+    .info-boxes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      text-align: center;
+    }
+
+    .info-box {
+      padding: 30px;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 15px;
+    }
+
+    .info-box h3 {
+      font-size: 35px;
+      color: #ffd166;
+      margin-bottom: 10px;
+    }
+
+    .info-box p {
+      font-size: 17px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #073b27;
+      color: white;
+      padding: 50px 8% 20px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-content h3 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: #ffd166;
+    }
+
+    .footer-content p {
+      color: #ddd;
+      line-height: 1.7;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: #ddd;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: #ffd166;
+    }
+
+    .copyright {
+      border-top: 1px solid rgba(255,255,255,0.2);
+      padding-top: 20px;
+      text-align: center;
+      color: #bbb;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+
+      nav {
+        padding: 0 5%;
+      }
+
+      .nav-links {
+        gap: 12px;
+      }
+
+      .nav-links a {
+        font-size: 13px;
+      }
+
+      .hero h1 {
+        font-size: 45px;
+      }
+
+      .hero p {
+        font-size: 17px;
+      }
+
+      .about-content {
+        flex-direction: column;
+      }
+
+      .about-image,
+      .about-text {
+        width: 100%;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .info-boxes {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  
+
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Go'zal <span>Andijon</span></h1>
+
+      <p>
+        Andijon — O'zbekistonning sharqida joylashgan,
+        qadimiy tarixi, go'zal tabiati va boy madaniyati
+        bilan mashhur shahar.
+      </p>
+
+      <a href="#about" class="btn">Batafsil</a>
+    </div>
+  </section>
+
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+
+    <div class="section-title">
+      <h2>Andijon haqida</h2>
+      <p>Qadimiy tarix va zamonaviy shahar uyg'unligi</p>
+    </div>
+
+    <div class="about-content">
+
+      <div class="about-image">
+        <img
+          src="https://avatars.mds.yandex.net/i?id=8ede89ba96368d54de4730f1262c21fb177393a2-12421870-images-thumbs&n=13">
+      </div>
+
+      <div class="about-text">
+        <h3>Farg'ona vodiysining go'zal shahri</h3>
+
+        <p>
+          Andijon O'zbekistonning eng qadimiy shaharlaridan
+          biri hisoblanadi. Shahar Farg'ona vodiysining
+          sharqiy qismida joylashgan.
+        </p>
+
+        <p>
+          Andijon buyuk shoir va davlat arbobi Zahiriddin
+          Muhammad Boburning vatani sifatida ham mashhur.
+          Shaharda tarixiy obidalar, bog'lar va zamonaviy
+          maskanlar ko'plab uchraydi.
+        </p>
+
+        <p>
+          Shahar o'zining mehmondo'st aholisi, milliy
+          taomlari va boy madaniy merosi bilan sayyohlarni
+          o'ziga jalb qiladi.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- PLACES -->
+  <section class="places" id="places">
+
+    <div class="section-title">
+      <h2>Mashhur joylar</h2>
+      <p>Andijonda ko'rishga arziydigan maskanlar</p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <img
+          src="https://avatars.mds.yandex.net/i?id=6f89fa67160eed7eddf96e44c6022a0b756a598b-10649741-images-thumbs&n=13"
+          alt="Tarixiy maskan">
+
+        <div class="card-content">
+          <h3>Tarixiy obidalar</h3>
+          <p>
+            Andijonda ko'plab tarixiy va madaniy
+            yodgorliklarni uchratish mumkin.
+          </p>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <img
+          src="https://avatars.mds.yandex.net/i?id=bcf8ce908bdda51279a39a031891a0420c6a0483-5879286-images-thumbs&n=13"
+          alt="Tabiat">
+
+        <div class="card-content">
+          <h3>Go'zal tabiat</h3>
+          <p>
+            Farg'ona vodiysining tabiati o'zining
+            yashilligi va chiroyli manzaralari bilan mashhur.
+          </p>
+        </div>
+      </div>
+
+
+      <div class="card">
+        <img
+          src="https://www.spot.uz/media/img/2020/05/XyutVj15901227802991_l.jpg"
+          alt="Shahar">
+
+        <div class="card-content">
+          <h3>Zamonaviy Andijon</h3>
+          <p>
+            Shaharda zamonaviy binolar, savdo markazlari,
+            bog'lar va dam olish maskanlari mavjud.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- INFO -->
+  <section class="info" id="info">
+
+    <div class="section-title">
+      <h2 style="color: white;">Andijon haqida</h2>
+      <p style="color: #ddd;">Qisqa ma'lumotlar</p>
+    </div>
+
+    <div class="info-boxes">
+
+      <div class="info-box">
+        <h3>Vodiya</h3>
+        <p>Farg'ona vodiysida joylashgan</p>
+      </div>
+
+      <div class="info-box">
+        <h3>Bobur</h3>
+        <p>Zahiriddin Muhammad Boburning vatani</p>
+      </div>
+
+      <div class="info-box">
+        <h3>Madaniyat</h3>
+        <p>Boy tarixiy va madaniy merosga ega</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+
+    <div class="footer-content">
+
+      <div>
+        <h3>Andijon</h3>
+        <p>
+          Andijon — tarix, madaniyat va zamonaviylik
+          uyg'unlashgan go'zal shahar.
+        </p>
+      </div>
+
+      <div>
+        <h3>Menu</h3>
+
+        <ul class="footer-links">
+          <li><a href="#">Bosh sahifaga</a></li>
+          <li><a href="gh.html">Andijon</a></li>
+          <li><a href="#places">Joylar</a></li>
+          <li><a href="#info">Ma'lumot</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Aloqa</h3>
+
+        <p>✉️ info@andijon.uz</p>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © 2026 Andijon. Barcha huquqlar himoyalangan.
+    </div>
+
+  </footer>
+
+
+
+</body>
+</html>

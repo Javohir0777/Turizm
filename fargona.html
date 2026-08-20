@@ -1,0 +1,423 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farg‘ona haqida</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#eef7f5;
+    color:#222;
+}
+
+/* NAVBAR */
+.navbar{
+    position:sticky;
+    top:0;
+    z-index:999;
+    width:100%;
+    background:#063b52;
+    padding:18px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:#ffd43b;
+    font-size:23px;
+    font-weight:bold;
+}
+
+.navbar a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    padding:10px 14px;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+.navbar a:hover{
+    background:#ffd43b;
+    color:#222;
+}
+
+/* HERO */
+.hero{
+    max-width:1100px;
+    margin:30px auto;
+    padding:0 20px;
+}
+
+.hero img{
+    width:100%;
+    height:350px;
+    object-fit:cover;
+    border-radius:20px;
+}
+
+.hero h1{
+    color:#07516b;
+    font-size:42px;
+}
+
+.hero p{
+    font-size:18px;
+    line-height:1.6;
+}
+
+/* CONTAINER */
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:20px;
+}
+
+section{
+    scroll-margin-top:100px;
+    margin-bottom:60px;
+}
+
+.title{
+    color:#07516b;
+}
+
+/* CARDS */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:22px;
+    border-radius:18px;
+    box-shadow:0 5px 20px #0002;
+    line-height:1.6;
+}
+
+.card h2{
+    color:#07516b;
+}
+
+/* RASMLAR */
+.images{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.images img{
+    width:100%;
+    height:170px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+/* TAOMLAR */
+.food{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.food div{
+    background:#07516b;
+    color:white;
+    padding:20px;
+    text-align:center;
+    border-radius:15px;
+    font-weight:bold;
+}
+
+/* FOOTER */
+footer{
+    background:#063b52;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+/* TELEFON */
+@media(max-width:700px){
+
+    .navbar{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .navbar a{
+        display:inline-block;
+        margin:3px;
+        font-size:14px;
+    }
+
+    .hero img{
+        height:230px;
+    }
+
+    .hero h1{
+        font-size:30px;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .images{
+        grid-template-columns:1fr;
+    }
+
+    .food{
+        grid-template-columns:1fr 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <div class="logo">
+        🇺🇿 FARG‘ONA
+    </div>
+
+    <div>
+
+        <a href="ozbekiston.html">🏠 Bosh sahifa</a>
+
+        <a href="#tarix">📜 Tarixi</a>
+
+        <a href="#joylar">📍 Joylar</a>
+
+        <a href="#taomlar">🍲 Taomlar</a>
+
+    </div>
+
+</nav>
+
+
+<!-- BOSH SAHIFA -->
+<section class="hero" id="bosh">
+
+    <img
+    src="https://avatars.mds.yandex.net/i?id=200c8b5648811bb45df446236b815cb16485ef85-4599532-images-thumbs&n=13"
+    alt="Fargona">
+
+    <h1>🇺🇿 Farg‘ona viloyati</h1>
+
+    <p>
+        Farg‘ona — O‘zbekistonning sharqiy qismida
+        joylashgan go‘zal va tarixiy viloyat.
+        U Farg‘ona vodiysining muhim hududlaridan biridir.
+    </p>
+
+</section>
+
+
+<div class="container">
+
+<!-- TARIX -->
+<section id="tarix">
+
+    <h1 class="title">
+        📚 Farg‘ona haqida
+    </h1>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h2>📜 Tarixi</h2>
+
+            <p>
+                Farg‘ona vodiysi qadimdan Markaziy
+                Osiyoning muhim madaniy va savdo
+                markazlaridan biri bo‘lib kelgan.
+            </p>
+
+            <p>
+                Buyuk Ipak yo‘li orqali Farg‘ona
+                Sharq va G‘arb mamlakatlari bilan
+                savdo va madaniy aloqalar olib borgan.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>🗺️ Geografiyasi</h2>
+
+            <p>
+                Farg‘ona viloyati Farg‘ona vodiysida
+                joylashgan. Hududda unumdor yerlar,
+                bog‘lar va tog‘oldi hududlari mavjud.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>🏙️ Shaharlari</h2>
+
+            <p>
+                Farg‘ona, Qo‘qon, Marg‘ilon, Rishton
+                va Quva viloyatning mashhur
+                shaharlaridandir.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>🎭 Madaniyati</h2>
+
+            <p>
+                Farg‘ona atlas va adras, kulolchilik,
+                yog‘och o‘ymakorligi va boshqa
+                hunarmandchilik turlari bilan mashhur.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- JOYLAR -->
+<section id="joylar">
+
+    <h1 class="title">
+        📍 Mashhur joylar
+    </h1>
+
+    <div class="images">
+
+        <img
+        src="https://avatars.mds.yandex.net/i?id=7c65e4d7436c84fb8d6998cb146af17720b6c96f-5294444-images-thumbs&n=13"
+        alt="Fargona">
+
+        <img
+        src="https://avatars.mds.yandex.net/i?id=a4a770b2ad73febe38e8d35bd0b0cab14d4c7e77-5221393-images-thumbs&n=13"
+        alt="Shahar">
+
+        <img
+        src="https://avatars.mds.yandex.net/i?id=7bf4e7e01d19a2a7b1ddd5f99bb1cb4a338f924d-12866313-images-thumbs&n=13"
+        alt="Toglar">
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h2>🏛️ Qo‘qon</h2>
+
+            <p>
+                Qo‘qon o‘zining tarixiy binolari
+                va Xudoyorxon o‘rdasi bilan mashhur.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>🏺 Rishton</h2>
+
+            <p>
+                Rishton kulolchilik san’ati bilan
+                mashhur bo‘lgan shaharlardan biridir.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>🧵 Marg‘ilon</h2>
+
+            <p>
+                Marg‘ilon atlas va adras ishlab
+                chiqarish an’analari bilan mashhur.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>🌳 Farg‘ona tabiati</h2>
+
+            <p>
+                Viloyatda bog‘lar, dalalar va
+                tog‘oldi hududlari mavjud.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TAOMLAR -->
+<section id="taomlar">
+
+    <h1 class="title">
+        🍲 Farg‘ona taomlari
+    </h1>
+
+    <div class="food">
+
+        <div>🍚 Farg‘ona palovi</div>
+
+        <div>🥟 Somsa</div>
+
+        <div>🍜 Lag‘mon</div>
+
+        <div>🥩 Kabob</div>
+
+        <div>🥟 Manti</div>
+
+        <div>🍜 Norin</div>
+
+        <div>🫓 Non</div>
+
+        <div>🍲 Sho‘rva</div>
+
+    </div>
+
+</section>
+
+</div>
+
+
+<footer>
+
+    <h2>🇺🇿 FARG‘ONA</h2>
+
+    <p>
+        Farg‘ona — tarix, madaniyat va
+        hunarmandchilik uyg‘unlashgan go‘zal hudud.
+    </p>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,587 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🇺🇿 O'zbekiston</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#eef6fa;
+    color:#173042;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    position:fixed;
+    top:15px;
+    left:50%;
+    transform:translateX(-50%);
+
+    width:94%;
+    max-width:1400px;
+
+    background:rgba(4,43,61,.96);
+    border-radius:20px;
+
+    padding:12px 20px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    z-index:1000;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+.logo{
+    color:#ffd43b;
+    text-decoration:none;
+    font-size:22px;
+    font-weight:bold;
+    white-space:nowrap;
+}
+
+.menu{
+    display:flex;
+    list-style:none;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:4px;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+    padding:10px 11px;
+    border-radius:10px;
+    font-size:13px;
+    transition:.3s;
+}
+
+.menu a:hover{
+    background:#ffd43b;
+    color:#17202a;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:700px;
+
+    padding:150px 8% 80px;
+
+    display:flex;
+    align-items:center;
+
+    background:
+        linear-gradient(110deg,#002b40ee,#006f8dcc,#00a5c755),
+        url("https://i.pinimg.com/736x/a7/23/b2/a723b29819f1373a6cf0787d41f883d0.jpg");
+
+    background-size:cover;
+    background-position:center;
+
+    color:white;
+}
+
+.hero-content{
+    max-width:700px;
+}
+
+.hero-label{
+    display:inline-block;
+    padding:8px 15px;
+
+    background:#ffffff22;
+    border:1px solid #ffffff44;
+    border-radius:30px;
+
+    font-size:13px;
+    letter-spacing:3px;
+}
+
+.hero h1{
+    font-size:65px;
+    line-height:1.05;
+    margin:20px 0;
+}
+
+.hero p{
+    font-size:19px;
+    line-height:1.8;
+    color:#e8f5f8;
+}
+
+.hero-button{
+    display:inline-block;
+    margin-top:30px;
+
+    padding:15px 28px;
+
+    border-radius:30px;
+
+    background:#ffd43b;
+    color:#18202a;
+
+    text-decoration:none;
+    font-weight:bold;
+
+    transition:.3s;
+}
+
+.hero-button:hover{
+    transform:translateY(-4px);
+    background:white;
+}
+
+/* ================= STATISTIKA ================= */
+
+.info-bar{
+    max-width:1050px;
+
+    margin:-55px auto 0;
+
+    position:relative;
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+
+    gap:15px;
+
+    padding:0 20px;
+}
+
+.info-box{
+    background:white;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    box-shadow:0 10px 30px #0002;
+}
+
+.info-box strong{
+    display:block;
+
+    color:#008db7;
+
+    font-size:25px;
+
+    margin-bottom:7px;
+}
+
+.info-box span{
+    color:#77858d;
+    font-size:14px;
+}
+
+/* ================= SECTION ================= */
+
+.section{
+    max-width:1150px;
+
+    margin:auto;
+
+    padding:90px 25px;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.section-title small{
+    color:#009ac5;
+
+    font-weight:bold;
+    letter-spacing:3px;
+}
+
+.section-title h2{
+    color:#123047;
+    font-size:40px;
+    margin-top:10px;
+}
+
+/* ================= TARIX ================= */
+
+.history-card{
+    background:white;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    box-shadow:0 10px 30px #0001;
+
+    line-height:1.9;
+
+    color:#596b75;
+
+    border-left:6px solid #00a0c6;
+}
+
+/* ================= JOYLAR ================= */
+
+.places{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.place{
+    background:white;
+
+    padding:30px;
+
+    border-radius:22px;
+
+    box-shadow:0 8px 25px #0001;
+
+    transition:.3s;
+}
+
+.place:hover{
+    transform:translateY(-7px);
+    box-shadow:0 15px 30px #0002;
+}
+
+.place-icon{
+    width:55px;
+    height:55px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#e4f8fc;
+
+    border-radius:15px;
+
+    font-size:27px;
+
+    margin-bottom:18px;
+}
+
+.place h3{
+    color:#123047;
+    margin-bottom:10px;
+}
+
+.place p{
+    color:#687982;
+    line-height:1.7;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#042b3d;
+
+    color:white;
+
+    text-align:center;
+
+    padding:45px 20px;
+}
+
+footer h2{
+    color:#ffd43b;
+    margin-bottom:10px;
+}
+
+footer p{
+    color:#aac0ca;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1000px){
+
+    .navbar{
+        position:relative;
+        top:10px;
+        left:auto;
+        transform:none;
+
+        margin:auto;
+
+        flex-direction:column;
+        gap:10px;
+    }
+
+    .menu{
+        width:100%;
+    }
+
+    .hero{
+        margin-top:10px;
+        padding-top:80px;
+    }
+}
+
+@media(max-width:700px){
+
+    .hero{
+        min-height:600px;
+        padding:70px 25px;
+    }
+
+    .hero h1{
+        font-size:45px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    .info-bar{
+        grid-template-columns:1fr;
+        margin:20px;
+    }
+
+    .places{
+        grid-template-columns:1fr;
+    }
+
+    .section-title h2{
+        font-size:30px;
+    }
+}
+
+@media(max-width:450px){
+
+    .menu a{
+        font-size:11px;
+        padding:8px 6px;
+    }
+
+    .hero h1{
+        font-size:38px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= FAQAT BITTA NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <a href="#home" class="logo">
+        🇺🇿 O'zbekiston
+    </a>
+
+    <ul class="menu">  
+
+        
+        <li><a href="andjon.html">Andijon</a></li>
+        <li><a href="buxoro.html">Buxoro</a></li>
+        <li><a href="jizzax.html">Jizzax</a></li>       
+        <li><a href="qashqadaryo.html">Qashqadaryo</a></li>
+        <li><a href="navoiy.html">Navoiy</a></li>
+        <li><a href="namangan.html">Namangan</a></li>
+        <li><a href="samarqand.html">Samarqand</a></li>
+        <li><a href="sirdaryo.html">Sirdaryo</a></li>
+        <li><a href="surxondaryo.html">Surxondaryo</a></li>
+        <li><a href="toshkent.html">Toshkent</a></li>
+        <li><a href="fargona.html">Farg'ona</a></li>
+        <li><a href="xorazm.html">Xorazm</a></li>
+        <li><a href="v.html">UZ ni ko'rish</a></li>
+
+    </ul>
+
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="hero-label">
+            🇺🇿 O'ZBEKISTON
+        </span>
+
+        <h1>
+            Qadimiy tarix,
+            go'zal kelajak
+        </h1>
+
+        <p>
+            O'zbekiston — qadimiy shaharlar,
+            boy madaniyat, go'zal tabiat va
+            mehmondo'st xalq mamlakati.
+        </p>
+
+        <a href="o'yin .html" class="hero-button">
+            Ma'lumotlarni ko'rish →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= STATISTIKA ================= -->
+
+<div class="info-bar">
+
+    <div class="info-box">
+        <strong>1991</strong>
+        <span>Mustaqillik yili</span>
+    </div>
+
+    <div class="info-box">
+        <strong>448.9 ming</strong>
+        <span>km² hudud</span>
+    </div>
+
+    <div class="info-box">
+        <strong>Toshkent</strong>
+        <span>O'zbekiston poytaxti</span>
+    </div>
+
+</div>
+
+
+<!-- ================= TARIX ================= -->
+
+<section class="section" id="tarix">
+
+    <div class="section-title">
+
+        <small>TARIX</small>
+
+        <h2>O'zbekiston tarixi</h2>
+
+    </div>
+
+    <div class="history-card">
+
+        <p>
+            O'zbekiston Markaziy Osiyoning qadimiy
+            hududlaridan biridir. Bu hudud Buyuk
+            Ipak yo'lining muhim markazlaridan
+            bo'lgan.
+        </p>
+
+        <br>
+
+        <p>
+            Samarqand, Buxoro va Xiva kabi
+            shaharlar savdo, ilm-fan va
+            madaniyat rivojida katta ahamiyat
+            kasb etgan.
+        </p>
+
+        <br>
+
+        <p>
+            Amir Temur, Mirzo Ulug'bek,
+            Muhammad al-Xorazmiy, Abu Ali ibn Sino
+            va Alisher Navoiy kabi buyuk shaxslar
+            O'zbekiston tarixida muhim o'rin egallaydi.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SAYOHAT ================= -->
+
+<section class="section" id="joylar">
+
+    <div class="section-title">
+
+        <small>SAYOHAT</small>
+
+        <h2>Mashhur joylar</h2>
+
+    </div>
+
+    <div class="places">
+
+        <div class="place">
+
+            <div class="place-icon">🏛️</div>
+
+            <h3>Samarqand</h3>
+
+            <p>
+                Registon, Shohi Zinda,
+                Go'ri Amir va Ulug'bek
+                rasadxonasi bilan mashhur.
+            </p>
+
+        </div>
+
+        <div class="place">
+
+            <div class="place-icon">🕌</div>
+
+            <h3>Buxoro</h3>
+
+            <p>
+                Ark qal'asi, Poi Kalon
+                va Labi Hovuz kabi
+                tarixiy joylari mavjud.
+            </p>
+
+        </div>
+
+        <div class="place">
+
+            <div class="place-icon">🏰</div>
+
+            <h3>Xiva</h3>
+
+            <p>
+                Ichan Qal'a, Kalta Minor
+                va qadimiy madrasalari
+                bilan mashhur.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <h2>🇺🇿 O'zbekiston</h2>
+
+    <p>
+        Tarix • Madaniyat • Sayohat
+    </p>
+
+</footer>
+
+</body>
+</html>
+

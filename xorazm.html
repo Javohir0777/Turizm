@@ -1,0 +1,724 @@
+
+
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Xorazm — Qadimiy O'lka</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #071b2b;
+            color: white;
+            line-height: 1.7;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 18px 7%;
+
+            background: rgba(4, 27, 43, 0.95);
+            box-shadow: 0 5px 20px rgba(0,0,0,.3);
+        }
+
+        .logo {
+            color: #ffd43b;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul a {
+            color: white;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        nav ul a:hover {
+            color: #ffd43b;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+            padding: 120px 20px 70px;
+
+            background:
+                linear-gradient(
+                    rgba(0, 35, 55, .7),
+                    rgba(0, 15, 30, .9)
+                ),
+                url("https://avatars.mds.yandex.net/i?id=2bd862a162207d887177f0ff4510c68d12df41b2-5235524-images-thumbs&n=13");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .hero h1 {
+            font-size: 75px;
+            color: #ffd43b;
+            margin-bottom: 15px;
+        }
+
+        .hero h2 {
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: #ddd;
+            font-size: 19px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 30px;
+
+            padding: 14px 30px;
+
+            background: #ffd43b;
+            color: #17202a;
+
+            text-decoration: none;
+            font-weight: bold;
+
+            border-radius: 30px;
+
+            transition: .3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            background: white;
+        }
+
+        /* SECTION */
+        section {
+            padding: 90px 7%;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .title h2 {
+            font-size: 40px;
+            color: #ffd43b;
+        }
+
+        .title p {
+            color: #9fb0ba;
+        }
+
+        /* ABOUT */
+        .about {
+            max-width: 1100px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+
+            align-items: center;
+        }
+
+        .about img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+
+            border-radius: 20px;
+
+            box-shadow: 0 15px 40px rgba(0,0,0,.4);
+        }
+
+        .about-text h2 {
+            color: #ffd43b;
+            margin-bottom: 15px;
+        }
+
+        .about-text p {
+            color: #b8c5cb;
+            margin-bottom: 15px;
+        }
+
+        /* INFO */
+        .cards {
+            max-width: 1100px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: #102b40;
+            padding: 28px;
+
+            border-radius: 18px;
+
+            border: 1px solid #23465d;
+
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            border-color: #ffd43b;
+        }
+
+        .card .icon {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            color: #ffd43b;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #aebdc5;
+        }
+
+        /* PLACES */
+        .places {
+            max-width: 1100px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .place {
+            background: #102b40;
+            overflow: hidden;
+
+            border-radius: 20px;
+
+            border: 1px solid #24465c;
+
+            transition: .3s;
+        }
+
+        .place:hover {
+            transform: translateY(-8px);
+            border-color: #ffd43b;
+        }
+
+        .place img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .place-content {
+            padding: 22px;
+        }
+
+        .place-content h3 {
+            color: #ffd43b;
+            margin-bottom: 8px;
+        }
+
+        .place-content p {
+            color: #aebdc5;
+        }
+
+        /* HISTORY */
+        .history {
+            background: #0b2437;
+        }
+
+        .history-box {
+            max-width: 1000px;
+            margin: auto;
+
+            background: #102b40;
+            padding: 35px;
+
+            border-left: 5px solid #ffd43b;
+            border-radius: 15px;
+        }
+
+        .history-box p {
+            color: #bdc9ce;
+            margin-bottom: 15px;
+        }
+
+        /* FOOD */
+        .food {
+            max-width: 1000px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .food-card {
+            background: #102b40;
+            padding: 25px;
+
+            text-align: center;
+            border-radius: 18px;
+
+            transition: .3s;
+        }
+
+        .food-card:hover {
+            transform: scale(1.03);
+        }
+
+        .food-card span {
+            font-size: 45px;
+        }
+
+        .food-card h3 {
+            color: #ffd43b;
+            margin: 10px 0;
+        }
+
+        .food-card p {
+            color: #aebdc5;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+
+            background: #04131f;
+            color: #8da0aa;
+        }
+
+        footer strong {
+            color: #ffd43b;
+        }
+
+        /* TELEFON */
+        @media (max-width: 800px) {
+
+            nav {
+                position: relative;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .hero h1 {
+                font-size: 50px;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            .cards,
+            .places,
+            .food {
+                grid-template-columns: 1fr;
+            }
+
+            .about img {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+
+    <a href="#home" class="logo">
+        🏛️ XORAZM
+    </a>
+
+    <ul>
+        <li><a href="ozbekiston.html">Bosh sahifa</a></li>
+        <li><a href="#about">Xorazm haqida</a></li>
+        <li><a href="#history">Tarixi</a></li>
+        <li><a href="#places">Joylar</a></li>
+        <li><a href="#food">Taomlar</a></li>
+    </ul>
+
+</nav>
+
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>XORAZM</h1>
+
+        <h2>🏛️ Qadimiy tarix va buyuk madaniyat</h2>
+
+        <p>
+            Xorazm — Markaziy Osiyoning eng qadimiy
+            madaniy hududlaridan biri. Uning tarixi,
+            me'morchiligi va an'analari bilan tanishing.
+        </p>
+
+        <a href="#about" class="btn">
+            Ma'lumotlarni ko'rish →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+<section id="about">
+
+    <div class="title">
+
+        <h2>Xorazm haqida</h2>
+
+        <p>Qadimiy o'lka haqida qisqacha ma'lumot</p>
+
+    </div>
+
+    <div class="about">
+
+        <img
+            src="https://avatars.mds.yandex.net/i?id=31ec190b4a88c827b1754792b70cb9b0b5c73d12-5216285-images-thumbs&n=13"
+            alt="Xorazm me'morchiligi"
+        >
+
+        <div class="about-text">
+
+            <h2>Qadimiy Xorazm</h2>
+
+            <p>
+                Xorazm O'zbekistonning g'arbiy qismida
+                joylashgan tarixiy va madaniy hududdir.
+            </p>
+
+            <p>
+                Xorazm qadimdan ilm-fan, savdo,
+                hunarmandchilik va me'morchilik rivojlangan
+                hudud sifatida tanilgan.
+            </p>
+
+            <p>
+                Bugungi kunda Xorazm o'zining tarixiy
+                obidalari, ayniqsa Xiva shahri bilan
+                sayyohlarni o'ziga jalb qiladi.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INFORMATION -->
+<section>
+
+    <div class="title">
+
+        <h2>📚 Umumiy ma'lumot</h2>
+
+        <p>Xorazmning asosiy xususiyatlari</p>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="icon">📍</div>
+
+            <h3>Joylashuvi</h3>
+
+            <p>
+                Xorazm O'zbekistonning shimoli-g'arbiy
+                qismida, Amudaryo quyi oqimi hududida
+                joylashgan.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">🏛️</div>
+
+            <h3>Tarix</h3>
+
+            <p>
+                Xorazm juda qadimiy sivilizatsiyalardan
+                biri bo'lib, ming yillik tarixga ega.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">🎓</div>
+
+            <h3>Ilm-fan</h3>
+
+            <p>
+                Muhammad al-Xorazmiy kabi buyuk olimlar
+                Xorazm ilmiy maktabining rivojiga katta
+                hissa qo'shgan.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HISTORY -->
+<section class="history" id="history">
+
+    <div class="title">
+
+        <h2>🏺 Xorazm tarixi</h2>
+
+        <p>Qadimdan bugungi kungacha</p>
+
+    </div>
+
+    <div class="history-box">
+
+        <p>
+            Xorazm hududida qadim zamonlardan boshlab
+            rivojlangan shaharlar va sug'orish tizimlari
+            mavjud bo'lgan.
+        </p>
+
+        <p>
+            Buyuk Ipak yo'li orqali Xorazm Sharq va G'arb
+            o'rtasidagi savdo aloqalarida muhim o'rin
+            egallagan.
+        </p>
+
+        <p>
+            O'rta asrlarda Xorazm ilm-fan va madaniyatning
+            muhim markazlaridan biriga aylangan.
+        </p>
+
+        <p>
+            Bugungi kunda Xorazm o'zining tarixiy merosi,
+            milliy madaniyati va turizm imkoniyatlari
+            bilan mashhur.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- PLACES - 3 TA RASM -->
+<section id="places">
+
+    <div class="title">
+
+        <h2>📍 Sayyohlik joylari</h2>
+
+        <p>Xorazmda ko'rishga arziydigan maskanlar</p>
+
+    </div>
+
+    <div class="places">
+
+        <!-- 1-RASM -->
+        <div class="place">
+
+            <img
+                src="https://avatars.mds.yandex.net/i?id=5c906448edade44e35a1986a25f6a11fd83d7f9f-10932914-images-thumbs&n=13"
+                alt="Xiva Ichan Qal'a"
+            >
+
+            <div class="place-content">
+
+                <h3>🏰 Ichan Qal'a</h3>
+
+                <p>
+                    Xivaning qadimiy ichki shahri.
+                    Bu yerda ko'plab masjid, madrasa,
+                    minoralar va tarixiy binolar mavjud.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- 2-RASM -->
+        <div class="place">
+
+            <img
+                src="https://avatars.mds.yandex.net/i?id=beb1485b5f02504ba369785f30fd24e34a515b35-4316581-images-thumbs&n=13"
+                alt="Xiva minorasi"
+            >
+
+            <div class="place-content">
+
+                <h3>🕌 Kalta Minor</h3>
+
+                <p>
+                    Xivaning eng mashhur me'moriy
+                    ramzlaridan biri bo'lgan ko'k rangli
+                    minora.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- 3-RASM -->
+        <div class="place">
+
+            <img
+                src="https://avatars.mds.yandex.net/i?id=64dd147810b0e6faf4cfc9ea802792caa5a90754-10639038-images-thumbs&n=13"
+                alt="Xorazm tarixiy obidasi"
+            >
+
+            <div class="place-content">
+
+                <h3>🏛️ Xorazm obidalari</h3>
+
+                <p>
+                    Xorazm hududida qadimiy qal'alar,
+                    madrasalar va boshqa tarixiy
+                    yodgorliklarni uchratish mumkin.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOD -->
+<section id="food">
+
+    <div class="title">
+
+        <h2>🍽️ Xorazm taomlari</h2>
+
+        <p>Mahalliy oshxonaning mashhur taomlari</p>
+
+    </div>
+
+    <div class="food">
+
+        <div class="food-card">
+
+            <span>🥟</span>
+
+            <h3>Shivit oshi</h3>
+
+            <p>
+                Xorazm oshxonasining mashhur taomlaridan
+                biri. Yashil rangli xamir va turli
+                qo'shimchalar bilan tayyorlanadi.
+            </p>
+
+        </div>
+
+        <div class="food-card">
+
+            <span>🍚</span>
+
+            <h3>Palov</h3>
+
+            <p>
+                Guruch, go'sht, sabzi va ziravorlardan
+                tayyorlanadigan milliy taom.
+            </p>
+
+        </div>
+
+        <div class="food-card">
+
+            <span>🥣</span>
+
+            <h3>Tuxum barak</h3>
+
+            <p>
+                Xorazmga xos taomlardan biri bo'lib,
+                yupqa xamir ichiga tuxumli masalliq
+                solib tayyorlanadi.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <p>
+        © 2026 — <strong>Xorazm haqida web-sahifa</strong>
+    </p>
+
+    <p>
+        🏛️ Tarix • Madaniyat • Sayohat
+    </p>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,922 @@
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Andijon - Tarixiy Joylari</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f2e9;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+
+            background: #123b2b;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 18px 8%;
+        }
+
+        .logo {
+            color: #f4c64e;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        nav a:hover {
+            color: #f4c64e;
+        }
+
+
+        /* HERO */
+
+        .hero {
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    rgba(0,0,0,.6),
+                    rgba(0,0,0,.6)
+                ),
+                url("https://i.pinimg.com/736x/b8/f6/b7/b8f6b7b4d0a40a871ad2a8c3aaacff5b.jpg");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            color: white;
+
+            padding: 100px 20px 40px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: 75px;
+            color: #f4c64e;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+
+            margin-top: 30px;
+
+            background: #d29a22;
+            color: white;
+
+            padding: 14px 30px;
+
+            border-radius: 30px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #b57c0d;
+        }
+
+
+        /* UMUMIY */
+
+        section {
+            padding: 90px 8%;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .title h2 {
+            font-size: 40px;
+            color: #123b2b;
+            margin-bottom: 10px;
+        }
+
+        .title p {
+            color: #777;
+            font-size: 17px;
+        }
+
+
+        /* TARIX */
+
+        .history {
+            background: white;
+        }
+
+        .history-text {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .history-text p {
+            font-size: 18px;
+            margin-bottom: 18px;
+            text-align: justify;
+        }
+
+        .history-text strong {
+            color: #a87312;
+        }
+
+
+        /* BOBUR */
+
+        .bobur {
+            background: #eee8d9;
+        }
+
+        .bobur-box {
+            max-width: 1000px;
+            margin: auto;
+
+            background: white;
+
+            padding: 35px;
+
+            border-left: 6px solid #d09a27;
+
+            border-radius: 10px;
+        }
+
+        .bobur-box h3 {
+            color: #123b2b;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .bobur-box p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+
+        /* TARIXIY JOYLAR */
+
+        .places {
+            background: white;
+        }
+
+        .cards {
+            max-width: 1100px;
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 30px;
+        }
+
+        .card {
+            background: #f8f8f8;
+
+            border-radius: 15px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 8px 25px
+                rgba(0,0,0,.1);
+
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 300px;
+
+            object-fit: cover;
+
+            display: block;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card h3 {
+            color: #123b2b;
+            font-size: 27px;
+
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #555;
+            text-align: justify;
+        }
+
+
+        /* QO'SHIMCHA JOYLAR */
+
+        .other {
+            background: #eee8d9;
+        }
+
+        .other-grid {
+            max-width: 1100px;
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+        .other-card {
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0,0,0,.08);
+        }
+
+        .other-card h3 {
+            color: #123b2b;
+            font-size: 22px;
+
+            margin-bottom: 12px;
+        }
+
+        .other-card p {
+            color: #666;
+        }
+
+
+        /* FAKTLAR */
+
+        .facts {
+            background: #123b2b;
+            color: white;
+        }
+
+        .facts .title h2 {
+            color: white;
+        }
+
+        .facts .title p {
+            color: #d4ddd8;
+        }
+
+        .fact-grid {
+            max-width: 1100px;
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 20px;
+        }
+
+        .fact {
+            text-align: center;
+
+            background:
+                rgba(255,255,255,.08);
+
+            padding: 30px 15px;
+
+            border-radius: 12px;
+        }
+
+        .fact span {
+            font-size: 40px;
+        }
+
+        .fact h3 {
+            color: #f4c64e;
+            margin: 10px 0;
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            background: #0b291e;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 35px 20px;
+        }
+
+        footer h3 {
+            color: #f4c64e;
+            margin-bottom: 10px;
+        }
+
+
+        /* TELEFON */
+
+        @media(max-width: 800px) {
+
+            nav {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav ul {
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 50px;
+            }
+
+            .hero h2 {
+                font-size: 23px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .other-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .fact-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            section {
+                padding: 70px 5%;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">
+        ANDIJON
+    </div>
+
+    <ul>
+
+        <li>
+            <a href="andjon.html">
+                Bosh sahifa
+            </a>
+        </li>
+
+        <li>
+            <a href="#tarix">
+                Tarix
+            </a>
+        </li>
+
+        <li>
+            <a href="#bobur">
+                Bobur
+            </a>
+        </li>
+
+        <li>
+            <a href="#joylar">
+                Joylar
+            </a>
+        </li>
+
+        <li>
+            <a href="#faktlar">
+                Faktlar
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+
+<!-- HERO -->
+
+<section class="hero" id="bosh">
+
+    <div class="hero-content">
+
+        <h1>ANDIJON</h1>
+
+        <h2>
+            Tarix va madaniyat shahri
+        </h2>
+
+        <p>
+            Qadimiy Farg‘ona vodiysida joylashgan,
+            buyuk ajdodlar merosini o‘zida saqlagan
+            go‘zal shahar.
+        </p>
+
+        <a
+            href="#tarix"
+            class="btn"
+        >
+            Tarixni o‘rganish
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- TARIX -->
+
+<section
+    class="history"
+    id="tarix"
+>
+
+    <div class="title">
+
+        <h2>
+            Andijon tarixi
+        </h2>
+
+        <p>
+            Qadimiy shahar va uning rivojlanish tarixi
+        </p>
+
+    </div>
+
+
+    <div class="history-text">
+
+        <p>
+            <strong>Andijon</strong>
+            O‘zbekistonning Farg‘ona vodiysida
+            joylashgan qadimiy shaharlardan biridir.
+            Shahar qadimdan vodiyning muhim
+            siyosiy, iqtisodiy va madaniy markazlaridan
+            biri bo‘lib kelgan.
+        </p>
+
+        <p>
+            Andijon hududida qadimgi davrlardan boshlab
+            aholi yashab kelgani haqida arxeologik
+            ma’lumotlar mavjud. Shaharning geografik
+            joylashuvi uni savdo yo‘llari uchun qulay
+            hududga aylantirgan.
+        </p>
+
+        <p>
+            O‘rta asrlarda Andijon Farg‘ona vodiysining
+            muhim shaharlaridan biri bo‘lgan. Shahar
+            hunarmandchilik, savdo va dehqonchilik
+            rivojlangan markaz sifatida tanilgan.
+        </p>
+
+        <p>
+            Keyingi asrlarda ham Andijon o‘zining
+            tarixiy va madaniy ahamiyatini saqlab
+            qolgan. Bugungi kunda shaharda ko‘plab
+            tarixiy obidalar va yodgorliklarni ko‘rish
+            mumkin.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- BOBUR -->
+
+<section
+    class="bobur"
+    id="bobur"
+>
+
+    <div class="title">
+
+        <h2>
+            Zahiriddin Muhammad Bobur
+        </h2>
+
+        <p>
+            Andijondan dunyo tarixiga kirib kelgan buyuk shaxs
+        </p>
+
+    </div>
+
+
+    <div class="bobur-box">
+
+        <h3>
+            Bobur va Andijon
+        </h3>
+
+        <p>
+            Zahiriddin Muhammad Bobur
+            1483-yilda Andijonda tug‘ilgan.
+            U shoir, davlat arbobi, tarixchi va
+            sarkarda sifatida tarixda muhim iz
+            qoldirgan.
+        </p>
+
+        <p>
+            Bobur o‘zining mashhur
+            <strong>“Boburnoma”</strong>
+            asarida Movarounnahr, Farg‘ona,
+            Kobul va Hindiston hududlari haqida
+            ko‘plab ma’lumotlar qoldirgan.
+        </p>
+
+        <p>
+            1526-yilda Bobur Hindistonda
+            Boburiylar imperiyasiga asos solgan.
+            Uning avlodlari keyinchalik Hindiston
+            tarixida katta rol o‘ynagan.
+        </p>
+
+        <p>
+            Bugungi Andijonda Bobur xotirasini
+            abadiylashtirishga bag‘ishlangan
+            memorial bog‘ va muzey mavjud.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- TARIXIY JOYLAR -->
+
+<section
+    class="places"
+    id="joylar"
+>
+
+    <div class="title">
+
+        <h2>
+            Tarixiy joylar
+        </h2>
+
+        <p>
+            Andijonning mashhur tarixiy obidalari
+        </p>
+
+    </div>
+
+
+    <div class="cards">
+
+
+        <!-- RASM 1 -->
+
+        <div class="card">
+
+            <img
+                src="https://avatars.mds.yandex.net/i?id=88a3367b77bb5990c34be5653e35704d8b89e032-12714990-images-thumbs&n=13"
+                alt="Andijon tarixiy joyi"
+            >
+
+            <div class="card-content">
+
+                <h3>
+                    Bobur memorial bog‘i
+                </h3>
+
+                <p>
+                    Bobur memorial bog‘i Andijonning
+                    mashhur tarixiy va madaniy
+                    maskanlaridan biridir. Bog‘
+                    Zahiriddin Muhammad Bobur
+                    xotirasiga bag‘ishlangan.
+                </p>
+
+                <p>
+                    Bu maskan tashrif buyuruvchilarga
+                    Boburning hayoti, ijodi va tarixiy
+                    merosi haqida ma’lumot olish
+                    imkonini beradi.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- RASM 2 -->
+
+        <div class="card">
+
+            <img
+                src="https://avatars.mds.yandex.net/i?id=f90f4bf7d4419b7dc151f76644900771b2e4f6b9-10928745-images-thumbs&n=13"
+                alt="Jome me'moriy majmuasi"
+            >
+
+            <div class="card-content">
+
+                <h3>
+                    Jome me’moriy majmuasi
+                </h3>
+
+                <p>
+                    Jome majmuasi Andijonning
+                    tarixiy me’moriy obidalaridan
+                    biridir. Majmua o‘z tarkibida
+                    masjid, minora va madrasa
+                    kabi inshootlarni birlashtiradi.
+                </p>
+
+                <p>
+                    Ushbu majmua Farg‘ona vodiysi
+                    me’morchiligining muhim
+                    namunalaridan biri sifatida
+                    qadrlanadi.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- QO‘SHIMCHA JOYLAR -->
+
+<section class="other">
+
+    <div class="title">
+
+        <h2>
+            Yana tarixiy maskanlar
+        </h2>
+
+        <p>
+            Andijon tarixini yanada chuqurroq
+            o‘rganish uchun
+        </p>
+
+    </div>
+
+
+    <div class="other-grid">
+
+
+        <div class="other-card">
+
+            <h3>
+                🕌 Devonaboy masjidi
+            </h3>
+
+            <p>
+                Devonaboy masjidi Andijonning
+                Eski shahar qismidagi mashhur
+                masjidlardan biridir. U shaharning
+                tarixiy me’moriy qiyofasida
+                muhim o‘rin egallaydi.
+            </p>
+
+        </div>
+
+
+        <div class="other-card">
+
+            <h3>
+                🏛 Qutlug‘xon madrasasi
+            </h3>
+
+            <p>
+                Qutlug‘xon madrasasi Andijonning
+                qadimiy ta’lim va me’morchilik
+                an’analarini aks ettiruvchi
+                tarixiy obidalardan biridir.
+            </p>
+
+        </div>
+
+
+        <div class="other-card">
+
+            <h3>
+                🏺 Eski shahar
+            </h3>
+
+            <p>
+                Andijonning Eski shahar qismi
+                tarixiy muhit va an’anaviy
+                me’morchilik unsurlarini
+                saqlab qolgan hududlardan
+                biridir.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- QIZIQARLI FAKTLAR -->
+
+<section
+    class="facts"
+    id="faktlar"
+>
+
+    <div class="title">
+
+        <h2>
+            Qiziqarli faktlar
+        </h2>
+
+        <p>
+            Andijon haqida bilishingiz kerak bo‘lgan ma’lumotlar
+        </p>
+
+    </div>
+
+
+    <div class="fact-grid">
+
+
+        <div class="fact">
+
+            <span>👑</span>
+
+            <h3>
+                Bobur
+            </h3>
+
+            <p>
+                Buyuk shoir va davlat arbobi
+                Andijonda tug‘ilgan.
+            </p>
+
+        </div>
+
+
+        <div class="fact">
+
+            <span>📖</span>
+
+            <h3>
+                Boburnoma
+            </h3>
+
+            <p>
+                Boburning mashhur tarixiy
+                va adabiy asari.
+            </p>
+
+        </div>
+
+
+        <div class="fact">
+
+            <span>🕌</span>
+
+            <h3>
+                Jome
+            </h3>
+
+            <p>
+                Shaharning muhim tarixiy
+                me’moriy majmualaridan biri.
+            </p>
+
+        </div>
+
+
+        <div class="fact">
+
+            <span>🛤</span>
+
+            <h3>
+                Ipak yo‘li
+            </h3>
+
+            <p>
+                Andijon hududi qadimiy savdo
+                yo‘llari bilan bog‘liq bo‘lgan.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>
+        ANDIJON TARIXI
+    </h3>
+
+    <p>
+        Qadimiy shahar — buyuk tarix — bebaho meros
+    </p>
+
+    <br>
+
+    <p>
+        © 2026 Andijon tarixiy joylari
+    </p>
+
+</footer>
+
+
+</body>
+</html>

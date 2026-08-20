@@ -1,0 +1,1444 @@
+
+
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sirdaryo viloyati</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f7f4;
+            color: #222;
+            line-height: 1.7;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+
+            background: rgba(7, 54, 70, 0.96);
+
+            padding: 16px 8%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            color: #ffd166;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffd166;
+        }
+
+
+        /* HERO */
+
+        .hero {
+            height: 100vh;
+            min-height: 650px;
+
+            background:
+                linear-gradient(
+                    rgba(0, 45, 65, 0.50),
+                    rgba(0, 30, 45, 0.70)
+                ),
+
+                url("https://avatars.mds.yandex.net/i?id=58c7c67979ec806b961323a1f284e9ad80ed03ee-7546005-images-thumbs&n=13");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            padding: 30px;
+        }
+
+        .hero h1 {
+            font-size: 75px;
+            color: #ffd166;
+            text-shadow: 3px 3px 10px #000;
+            margin-bottom: 15px;
+        }
+
+        .hero h2 {
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 19px;
+            line-height: 1.9;
+        }
+
+        .button {
+            display: inline-block;
+
+            margin-top: 25px;
+
+            padding: 14px 32px;
+
+            background: #ffd166;
+            color: #073646;
+
+            border-radius: 30px;
+
+            text-decoration: none;
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            transform: scale(1.08);
+            background: white;
+        }
+
+
+        /* SECTION */
+
+        section {
+            padding: 90px 8%;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .title h2 {
+            font-size: 40px;
+            color: #073646;
+        }
+
+        .line {
+            width: 75px;
+            height: 4px;
+            background: #ffd166;
+            margin: 15px auto;
+        }
+
+
+        /* HAQIDA */
+
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .about-content p {
+            color: #555;
+            font-size: 18px;
+            margin-bottom: 18px;
+        }
+
+        .about-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 35px;
+        }
+
+        .about-card {
+            padding: 25px;
+
+            background: #f3f7f4;
+
+            border-radius: 15px;
+
+            text-align: center;
+
+            border-bottom: 4px solid #ffd166;
+
+            transition: 0.3s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .about-card .icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .about-card h3 {
+            color: #073646;
+            margin-bottom: 8px;
+        }
+
+
+        /* STATISTIKA */
+
+        .stats {
+            background: #073646;
+
+            color: white;
+
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+
+            text-align: center;
+
+            padding: 55px 8%;
+        }
+
+        .stat h3 {
+            color: #ffd166;
+            font-size: 36px;
+        }
+
+        .stat p {
+            color: #ddd;
+        }
+
+
+        /* GEOGRAFIYA */
+
+        .geography {
+            background: #f3f7f4;
+        }
+
+        .geo-box {
+            max-width: 1000px;
+            margin: auto;
+
+            background: white;
+
+            padding: 35px;
+
+            border-radius: 18px;
+
+            box-shadow: 0 7px 20px rgba(0,0,0,0.08);
+        }
+
+        .geo-box p {
+            color: #555;
+            margin-bottom: 18px;
+        }
+
+        .geo-list {
+            padding-left: 25px;
+        }
+
+        .geo-list li {
+            margin-bottom: 10px;
+        }
+
+
+        /* TARIX */
+
+        .history {
+            background: white;
+        }
+
+        .timeline {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .history-card {
+            background: #f3f7f4;
+
+            padding: 28px;
+
+            margin-bottom: 22px;
+
+            border-left: 5px solid #ffd166;
+
+            border-radius: 10px;
+
+            transition: 0.3s;
+        }
+
+        .history-card:hover {
+            transform: translateX(8px);
+        }
+
+        .history-card h3 {
+            color: #073646;
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .history-card p {
+            color: #555;
+        }
+
+
+        /* RASMLI JOYLAR */
+
+        .places {
+            background: #f3f7f4;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .card {
+            background: white;
+
+            border-radius: 18px;
+
+            overflow: hidden;
+
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-content h3 {
+            color: #0b7285;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .card-content p {
+            color: #555;
+        }
+
+
+        /* GULISTON */
+
+        .guliston {
+            background: white;
+        }
+
+        .guliston-box {
+            max-width: 1000px;
+            margin: auto;
+
+            background: #f3f7f4;
+
+            padding: 35px;
+
+            border-radius: 18px;
+
+            border-top: 5px solid #ffd166;
+        }
+
+        .guliston-box h3 {
+            color: #073646;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .guliston-box p {
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+
+        /* IQTISODIYOT */
+
+        .economy {
+            background: #073646;
+            color: white;
+        }
+
+        .economy .title h2 {
+            color: white;
+        }
+
+        .economy-grid {
+            max-width: 1000px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 25px;
+        }
+
+        .economy-card {
+            background: rgba(255,255,255,0.08);
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .economy-card h3 {
+            color: #ffd166;
+            margin-bottom: 10px;
+        }
+
+        .economy-card p {
+            color: #ddd;
+        }
+
+
+        /* TURIZM */
+
+        .tourism {
+            background: #f3f7f4;
+        }
+
+        .tourism-grid {
+            max-width: 1000px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+        .tourism-card {
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            text-align: center;
+
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+
+            transition: 0.3s;
+        }
+
+        .tourism-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .tourism-card .icon {
+            font-size: 45px;
+            margin-bottom: 12px;
+        }
+
+        .tourism-card h3 {
+            color: #073646;
+            margin-bottom: 10px;
+        }
+
+        .tourism-card p {
+            color: #555;
+        }
+
+
+        /* QISHLOQ XO'JALIGI */
+
+        .agriculture {
+            background: white;
+        }
+
+        .agri-content {
+            max-width: 950px;
+            margin: auto;
+
+            text-align: center;
+        }
+
+        .agri-content p {
+            color: #555;
+            font-size: 18px;
+            margin-bottom: 18px;
+        }
+
+
+        /* QIZIQARLI FAKTLAR */
+
+        .facts {
+            background: #f3f7f4;
+        }
+
+        .facts-grid {
+            max-width: 1000px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 20px;
+        }
+
+        .fact {
+            padding: 25px;
+
+            background: white;
+
+            border-radius: 15px;
+
+            border-left: 4px solid #ffd166;
+        }
+
+        .fact h3 {
+            color: #073646;
+            margin-bottom: 8px;
+        }
+
+        .fact p {
+            color: #555;
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            background: #052630;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 45px 20px;
+        }
+
+        footer h2 {
+            color: #ffd166;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: #bbb;
+        }
+
+
+        /* RESPONSIVE */
+
+        @media(max-width: 850px) {
+
+            nav ul {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .hero h2 {
+                font-size: 22px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .about-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .economy-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tourism-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .facts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        @media(max-width: 500px) {
+
+            section {
+                padding: 60px 5%;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .title h2 {
+                font-size: 30px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">
+        SIRDARYO
+    </div>
+
+    <ul>
+
+        <li>
+            <a href="ozbekiston.html">Bosh Sahifa</a>
+        </li>
+
+
+        <li>
+            <a href="#about">Haqida</a>
+        </li>
+
+        <li>
+            <a href="#geography">Geografiya</a>
+        </li>
+
+        <li>
+            <a href="#history">Tarix</a>
+        </li>
+
+        <li>
+            <a href="#places">Joylar</a>
+        </li>
+
+        <li>
+            <a href="#economy">Iqtisodiyot</a>
+        </li>
+
+        <li>
+            <a href="#facts">Faktlar</a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<!-- HERO -->
+
+<header class="hero">
+
+    <div class="hero-content">
+
+        <h1>SIRDARYO</h1>
+
+        <h2>Mirzacho‘l bag‘ridagi go‘zal voha</h2>
+
+        <p>
+            Sirdaryo viloyati O‘zbekistonning markaziy qismida,
+            Sirdaryo daryosining chap tomonida joylashgan.
+            Viloyat o‘zining sug‘orma dehqonchiligi,
+            Mirzacho‘l hududi, zamonaviy shaharlari va
+            daryo bo‘yidagi tabiati bilan ajralib turadi.
+        </p>
+
+        <a href="#about" class="button">
+            Batafsil ma'lumot ↓
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- HAQIDA -->
+
+<section id="about" class="about">
+
+    <div class="title">
+
+        <h2>Sirdaryo haqida</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+
+    <div class="about-content">
+
+        <p>
+            Sirdaryo viloyati O‘zbekistonning markaziy qismida,
+            Mirzacho‘l hududida, Sirdaryo daryosining chap
+            tomonida joylashgan.
+        </p>
+
+        <p>
+            Viloyatning ma'muriy markazi — Guliston shahri.
+            Guliston bugungi kunda viloyatning siyosiy,
+            iqtisodiy va madaniy markazi hisoblanadi.
+        </p>
+
+        <p>
+            Sirdaryo hududi qadimdan daryolar va soylar bo‘yidagi
+            aholi punktlari bilan bog‘liq bo‘lgan. Rasmiy turizm
+            manbalarida hudud tarixi 3 ming yildan ortiq davrga
+            borib taqalishi qayd etiladi.
+        </p>
+
+        <p>
+            Viloyatda paxtachilik, pillachilik, polizchilik,
+            chorvachilik va boshqa qishloq xo‘jaligi yo‘nalishlari
+            muhim o‘rin tutadi.
+        </p>
+
+    </div>
+
+
+    <div class="about-cards">
+
+        <div class="about-card">
+
+            <div class="icon">🌊</div>
+
+            <h3>Sirdaryo daryosi</h3>
+
+            <p>
+                Markaziy Osiyoning muhim daryolaridan biri.
+            </p>
+
+        </div>
+
+
+        <div class="about-card">
+
+            <div class="icon">🌾</div>
+
+            <h3>Mirzacho‘l</h3>
+
+            <p>
+                Sug‘oriladigan qishloq xo‘jaligi hududi.
+            </p>
+
+        </div>
+
+
+        <div class="about-card">
+
+            <div class="icon">🏙️</div>
+
+            <h3>Guliston</h3>
+
+            <p>
+                Viloyatning ma'muriy markazi.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STATISTIKA -->
+
+<section class="stats">
+
+    <div class="stat">
+
+        <h3>1963</h3>
+
+        <p>
+            Viloyatning tashkil topgan yili
+        </p>
+
+    </div>
+
+
+    <div class="stat">
+
+        <h3>4276,2</h3>
+
+        <p>
+            km² maydon
+        </p>
+
+    </div>
+
+
+    <div class="stat">
+
+        <h3>Guliston</h3>
+
+        <p>
+            Ma'muriy markaz
+        </p>
+
+    </div>
+
+
+    <div class="stat">
+
+        <h3>3 000+</h3>
+
+        <p>
+            yillik tarix
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- GEOGRAFIYA -->
+
+<section id="geography" class="geography">
+
+    <div class="title">
+
+        <h2>Geografik joylashuvi</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+
+    <div class="geo-box">
+
+        <p>
+            Sirdaryo viloyati O‘zbekistonning markaziy qismida
+            joylashgan bo‘lib, hududning katta qismi Mirzacho‘l
+            tekisligiga to‘g‘ri keladi.
+        </p>
+
+        <p>
+            Viloyatning tabiiy hayotida Sirdaryo daryosi muhim
+            ahamiyatga ega. Daryo suv resurslari qishloq xo‘jaligi
+            va boshqa xo‘jalik tarmoqlari uchun katta ahamiyat kasb etadi.
+        </p>
+
+        <ul class="geo-list">
+
+            <li>
+                Hududning asosiy qismi — Mirzacho‘l
+            </li>
+
+            <li>
+                Sirdaryo daryosi viloyatning muhim tabiiy boyligi
+            </li>
+
+            <li>
+                Iqlimi keskin kontinental
+            </li>
+
+            <li>
+                Yoz fasli issiq va quruq
+            </li>
+
+            <li>
+                Sug‘orish kanallari qishloq xo‘jaligida katta rol o‘ynaydi
+            </li>
+
+        </ul>
+
+    </div>
+
+</section>
+
+
+<!-- TARIX -->
+
+<section id="history" class="history">
+
+    <div class="title">
+
+        <h2>Sirdaryo tarixi</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+
+    <div class="timeline">
+
+
+        <div class="history-card">
+
+            <h3>🏺 Qadimgi davr</h3>
+
+            <p>
+                Sirdaryo hududida daryo va soylar bo‘yida qadimiy
+                aholi punktlari shakllangan. Hudud Markaziy Osiyodagi
+                qadimgi madaniy jarayonlarning bir qismi bo‘lgan.
+            </p>
+
+        </div>
+
+
+        <div class="history-card">
+
+            <h3>🐫 Savdo yo‘llari</h3>
+
+            <p>
+                Sirdaryo vodiysi Markaziy Osiyodagi turli hududlar
+                o‘rtasidagi aloqalarda muhim tabiiy yo‘nalishlardan
+                biri bo‘lib xizmat qilgan.
+            </p>
+
+        </div>
+
+
+        <div class="history-card">
+
+            <h3>🚂 XIX asr oxiri</h3>
+
+            <p>
+                XIX asr oxirida Mirzacho‘l hududini o‘zlashtirish,
+                sug‘orish kanallari qurilishi va temir yo‘lning
+                kelishi hudud rivojiga katta ta'sir ko‘rsatdi.
+            </p>
+
+        </div>
+
+
+        <div class="history-card">
+
+            <h3>🌾 Mirzacho‘lni o‘zlashtirish</h3>
+
+            <p>
+                Sug‘orish tizimlarining rivojlanishi natijasida
+                cho‘l hududlarining katta qismi qishloq xo‘jaligi
+                uchun foydalanila boshlandi.
+            </p>
+
+        </div>
+
+
+        <div class="history-card">
+
+            <h3>🏙️ Zamonaviy Sirdaryo</h3>
+
+            <p>
+                Bugungi kunda Sirdaryo viloyati qishloq xo‘jaligi,
+                energetika, sanoat va agroturizm yo‘nalishlarida
+                rivojlanib borayotgan hududlardan biridir.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- RASMLI JOYLAR -->
+
+<section id="places" class="places">
+
+    <div class="title">
+
+        <h2>Sirdaryoning mashhur joylari</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+
+    <div class="cards">
+
+
+        <!-- GULISTON -->
+
+        <div class="card">
+
+            <img
+                src="https://avatars.mds.yandex.net/i?id=ec6ba18b5ba24bb8c7e73c14d60826e6188fc07f-4079679-images-thumbs&n=13"
+                alt="Guliston shahri">
+
+            <div class="card-content">
+
+                <h3>Guliston</h3>
+
+                <p>
+                    Guliston — Sirdaryo viloyatining ma'muriy markazi.
+                    Shahar XIX asr oxirida Mirzacho‘lni o‘zlashtirish
+                    jarayonlari bilan shakllangan. 1961-yilda shahar
+                    maqomini olgan.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- SIRDARYO -->
+
+        <div class="card">
+
+            <img
+                src="https://avatars.mds.yandex.net/i?id=496f1c62b71dca5170b5428e78fd90e062661ce3-9858868-images-thumbs&n=13"
+                alt="Daryo tabiati">
+
+            <div class="card-content">
+
+                <h3>Sirdaryo daryosi</h3>
+
+                <p>
+                    Sirdaryo Markaziy Osiyoning eng muhim daryolaridan
+                    biri. Viloyatning tabiiy va xo‘jalik hayotida
+                    daryoning ahamiyati juda katta.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- MIRZACHO'L -->
+
+        <div class="card">
+
+            <img
+                src="https://avatars.mds.yandex.net/i?id=ca59e76dfc2dcc9e24db599bce68f9a5ba7f3828-9237877-images-thumbs&n=13"
+                alt="Mirzacho‘l tabiati">
+
+            <div class="card-content">
+
+                <h3>Mirzacho‘l</h3>
+
+                <p>
+                    Mirzacho‘l Sirdaryo hududining katta qismini
+                    egallagan tekislik bo‘lib, sug‘orish tizimlari
+                    rivojlangach yirik qishloq xo‘jaligi hududiga
+                    aylangan.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- GULISTON -->
+
+<section class="guliston">
+
+    <div class="title">
+
+        <h2>Guliston shahri</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+
+    <div class="guliston-box">
+
+        <h3>🌷 “Gullar o‘lkasi”</h3>
+
+        <p>
+            Guliston Sirdaryo viloyatining ma'muriy markazi.
+            Rasmiy manbalarda shahar nomi “gullar o‘lkasi”
+            ma'nosini anglatishi qayd etiladi.
+        </p>
+
+        <p>
+            Shahar XIX asr oxirida Achchiquduq qishlog‘i o‘rnida
+            sug‘orish kanali va temir yo‘l qurilishi bilan
+            rivojlana boshlagan. Dastlab hudud Mirzacho‘l nomi
+            bilan atalgan.
+        </p>
+
+        <p>
+            Bugungi Gulistonda Markaziy maydon, madaniyat va
+            istirohat bog‘i, o‘lkashunoslik muzeyi, drama teatri
+            va boshqa zamonaviy maskanlar mavjud.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- IQTISODIYOT -->
+
+<section id="economy" class="economy">
+
+    <div class="title">
+
+        <h2>Iqtisodiyoti</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+
+    <div class="economy-grid">
+
+
+        <div class="economy-card">
+
+            <h3>🌾 Qishloq xo‘jaligi</h3>
+
+            <p>
+                Sirdaryo viloyatida paxtachilik, g‘allachilik,
+                polizchilik va chorvachilik muhim yo‘nalishlardan
+                hisoblanadi.
+            </p>
+
+        </div>
+
+
+        <div class="economy-card">
+
+            <h3>🍈 Polizchilik</h3>
+
+            <p>
+                Mirzacho‘l qovuni o‘zining xushbo‘y hidi va
+                shirin ta'mi bilan mashhur. Poliz mahsulotlari
+                hudud iqtisodiyotida muhim o‘rin egallaydi.
+            </p>
+
+        </div>
+
+
+        <div class="economy-card">
+
+            <h3>⚡ Energetika</h3>
+
+            <p>
+                Sirdaryo hududida yirik elektr energetikasi
+                obyektlari faoliyat yuritadi. Sirdaryo GRES
+                va Farhod GES viloyat energetika tizimining
+                muhim obyektlaridir.
+            </p>
+
+        </div>
+
+
+        <div class="economy-card">
+
+            <h3>🏭 Sanoat</h3>
+
+            <p>
+                Viloyatda oziq-ovqat, qurilish materiallari,
+                to‘qimachilik va boshqa sanoat yo‘nalishlari
+                rivojlanmoqda.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- QISHLOQ XO'JALIGI -->
+
+<section class="agriculture">
+
+    <div class="title">
+
+        <h2>Qishloq xo‘jaligi</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+
+    <div class="agri-content">
+
+        <p>
+            Mirzacho‘l hududining o‘zlashtirilishi Sirdaryo
+            viloyatining iqtisodiy tarixida katta ahamiyatga ega.
+            Sug‘orish kanallari yordamida ilgari cho‘l bo‘lgan
+            hududlarning katta qismi dehqonchilikka jalb qilingan.
+        </p>
+
+        <p>
+            Bugungi kunda paxta, g‘alla, poliz ekinlari va
+            chorvachilik mahsulotlari viloyat qishloq xo‘jaligining
+            muhim qismini tashkil etadi.
+        </p>
+
+        <p>
+            Agroturizm ham rivojlanib bormoqda. Sayyohlar
+            bog‘lar, uzumzorlar va polizlarda hosil yetishtirish
+            jarayonlari bilan tanishishlari mumkin.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- TURIZM -->
+
+<section class="tourism">
+
+    <div class="title">
+
+        <h2>Turizm</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+
+    <div class="tourism-grid">
+
+
+        <div class="tourism-card">
+
+            <div class="icon">🎣</div>
+
+            <h3>Baliq ovi</h3>
+
+            <p>
+                Sirdaryo daryosida baliq ovlash turizmning
+                qiziqarli yo‘nalishlaridan biri hisoblanadi.
+            </p>
+
+        </div>
+
+
+        <div class="tourism-card">
+
+            <div class="icon">🌱</div>
+
+            <h3>Agroturizm</h3>
+
+            <p>
+                Bog‘lar, uzumzorlar va polizlarda qishloq
+                xo‘jaligi bilan tanishish imkoniyati mavjud.
+            </p>
+
+        </div>
+
+
+        <div class="tourism-card">
+
+            <div class="icon">🌊</div>
+
+            <h3>Ekoturizm</h3>
+
+            <p>
+                Daryo bo‘yi tabiati va Mirzacho‘l landshaftlari
+                ekologik sayohatlar uchun qiziqarli.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- QIZIQARLI FAKTLAR -->
+
+<section id="facts" class="facts">
+
+    <div class="title">
+
+        <h2>Qiziqarli ma'lumotlar</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+
+    <div class="facts-grid">
+
+
+        <div class="fact">
+
+            <h3>🌊 Sirdaryo</h3>
+
+            <p>
+                Viloyat o‘z nomini Markaziy Osiyoning muhim
+                daryolaridan biri bo‘lgan Sirdaryo nomidan olgan.
+            </p>
+
+        </div>
+
+
+        <div class="fact">
+
+            <h3>🍈 Mirzacho‘l qovuni</h3>
+
+            <p>
+                Mirzacho‘l qovuni shirinligi va xushbo‘y hidi
+                bilan mashhur.
+            </p>
+
+        </div>
+
+
+        <div class="fact">
+
+            <h3>🌾 “Oq oltin”</h3>
+
+            <p>
+                Paxtachilik Mirzacho‘l hududini o‘zlashtirish
+                tarixida katta ahamiyatga ega bo‘lgan.
+            </p>
+
+        </div>
+
+
+        <div class="fact">
+
+            <h3>🚂 Temir yo‘l</h3>
+
+            <p>
+                XIX asr oxirida temir yo‘lning kelishi hududning
+                rivojlanishiga katta turtki bergan.
+            </p>
+
+        </div>
+
+
+        <div class="fact">
+
+            <h3>🏙️ Yangiyer</h3>
+
+            <p>
+                Yangiyer shahri 1957-yilda Mirzacho‘l yerlarini
+                o‘zlashtirish dasturi doirasida barpo etilgan.
+            </p>
+
+        </div>
+
+
+        <div class="fact">
+
+            <h3>🌿 Agroturizm</h3>
+
+            <p>
+                Sirdaryo viloyatida agroturizm, baliq ovlash
+                va ekoturizm uchun katta imkoniyatlar mavjud.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- XULOSA -->
+
+<section class="about">
+
+    <div class="title">
+
+        <h2>Xulosa</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+
+    <div class="about-content">
+
+        <p>
+            Sirdaryo — O‘zbekistonning tabiati, qishloq xo‘jaligi
+            va zamonaviy taraqqiyoti birlashgan hududlaridan biridir.
+        </p>
+
+        <p>
+            Sirdaryo daryosi, Mirzacho‘l, Guliston shahri,
+            sug‘orish kanallari, qishloq xo‘jaligi va energetika
+            viloyat hayotining muhim qismini tashkil etadi.
+        </p>
+
+        <p>
+            Tarixiy jihatdan esa hudud qadimiy aholi punktlari,
+            savdo yo‘llari va Mirzacho‘lni o‘zlashtirish jarayonlari
+            bilan bog‘liq boy tarixga ega.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>SIRDARYO</h2>
+
+    <p>
+        Sirdaryo • Mirzacho‘l • Guliston • Tabiat • Tarix
+    </p>
+
+    <br>
+
+    <p>
+        © 2026 Sirdaryo haqida
+    </p>
+
+</footer>
+
+
+</body>
+</html>

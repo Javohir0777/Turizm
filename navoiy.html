@@ -1,0 +1,767 @@
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Navoiy Viloyati</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f5f7fa;
+            color: #222;
+        }
+
+        /* ===== NAVBAR ===== */
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 18px 7%;
+
+            background: rgba(8, 27, 42, 0.92);
+            backdrop-filter: blur(10px);
+
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #00d4ff;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #00d4ff;
+        }
+
+
+        /* ===== HERO ===== */
+
+        .hero {
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            color: white;
+
+            padding: 100px 20px;
+
+            background:
+                linear-gradient(
+                    rgba(3, 24, 38, 0.72),
+                    rgba(0, 92, 122, 0.72)
+                ),
+                url("https://avatars.mds.yandex.net/i?id=fc38f59c319684ea594a0cc5fc6eae42c9bf63d9-12475132-images-thumbs&n=13");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            animation: appear 1.2s ease;
+        }
+
+        .hero h1 {
+            font-size: 70px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 0 5px 20px rgba(0,0,0,0.4);
+        }
+
+        .hero h1 span {
+            color: #00d4ff;
+        }
+
+        .hero p {
+            font-size: 22px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+            color: #eafcff;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+
+            background: #00bde8;
+            color: white;
+
+            border-radius: 30px;
+            text-decoration: none;
+
+            font-weight: bold;
+            transition: 0.3s;
+
+            box-shadow: 0 8px 25px rgba(0,189,232,0.35);
+        }
+
+        .btn:hover {
+            background: #008fb1;
+            transform: translateY(-4px);
+        }
+
+
+        /* ===== UMUMIY ===== */
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        section {
+            padding: 90px 0;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .title h2 {
+            font-size: 38px;
+            color: #082b3a;
+            margin-bottom: 12px;
+        }
+
+        .title p {
+            color: #777;
+            font-size: 17px;
+        }
+
+        .line {
+            width: 70px;
+            height: 4px;
+            background: #00bde8;
+            margin: 15px auto;
+            border-radius: 10px;
+        }
+
+
+        /* ===== HAQIDA ===== */
+
+        .about-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+        }
+
+        .about-text h3 {
+            color: #008caf;
+            font-size: 27px;
+            margin-bottom: 18px;
+        }
+
+        .about-text p {
+            font-size: 17px;
+            line-height: 1.9;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.18);
+        }
+
+
+        /* ===== STATISTIKA ===== */
+
+        .stats {
+            background: #082b3a;
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 35px 20px;
+
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+
+            border-radius: 18px;
+
+            transition: 0.3s;
+        }
+
+        .stat:hover {
+            transform: translateY(-8px);
+            background: rgba(0,189,232,0.12);
+        }
+
+        .stat .number {
+            font-size: 42px;
+            font-weight: 800;
+            color: #00d4ff;
+            margin-bottom: 10px;
+        }
+
+        .stat h3 {
+            font-size: 19px;
+        }
+
+
+        /* ===== RASMLAR ===== */
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .gallery-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            height: 350px;
+
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.6s;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.12);
+        }
+
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+
+            padding: 25px;
+
+            color: white;
+
+            background: linear-gradient(
+                transparent,
+                rgba(0,0,0,0.85)
+            );
+        }
+
+        .overlay h3 {
+            font-size: 23px;
+        }
+
+
+        /* ===== TARIX ===== */
+
+        .history {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+
+            box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+        }
+
+        .history p {
+            font-size: 18px;
+            line-height: 1.9;
+            color: #555;
+            margin-bottom: 18px;
+        }
+
+
+        /* ===== FOOTER ===== */
+
+        footer {
+            background: #061e2b;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        footer h2 {
+            color: #00d4ff;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: #aaa;
+        }
+
+
+        /* ===== ANIMATSIYA ===== */
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        /* ===== TELEFON ===== */
+
+        @media (max-width: 850px) {
+
+            nav {
+                padding: 15px 5%;
+            }
+
+            nav ul {
+                gap: 12px;
+            }
+
+            nav ul li a {
+                font-size: 13px;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            .about-box {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid,
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image img {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            nav {
+                position: relative;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                min-height: 90vh;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .title h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">
+            NAVOI<span>.</span>
+        </div>
+
+        <ul>
+            <li><a href="ozbekiston.html">Bosh sahifa</a></li>
+            <li><a href="#haqida">Haqida</a></li>
+            <li><a href="#rasmlar">Rasmlar</a></li>
+            <li><a href="#tarix">Tarix</a></li>
+            <li><a href="#aloqa">Aloqa</a></li>
+        </ul>
+
+    </nav>
+
+
+    <!-- HERO -->
+
+    <header class="hero" id="bosh">
+
+        <div class="hero-content">
+
+            <h1>
+                Navoiy <span>Viloyati</span>
+            </h1>
+
+            <p>
+                O'zbekistonning markaziy qismida joylashgan,
+                tabiiy boyliklari va go'zal maskanlari bilan
+                mashhur hudud.
+            </p>
+
+            <a href="#haqida" class="btn">
+                Batafsil ma'lumot
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- HAQIDA -->
+
+    <section id="haqida">
+
+        <div class="container">
+
+            <div class="title">
+
+                <h2>Navoiy haqida</h2>
+
+                <div class="line"></div>
+
+                <p>
+                    Navoiy viloyatining tarixi va buguni
+                </p>
+
+            </div>
+
+
+            <div class="about-box">
+
+                <div class="about-text">
+
+                    <h3>Navoiy viloyati</h3>
+
+                    <p>
+                        Navoiy viloyati O'zbekiston Respublikasining
+                        markaziy qismida joylashgan.
+                    </p>
+
+                    <p>
+                        Viloyat 1982-yilda tashkil etilgan.
+                        Ma'muriy markazi — Navoiy shahri.
+                    </p>
+
+                    <p>
+                        Hudud Qizilqum cho'li, foydali qazilmalari,
+                        zamonaviy sanoati va tarixiy obidalari bilan
+                        mashhur.
+                    </p>
+
+                </div>
+
+
+                <div class="about-image">
+
+                    <img
+                    src="https://avatars.mds.yandex.net/i?id=4827d5f2622d909118c3cf4e2f52e32ee579c936-10637677-images-thumbs&n=13"
+                    alt="Navoiy manzarasi">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- STATISTIKA -->
+
+    <section class="stats">
+
+        <div class="container">
+
+            <div class="title">
+
+                <h2 style="color:white;">
+                    Qiziqarli ma'lumotlar
+                </h2>
+
+                <div class="line"></div>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat">
+
+                    <div class="number">
+                        1982
+                    </div>
+
+                    <h3>
+                        Tashkil topgan yil
+                    </h3>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <div class="number">
+                        Navoiy
+                    </div>
+
+                    <h3>
+                        Viloyat markazi
+                    </h3>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <div class="number">
+                        Qizilqum
+                    </div>
+
+                    <h3>
+                        Asosiy tabiiy hudud
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RASMLAR -->
+
+    <section id="rasmlar">
+
+        <div class="container">
+
+            <div class="title">
+
+                <h2>Go'zal maskanlar</h2>
+
+                <div class="line"></div>
+
+                <p>
+                    Navoiy viloyatining diqqatga sazovor joylari
+                </p>
+
+            </div>
+
+
+            <div class="gallery">
+
+
+                <div class="gallery-card">
+
+                    <img
+                    src="https://avatars.mds.yandex.net/i?id=7734c62f5a4c9c0314cb4c98ac2e3784a9d61634-5486654-images-thumbs&n=13"
+                    alt="Navoiy">
+
+                    <div class="overlay">
+                        <h3>Navoiy shahri</h3>
+                    </div>
+
+                </div>
+
+
+                <div class="gallery-card">
+
+                    <img
+                    src="https://avatars.mds.yandex.net/i?id=6bf38a3ba9c5d15f284f5c1633e128650e26c88f-10331033-images-thumbs&n=13"
+                    alt="Tabiat">
+
+                    <div class="overlay">
+                        <h3>Tabiat manzaralari</h3>
+                    </div>
+
+                </div>
+
+
+                <div class="gallery-card">
+
+                    <img
+                    src="https://avatars.mds.yandex.net/i?id=f773482cabe0140749b4d05a574303c7b70074f7-4078569-images-thumbs&n=13"
+                    alt="Cho'l">
+
+                    <div class="overlay">
+                        <h3>Qizilqum</h3>
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TARIX -->
+
+    <section id="tarix">
+
+        <div class="container">
+
+            <div class="title">
+
+                <h2>Tarixi</h2>
+
+                <div class="line"></div>
+
+            </div>
+
+
+            <div class="history">
+
+                <p>
+                    Navoiy viloyati hududi qadimdan Markaziy Osiyoning
+                    muhim hududlaridan biri bo'lib kelgan. Bu yerda
+                    qadimiy aholi manzilgohlari va arxeologik
+                    yodgorliklar mavjud.
+                </p>
+
+                <p>
+                    Sarmishsoy darasi o'zining qadimiy qoyatosh
+                    suratlari bilan mashhur. Ushbu suratlar hududda
+                    qadimdan insonlar yashaganini ko'rsatadi.
+                </p>
+
+                <p>
+                    Hozirgi kunda Navoiy viloyati O'zbekistonning
+                    yirik sanoat hududlaridan biri hisoblanadi.
+                    Konchilik, metallurgiya va boshqa sanoat
+                    tarmoqlari viloyat iqtisodiyotida muhim o'rin tutadi.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer id="aloqa">
+
+        <h2>NAVOIY</h2>
+
+        <p>
+            Navoiy viloyati haqida web-sayt
+        </p>
+
+        <br>
+
+        <p>
+            © 2026 Barcha huquqlar himoyalangan
+        </p>
+
+    </footer>
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+

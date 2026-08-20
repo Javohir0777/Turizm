@@ -1,0 +1,360 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Toshkent haqida</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#eef6f8;
+    color:#222;
+}
+
+/* NAVBAR */
+nav{
+    position:sticky;
+    top:0;
+    z-index:10;
+    background:#063b52;
+    padding:18px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 3px 15px #0004;
+}
+
+.logo{
+    color:#ffd43b;
+    font-size:22px;
+    font-weight:bold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#ffd43b;
+}
+
+/* HERO */
+.hero{
+    max-width:1100px;
+    margin:30px auto;
+    padding:0 20px;
+}
+
+.hero img{
+    width:100%;
+    height:350px;
+    object-fit:cover;
+    border-radius:22px;
+}
+
+.hero h1{
+    font-size:42px;
+    color:#064b68;
+    margin-bottom:5px;
+}
+
+.hero p{
+    font-size:18px;
+}
+
+/* CONTENT */
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:20px;
+}
+
+.title{
+    color:#07516b;
+    margin-top:35px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.card{
+    background:white;
+    padding:22px;
+    border-radius:18px;
+    box-shadow:0 5px 20px #0002;
+}
+
+.card h2{
+    color:#07516b;
+    margin-top:0;
+}
+
+/* RASMLAR */
+.images{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-top:20px;
+}
+
+.images img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+    border-radius:15px;
+    transition:.3s;
+}
+
+.images img:hover{
+    transform:scale(1.03);
+}
+
+/* FOOTER */
+footer{
+    margin-top:40px;
+    background:#063b52;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+/* MOBILE */
+@media(max-width:700px){
+
+    nav{
+        flex-direction:column;
+        gap:10px;
+    }
+
+    nav a{
+        margin:5px;
+    }
+
+    .hero img{
+        height:230px;
+    }
+
+    .hero h1{
+        font-size:30px;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .images{
+        grid-template-columns:1fr;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+
+    <div class="logo">
+        🇺🇿 TOSHKENT
+    </div>
+
+    <div>
+        <a href="ozbekiston.html">Bosh sahifa</a>
+        <a href="#malumot">Ma'lumot</a>
+        <a href="#joylar">Joylar</a>
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+<section class="hero" id="bosh">
+
+    <img
+    src="https://avatars.mds.yandex.net/i?id=5419ff5a4a279945ca50f8a9fd3600f4b409894b-6500121-images-thumbs&n=13"
+    alt="Toshkent">
+
+    <h1>🇺🇿 Toshkent shahri</h1>
+
+    <p>
+        Toshkent — O‘zbekiston Respublikasining poytaxti
+        va Markaziy Osiyoning eng yirik shaharlaridan biridir.
+    </p>
+
+</section>
+
+
+<div class="container">
+
+<!-- MA'LUMOT -->
+<section id="malumot">
+
+    <h1 class="title">📚 Toshkent haqida</h1>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h2>📜 Tarixi</h2>
+
+            <p>
+                Toshkent juda qadimiy shaharlardan biri.
+                Arxeologik tadqiqotlarga ko‘ra, shaharning
+                tarixi 2000 yildan ortiq davrni qamrab oladi.
+            </p>
+
+            <p>
+                Qadimda Toshkent Choch va Shosh kabi
+                nomlar bilan ham atalgan. Shahar Buyuk
+                Ipak yo‘li yo‘nalishlarida muhim markaz
+                bo‘lgan.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>🏙️ Poytaxt</h2>
+
+            <p>
+                Toshkent O‘zbekistonning siyosiy,
+                iqtisodiy, ilmiy va madaniy markazidir.
+            </p>
+
+            <p>
+                Shaharda ko‘plab muzeylar, teatrlar,
+                bog‘lar, universitetlar va zamonaviy
+                binolar mavjud.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>🌳 Tabiati</h2>
+
+            <p>
+                Toshkent yashil xiyobonlari, bog‘lari,
+                favvoralari va zamonaviy ekologik
+                hududlari bilan mashhur.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>🍚 Milliy taomlari</h2>
+
+            <p>
+                Toshkentda palov, somsa, manti,
+                lag‘mon, norin va kabob kabi
+                o‘zbek milliy taomlarini tatib
+                ko‘rish mumkin.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- JOYLAR -->
+<section id="joylar">
+
+    <h1 class="title">📍 Mashhur joylar</h1>
+
+    <div class="images">
+
+        <img
+        src="https://avatars.mds.yandex.net/i?id=9f0b6b173e8527ed243e55e32784e421ea8c4fc3-5242614-images-thumbs&n=13"
+        alt="Toshkent">
+
+        <img
+        src="https://avatars.mds.yandex.net/i?id=9b1153b778516569c751785eccb30d0326c3094a-4614376-images-thumbs&n=13"
+        alt="Toshkent shahri">
+
+        <img
+        src="https://avatars.mds.yandex.net/i?id=1238ea22ca9619260d44d3746ed46c1bf99c69d8-7462545-images-thumbs&n=13"
+        alt="Toshkent tabiati">
+
+    </div>
+
+    <div class="cards" style="margin-top:20px;">
+
+        <div class="card">
+            <h2>🕌 Hazrati Imom majmuasi</h2>
+            <p>
+                Toshkentning mashhur tarixiy va diniy
+                maskanlaridan biri.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>🛍️ Chorsu bozori</h2>
+            <p>
+                Sharqona bozori, milliy mahsulotlari
+                va o‘ziga xos muhit bilan mashhur.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>🗼 Toshkent teleminorasi</h2>
+            <p>
+                Shaharning mashhur zamonaviy
+                inshootlaridan biri.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>🚇 Toshkent metrosi</h2>
+            <p>
+                Toshkent metrosi o‘zining turli
+                bezak va me’moriy uslublarga ega
+                bekatlari bilan mashhur.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <h3>🇺🇿 Toshkent haqida</h3>
+
+    <p>
+        Toshkent — tarix va zamonaviylik uyg‘unlashgan shahar.
+    </p>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1604 @@
+
+
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Surxondaryo — Qadimiy sivilizatsiyalar o‘lkasi</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f0e6;
+            color: #252525;
+            line-height: 1.7;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+
+            background: rgba(20, 53, 40, 0.96);
+            padding: 17px 8%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            box-shadow: 0 3px 15px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            color: #f4c95d;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #f4c95d;
+        }
+
+
+        /* HERO */
+
+        .hero {
+
+            height: 100vh;
+            min-height: 650px;
+
+            background:
+                linear-gradient(
+                    rgba(10,30,20,0.55),
+                    rgba(10,30,20,0.72)
+                ),
+                url("https://avatars.mds.yandex.net/i?id=e60e671ad87f9dc82ba224561b7b963810fe49f9-5713591-images-thumbs&n=13");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 30px;
+            animation: appear 1.5s ease;
+        }
+
+        .hero h1 {
+            font-size: 75px;
+            color: #f4c95d;
+            text-shadow: 2px 3px 10px black;
+            margin-bottom: 15px;
+        }
+
+        .hero h2 {
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 19px;
+            line-height: 1.9;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 14px 32px;
+
+            background: #f4c95d;
+            color: #173728;
+
+            text-decoration: none;
+            font-weight: bold;
+
+            border-radius: 30px;
+
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            transform: scale(1.08);
+            background: white;
+        }
+
+
+        /* UMUMIY SECTION */
+
+        section {
+            padding: 90px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 40px;
+            color: #173728;
+        }
+
+        .line {
+            width: 75px;
+            height: 4px;
+
+            background: #d69e2e;
+
+            margin: 15px auto;
+        }
+
+
+        /* HAQIDA */
+
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .about-content p {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 18px;
+        }
+
+        .about-highlight {
+            margin-top: 30px;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .highlight {
+            background: #f4f0e6;
+            padding: 25px;
+            text-align: center;
+            border-radius: 15px;
+
+            border-bottom: 4px solid #d69e2e;
+
+            transition: 0.3s;
+        }
+
+        .highlight:hover {
+            transform: translateY(-7px);
+        }
+
+        .highlight .icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .highlight h3 {
+            color: #173728;
+            margin-bottom: 8px;
+        }
+
+
+        /* STATISTIKA */
+
+        .stats {
+            background: #173728;
+            color: white;
+
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+
+            text-align: center;
+            padding: 55px 8%;
+        }
+
+        .stat {
+            padding: 15px;
+        }
+
+        .stat h3 {
+            color: #f4c95d;
+            font-size: 38px;
+        }
+
+        .stat p {
+            color: #ddd;
+        }
+
+
+        /* GEOGRAFIYA */
+
+        .geography {
+            background: #f4f0e6;
+        }
+
+        .geo-box {
+            max-width: 1000px;
+            margin: auto;
+
+            background: white;
+            padding: 35px;
+
+            border-radius: 18px;
+
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .geo-box p {
+            margin-bottom: 17px;
+            color: #555;
+        }
+
+        .geo-list {
+            margin-top: 20px;
+            padding-left: 25px;
+        }
+
+        .geo-list li {
+            margin-bottom: 10px;
+        }
+
+
+        /* TARIX */
+
+        .history {
+            background: white;
+        }
+
+        .timeline {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .history-card {
+            background: #f4f0e6;
+
+            padding: 28px;
+            margin-bottom: 22px;
+
+            border-left: 5px solid #d69e2e;
+            border-radius: 10px;
+
+            transition: 0.3s;
+        }
+
+        .history-card:hover {
+            transform: translateX(8px);
+        }
+
+        .history-card h3 {
+            color: #173728;
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .history-card p {
+            color: #555;
+        }
+
+
+        /* JOYLAR */
+
+        .places {
+            background: #f4f0e6;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .card {
+            background: white;
+
+            border-radius: 18px;
+            overflow: hidden;
+
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-content h3 {
+            color: #a36e14;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .card-content p {
+            color: #555;
+        }
+
+
+        /* TARIXIY YODGORLIKLAR */
+
+        .monuments {
+            background: white;
+        }
+
+        .monument-list {
+            max-width: 1000px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .monument {
+            padding: 25px;
+
+            background: #f4f0e6;
+
+            border-radius: 15px;
+
+            border-top: 4px solid #d69e2e;
+        }
+
+        .monument h3 {
+            color: #173728;
+            margin-bottom: 10px;
+        }
+
+        .monument p {
+            color: #555;
+        }
+
+
+        /* TABIIAT */
+
+        .nature {
+            background: #173728;
+            color: white;
+        }
+
+        .nature .section-title h2 {
+            color: white;
+        }
+
+        .nature-content {
+            max-width: 950px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .nature-content p {
+            font-size: 18px;
+            margin-bottom: 18px;
+        }
+
+
+        /* BOYSUN */
+
+        .boysun {
+            background: #f4f0e6;
+        }
+
+        .boysun-box {
+            max-width: 1000px;
+            margin: auto;
+
+            background: white;
+
+            padding: 35px;
+
+            border-radius: 18px;
+
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .boysun-box h3 {
+            color: #a36e14;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .boysun-box p {
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+
+        /* MADANIYAT */
+
+        .culture {
+            background: white;
+        }
+
+        .culture-grid {
+            max-width: 1000px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 25px;
+        }
+
+        .culture-card {
+            padding: 30px;
+
+            background: #f4f0e6;
+
+            border-radius: 15px;
+
+            text-align: center;
+        }
+
+        .culture-card .icon {
+            font-size: 45px;
+            margin-bottom: 12px;
+        }
+
+        .culture-card h3 {
+            color: #173728;
+            margin-bottom: 10px;
+        }
+
+        .culture-card p {
+            color: #555;
+        }
+
+
+        /* TAOM */
+
+        .food {
+            background: #f4f0e6;
+        }
+
+        .food-grid {
+            max-width: 900px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+        .food-card {
+            background: white;
+
+            padding: 30px 20px;
+
+            text-align: center;
+
+            border-radius: 15px;
+
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+        }
+
+        .food-card .icon {
+            font-size: 45px;
+        }
+
+        .food-card h3 {
+            color: #a36e14;
+            margin: 12px 0;
+        }
+
+        .food-card p {
+            color: #555;
+        }
+
+
+        /* QIZIQARLI FAKTLAR */
+
+        .facts {
+            background: white;
+        }
+
+        .facts-grid {
+            max-width: 1000px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 20px;
+        }
+
+        .fact {
+            padding: 25px;
+
+            background: #f4f0e6;
+
+            border-radius: 15px;
+
+            border-left: 4px solid #d69e2e;
+        }
+
+        .fact h3 {
+            color: #173728;
+            margin-bottom: 8px;
+        }
+
+        .fact p {
+            color: #555;
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            background: #0c2519;
+            color: white;
+
+            text-align: center;
+
+            padding: 45px 20px;
+        }
+
+        footer h2 {
+            color: #f4c95d;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: #bbb;
+        }
+
+
+        /* ANIMATION */
+
+        @keyframes appear {
+
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* TELEFON */
+
+        @media(max-width: 850px) {
+
+            nav ul {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .hero h2 {
+                font-size: 22px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .about-highlight {
+                grid-template-columns: 1fr;
+            }
+
+            .monument-list {
+                grid-template-columns: 1fr;
+            }
+
+            .culture-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .food-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .facts-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media(max-width: 500px) {
+
+            section {
+                padding: 60px 5%;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">
+        SURXONDARYO
+    </div>
+
+    <ul>
+
+        <li>
+            <a href="ozbekiston.html">Bosh Sahifa</a>
+        </li>
+
+        <li>
+            <a href="#geography">Geografiya</a>
+        </li>
+
+        <li>
+            <a href="#history">Tarix</a>
+        </li>
+
+        <li>
+            <a href="#places">Joylar</a>
+        </li>
+
+        <li>
+            <a href="#culture">Madaniyat</a>
+        </li>
+
+        <li>
+            <a href="#facts">Faktlar</a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<!-- HERO -->
+
+<header class="hero">
+
+    <div class="hero-content">
+
+        <h1>SURXONDARYO</h1>
+
+        <h2>Qadimiy sivilizatsiyalar beshigi</h2>
+
+        <p>
+            O‘zbekistonning eng janubiy viloyatlaridan biri bo‘lgan
+            Surxondaryo o‘zining qadimiy tarixi, tog‘lari,
+            arxeologik yodgorliklari, Termiz shahri va
+            betakror tabiati bilan mashhur.
+        </p>
+
+        <a href="#about" class="button">
+            Batafsil ma'lumot ↓
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- HAQIDA -->
+
+<section id="about" class="about">
+
+    <div class="section-title">
+
+        <h2>Surxondaryo haqida</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+
+    <div class="about-content">
+
+        <p>
+            Surxondaryo viloyati O‘zbekiston Respublikasining
+            janubi-sharqida joylashgan. Viloyatning ma'muriy
+            markazi — Termiz shahri.
+        </p>
+
+        <p>
+            Viloyat 1941-yil 6-martda tashkil etilgan.
+            Keyinchalik ma'muriy tuzilishida o‘zgarishlar bo‘lgan
+            va 1964-yil fevral oyida viloyat qayta tashkil etilgan.
+        </p>
+
+        <p>
+            Surxondaryo janubda Amudaryo orqali Afg‘oniston,
+            sharq va shimoli-sharqda Tojikiston, janubi-g‘arbda
+            Turkmaniston, shimoli-g‘arbda esa Qashqadaryo viloyati
+            bilan chegaradosh.
+        </p>
+
+        <p>
+            Surxondaryo qadimiy sivilizatsiyalar, turli dinlar,
+            savdo yo‘llari va madaniyatlar kesishgan hudud sifatida
+            alohida tarixiy ahamiyatga ega.
+        </p>
+
+    </div>
+
+
+    <div class="about-highlight">
+
+        <div class="highlight">
+
+            <div class="icon">🏛️</div>
+
+            <h3>Qadimiy tarix</h3>
+
+            <p>
+                Ming yillik tarix va ko‘plab arxeologik yodgorliklar.
+            </p>
+
+        </div>
+
+
+        <div class="highlight">
+
+            <div class="icon">⛰️</div>
+
+            <h3>Go‘zal tabiat</h3>
+
+            <p>
+                Hisor, Boysun va Ko‘hitang tog‘lari hamda daralar.
+            </p>
+
+        </div>
+
+
+        <div class="highlight">
+
+            <div class="icon">🌍</div>
+
+            <h3>Turizm</h3>
+
+            <p>
+                Tarixiy, ekoturistik va tog‘ turizmi uchun imkoniyatlar.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STATISTIKA -->
+
+<section class="stats">
+
+    <div class="stat">
+
+        <h3>1941</h3>
+
+        <p>
+            Viloyat tashkil topgan yil
+        </p>
+
+    </div>
+
+
+    <div class="stat">
+
+        <h3>20,1 ming</h3>
+
+        <p>
+            km² atrofidagi maydon
+        </p>
+
+    </div>
+
+
+    <div class="stat">
+
+        <h3>Termiz</h3>
+
+        <p>
+            Viloyat markazi
+        </p>
+
+    </div>
+
+
+    <div class="stat">
+
+        <h3>☀️</h3>
+
+        <p>
+            Issiq iqlimli janubiy hudud
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- GEOGRAFIYA -->
+
+<section id="geography" class="geography">
+
+    <div class="section-title">
+
+        <h2>Geografik joylashuvi</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+
+    <div class="geo-box">
+
+        <p>
+            Surxondaryo O‘zbekistonning eng janubiy mintaqasidir.
+            Hudud shimol va g‘arb tomondan tog‘ tizmalari bilan,
+            janub tomondan esa Amudaryo bilan chegaralanadi.
+        </p>
+
+        <p>
+            Surxon-Sherobod vodiysi viloyatning asosiy tabiiy
+            hududlaridan biri hisoblanadi. Surxondaryo va
+            Sheroboddaryo vohaning muhim suv arteriyalaridir.
+        </p>
+
+        <p>
+            Viloyat hududida Hisor, Bobotog‘, Boysun va Ko‘hitang
+            tog‘lari mavjud. Tog‘li hududlar daralar, g‘orlar,
+            qoyalar va o‘ziga xos landshaftlari bilan ajralib turadi.
+        </p>
+
+
+        <ul class="geo-list">
+
+            <li>
+                Janubda — Amudaryo va Afg‘oniston
+            </li>
+
+            <li>
+                Sharqda — Tojikiston
+            </li>
+
+            <li>
+                Janubi-g‘arbda — Turkmaniston
+            </li>
+
+            <li>
+                Shimoli-g‘arbda — Qashqadaryo
+            </li>
+
+            <li>
+                Asosiy vodiy — Surxon-Sherobod vodiysi
+            </li>
+
+        </ul>
+
+    </div>
+
+</section>
+
+
+<!-- TARIX -->
+
+<section id="history" class="history">
+
+    <div class="section-title">
+
+        <h2>Surxondaryo tarixi</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+
+    <div class="timeline">
+
+
+        <div class="history-card">
+
+            <h3>🏺 Qadimgi davr</h3>
+
+            <p>
+                Surxondaryo hududida qadimdan turli xalqlar
+                yashagan. Termiz va uning atrofidagi hududlar
+                qadimgi Baqtriya sivilizatsiyasi bilan bog‘liq
+                muhim markazlardan bo‘lgan.
+            </p>
+
+        </div>
+
+
+        <div class="history-card">
+
+            <h3>🐫 Savdo yo‘llari davri</h3>
+
+            <p>
+                Hudud Sharq va G‘arb o‘rtasidagi savdo yo‘llari
+                bilan bog‘langan. Termiz Amudaryo bo‘yidagi
+                muhim savdo va madaniyat markazlaridan biriga
+                aylangan.
+            </p>
+
+        </div>
+
+
+        <div class="history-card">
+
+            <h3>☸️ Buddaviylik davri</h3>
+
+            <p>
+                Surxondaryoda qadimiy buddaviylik markazlari
+                bo‘lgan. Fayoztepa, Qoratepa va boshqa
+                arxeologik majmualar bu tarixiy qatlam haqida
+                ma'lumot beradi.
+            </p>
+
+        </div>
+
+
+        <div class="history-card">
+
+            <h3>☪️ Islom davri</h3>
+
+            <p>
+                Islom dini tarqalishi bilan hududda masjidlar,
+                madrasalar va maqbaralar paydo bo‘ldi.
+                Termiz islom ilm-fani va madaniyatining muhim
+                markazlaridan biriga aylandi.
+            </p>
+
+        </div>
+
+
+        <div class="history-card">
+
+            <h3>🏙️ Zamonaviy davr</h3>
+
+            <p>
+                Bugungi kunda Surxondaryo tarixiy meros,
+                qishloq xo‘jaligi, sanoat va turizm yo‘nalishlari
+                rivojlanayotgan O‘zbekiston viloyatlaridan biridir.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MASHHUR JOYLAR -->
+
+<section id="places" class="places">
+
+    <div class="section-title">
+
+        <h2>Mashhur joylar</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+
+    <div class="cards">
+
+
+        <!-- TERMIZ -->
+
+        <div class="card">
+
+            <img
+                src="https://avatars.mds.yandex.net/i?id=cb3dc91641d5beb5924f4793321c0d71f8742757-13121648-images-thumbs&n=13"
+                alt="Termiz">
+
+            <div class="card-content">
+
+                <h3>Termiz shahri</h3>
+
+                <p>
+                    Termiz Surxondaryo viloyatining ma'muriy markazi.
+                    Shahar va uning atrofida qadimiy qal'alar,
+                    arxeologik yodgorliklar va turli davrlarga
+                    oid me'moriy obidalar mavjud.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- BOYSUN -->
+
+        <div class="card">
+
+            <img
+                src="https://avatars.mds.yandex.net/i?id=ba520e06606f98d53128c26d71f2ade7c0f341c9-5877649-images-thumbs&n=13"
+                alt="Boysun tog‘lari">
+
+            <div class="card-content">
+
+                <h3>Boysun</h3>
+
+                <p>
+                    Boysun tog‘lari va uning atrofi o‘zining
+                    betakror tabiati, qadimiy an'analari,
+                    folklori va tog‘ manzaralari bilan mashhur.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- TABIAT -->
+
+        <div class="card">
+
+            <img
+                src="https://avatars.mds.yandex.net/i?id=581963a6f2313713d1d0f90f3a479e6a3eadb692-2938367-images-thumbs&n=13"
+                alt="Surxondaryo tabiati">
+
+            <div class="card-content">
+
+                <h3>Surxon tabiati</h3>
+
+                <p>
+                    Viloyatda tog‘lar, daralar, g‘orlar va
+                    o‘ziga xos tabiiy landshaftlar mavjud.
+                    Bu hudud ekoturizm va sarguzasht turizmi
+                    uchun qiziqarli maskan hisoblanadi.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- YODGORLIKLAR -->
+
+<section class="monuments">
+
+    <div class="section-title">
+
+        <h2>Tarixiy yodgorliklar</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+
+    <div class="monument-list">
+
+
+        <div class="monument">
+
+            <h3>🏺 Fayoztepa</h3>
+
+            <p>
+                Termiz yaqinidagi qadimiy buddaviylik majmuasi.
+                Bu yerda ibodatxona va boshqa inshootlarning
+                qoldiqlari aniqlangan.
+            </p>
+
+        </div>
+
+
+        <div class="monument">
+
+            <h3>🏛️ Qoratepa</h3>
+
+            <p>
+                Qadimgi buddaviylik madaniyati bilan bog‘liq
+                arxeologik yodgorliklardan biri.
+            </p>
+
+        </div>
+
+
+        <div class="monument">
+
+            <h3>🏺 Dalvarzintepa</h3>
+
+            <p>
+                Qadimgi shahar xarobalari saqlangan muhim
+                arxeologik maskan. Bu yerdan turli davrlarga
+                oid qimmatli topilmalar aniqlangan.
+            </p>
+
+        </div>
+
+
+        <div class="monument">
+
+            <h3>🏰 Kampirtepa</h3>
+
+            <p>
+                Amudaryo bo‘yidagi qadimiy arxeologik
+                yodgorliklardan biri. Uning tarixi qadimgi
+                savdo yo‘llari bilan bog‘liq.
+            </p>
+
+        </div>
+
+
+        <div class="monument">
+
+            <h3>🕌 Hakim at-Termiziy majmuasi</h3>
+
+            <p>
+                Termiz hududidagi muhim islomiy ziyorat
+                maskanlaridan biri. Abu Iso at-Termiziy
+                nomi bilan bog‘liq tarixiy-madaniy meros
+                hududning muhim qismini tashkil qiladi.
+            </p>
+
+        </div>
+
+
+        <div class="monument">
+
+            <h3>🏺 Ayritom</h3>
+
+            <p>
+                Termiz yaqinidagi qadimiy yodgorlik.
+                Hududdan qadimgi san'at va madaniyatga oid
+                topilmalar aniqlangan.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TABIAT -->
+
+<section class="nature">
+
+    <div class="section-title">
+
+        <h2>Surxondaryo tabiati</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+
+    <div class="nature-content">
+
+        <p>
+            Surxondaryo tabiati juda xilma-xil. Hududda tekislik,
+            vodiy va baland tog‘ landshaftlari bir-biri bilan
+            uyg‘unlashib ketgan.
+        </p>
+
+        <p>
+            Hisor, Boysun, Bobotog‘ va Ko‘hitang tog‘lari
+            hududga o‘ziga xos ko‘rinish beradi. Tog‘larda
+            turli daralar va g‘orlar mavjud.
+        </p>
+
+        <p>
+            Surxon vodiysida mineral suv manbalari ham uchraydi.
+            Tabiiy manzaralar, tog‘ yo‘llari va daralar
+            sayyohlar uchun qiziqarli yo‘nalishlar hisoblanadi.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- BOYSUN -->
+
+<section class="boysun">
+
+    <div class="section-title">
+
+        <h2>Boysun — tog‘lar va an'analar yurti</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+
+    <div class="boysun-box">
+
+        <h3>🏔️ Boysun</h3>
+
+        <p>
+            Boysun Surxondaryoning eng mashhur tarixiy va
+            madaniy hududlaridan biridir. Uning tog‘li tabiati
+            va qadimiy an'analari hududni boshqa joylardan ajratib turadi.
+        </p>
+
+        <p>
+            Boysun folklori, xalq og‘zaki ijodi, milliy kiyimlari,
+            musiqa va marosimlari bilan mashhur. Tog‘li hududlarda
+            qadimiy turmush tarzining ayrim unsurlari hozirgacha
+            saqlanib qolgan.
+        </p>
+
+        <p>
+            Boysun atrofi ekoturizm, tog‘ sayohatlari va
+            tabiatni sevuvchilar uchun qiziqarli yo‘nalishdir.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- MADANIYAT -->
+
+<section id="culture" class="culture">
+
+    <div class="section-title">
+
+        <h2>Madaniyat va an'analar</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+
+    <div class="culture-grid">
+
+
+        <div class="culture-card">
+
+            <div class="icon">🎵</div>
+
+            <h3>Boysun folklori</h3>
+
+            <p>
+                Xalq qo‘shiqlari, raqslar, marosimlar va
+                og‘zaki ijod Surxondaryo madaniyatining
+                muhim qismidir.
+            </p>
+
+        </div>
+
+
+        <div class="culture-card">
+
+            <div class="icon">🧵</div>
+
+            <h3>Hunarmandchilik</h3>
+
+            <p>
+                Milliy hunarmandchilik, kashtachilik,
+                kulolchilik va boshqa amaliy san'at
+                turlari rivojlangan.
+            </p>
+
+        </div>
+
+
+        <div class="culture-card">
+
+            <div class="icon">🤼</div>
+
+            <h3>Milliy sport</h3>
+
+            <p>
+                Kurash, ko‘pkari va boshqa xalq sportlari
+                voha madaniyatida alohida o‘rin tutadi.
+            </p>
+
+        </div>
+
+
+        <div class="culture-card">
+
+            <div class="icon">🎉</div>
+
+            <h3>Milliy bayramlar</h3>
+
+            <p>
+                Navro‘z va boshqa xalq bayramlari
+                Surxondaryoda milliy urf-odatlar bilan
+                keng nishonlanadi.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TAOMLAR -->
+
+<section class="food">
+
+    <div class="section-title">
+
+        <h2>Surxondaryo taomlari</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+
+    <div class="food-grid">
+
+
+        <div class="food-card">
+
+            <div class="icon">🍚</div>
+
+            <h3>Palov</h3>
+
+            <p>
+                Guruch, go‘sht, sabzi va ziravorlardan
+                tayyorlanadigan milliy taom.
+            </p>
+
+        </div>
+
+
+        <div class="food-card">
+
+            <div class="icon">🥩</div>
+
+            <h3>Tandir go‘sht</h3>
+
+            <p>
+                Go‘shtni tandirda pishirish usuli
+                janubiy hududlarda mashhur.
+            </p>
+
+        </div>
+
+
+        <div class="food-card">
+
+            <div class="icon">🥟</div>
+
+            <h3>Somsa</h3>
+
+            <p>
+                Go‘sht, piyoz va ziravorlar solib
+                tayyorlanadigan mashhur milliy taom.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- QIZIQARLI FAKTLAR -->
+
+<section id="facts" class="facts">
+
+    <div class="section-title">
+
+        <h2>Qiziqarli ma'lumotlar</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+
+    <div class="facts-grid">
+
+
+        <div class="fact">
+
+            <h3>🌍 Eng janubiy hududlardan biri</h3>
+
+            <p>
+                Surxondaryo O‘zbekistonning eng janubiy
+                mintaqasi bo‘lib, Amudaryo bo‘yida joylashgan.
+            </p>
+
+        </div>
+
+
+        <div class="fact">
+
+            <h3>🏺 Qadimiy sivilizatsiyalar</h3>
+
+            <p>
+                Viloyatda qadimgi Baqtriya va boshqa
+                sivilizatsiyalarga oid arxeologik yodgorliklar mavjud.
+            </p>
+
+        </div>
+
+
+        <div class="fact">
+
+            <h3>☸️ Buddaviylik merosi</h3>
+
+            <p>
+                Termiz va uning atrofida qadimgi buddaviylik
+                majmualari — Fayoztepa, Qoratepa kabi
+                yodgorliklar saqlangan.
+            </p>
+
+        </div>
+
+
+        <div class="fact">
+
+            <h3>🐫 Qadimiy savdo yo‘llari</h3>
+
+            <p>
+                Surxon hududi qadimda Markaziy Osiyodagi
+                savdo va madaniy aloqalarda muhim rol o‘ynagan.
+            </p>
+
+        </div>
+
+
+        <div class="fact">
+
+            <h3>⛰️ Tog‘lar</h3>
+
+            <p>
+                Hisor, Boysun, Bobotog‘ va Ko‘hitang tog‘lari
+                viloyat landshaftining muhim qismini tashkil qiladi.
+            </p>
+
+        </div>
+
+
+        <div class="fact">
+
+            <h3>💧 Daryolar</h3>
+
+            <p>
+                Surxondaryo va Sheroboddaryo Surxon-Sherobod
+                havzasining asosiy daryolaridan hisoblanadi.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- XULOSA -->
+
+<section class="about">
+
+    <div class="section-title">
+
+        <h2>Xulosa</h2>
+
+        <div class="line"></div>
+
+    </div>
+
+
+    <div class="about-content">
+
+        <p>
+            Surxondaryo — O‘zbekistonning tarix, tabiat va
+            madaniyat jihatidan eng o‘ziga xos hududlaridan biridir.
+        </p>
+
+        <p>
+            Termizning qadimiy tarixi, Boysun tog‘lari,
+            buddaviylik yodgorliklari, islomiy me'moriy obidalar,
+            xalq folklori va milliy taomlari viloyatni
+            sayyohlar uchun qiziqarli maskanga aylantiradi.
+        </p>
+
+        <p>
+            Surxondaryo haqida gapirganda tarix va tabiat
+            bir joyda mujassam bo‘lganini ko‘rish mumkin:
+            bir tomonda qadimiy shaharlar va arxeologik
+            yodgorliklar, boshqa tomonda esa tog‘lar,
+            daralar va go‘zal vodiylar mavjud.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>SURXONDARYO</h2>
+
+    <p>
+        Qadimiy tarix • Go‘zal tabiat • Boy madaniyat
+    </p>
+
+    <br>
+
+    <p>
+        © 2026 Surxondaryo haqida
+    </p>
+
+</footer>
+
+
+</body>
+</html>
